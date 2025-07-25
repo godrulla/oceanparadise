@@ -16,9 +16,7 @@ export default function HeroSection({
   fallbackImage = '/aerialview.jpg'
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>(
-    videoSrc ? 'loading' : 'fallback'
-  );
+  const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>('loading');
   const [, setIsIntersecting] = useState(false);
 
   // Intersection Observer for performance
@@ -50,7 +48,7 @@ export default function HeroSection({
   // Auto-play with error handling and timeout
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !videoSrc) return;
+    if (!video) return;
 
     let playTimeout: NodeJS.Timeout;
     let loadTimeout: NodeJS.Timeout;
@@ -97,11 +95,9 @@ export default function HeroSection({
     // Fallback timeout in case video takes too long to load
     // eslint-disable-next-line prefer-const
     loadTimeout = setTimeout(() => {
-      if (video.readyState < 3) {
-        console.log('Hero video load timeout, using image background');
-        setVideoState('fallback');
-      }
-    }, 3000); // 3 second timeout (reduced for better UX)
+      console.log('Hero video load timeout, using image background with zoom effect');
+      setVideoState('fallback');
+    }, 2000); // 2 second timeout for better UX
 
     // Try to play if already ready
     if (video.readyState >= 3) {
@@ -128,19 +124,18 @@ export default function HeroSection({
     >
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
-        {/* Fallback background - always visible with subtle animation */}
+        {/* Background image with zoom effect - always visible */}
         <div 
-          className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-20000 ease-linear"
+          className="absolute inset-0 w-full h-full bg-cover bg-center"
           style={{ 
             backgroundImage: `url(${fallbackImage})`,
-            transform: `scale(${videoState === 'fallback' ? '1.05' : '1'})`,
-            animation: videoState === 'fallback' ? 'heroZoom 20s ease-in-out infinite alternate' : 'none'
+            animation: 'heroZoom 20s ease-in-out infinite alternate'
           }}
         />
         
         {/* Video overlay when ready */}
         <AnimatePresence>
-          {videoSrc && (videoState === 'playing' || videoState === 'loading') && (
+          {(videoState === 'playing' || videoState === 'loading') && (
             <motion.video
               ref={videoRef}
               autoPlay
@@ -158,16 +153,14 @@ export default function HeroSection({
               exit={{ opacity: 0 }}
               transition={{ duration: 1 }}
             >
-              <source src="/hero-desktop.mp4" type="video/mp4" media="(min-width: 768px)" />
-              <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-              <source src={videoSrc} type="video/mp4" />
+              <source src="/hero-desktop.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </motion.video>
           )}
         </AnimatePresence>
         
         {/* Loading indicator */}
-        {videoSrc && videoState === 'loading' && (
+        {videoState === 'loading' && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/20">
             <div className="flex items-center space-x-3 text-white">
               <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
