@@ -11,9 +11,9 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ 
-  videoSrc = '',
-  posterSrc = '/images/pool-aerial.jpg',
-  fallbackImage = '/images/pool-aerial.jpg'
+  videoSrc = '/hero-desktop.mp4',
+  posterSrc = '/aerialview.jpg',
+  fallbackImage = '/aerialview.jpg'
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>(
@@ -98,10 +98,10 @@ export default function HeroSection({
     // eslint-disable-next-line prefer-const
     loadTimeout = setTimeout(() => {
       if (video.readyState < 3) {
-        console.warn('Hero video load timeout, falling back to image');
+        console.log('Hero video load timeout, using image background');
         setVideoState('fallback');
       }
-    }, 10000); // 10 second timeout
+    }, 3000); // 3 second timeout (reduced for better UX)
 
     // Try to play if already ready
     if (video.readyState >= 3) {
@@ -128,11 +128,13 @@ export default function HeroSection({
     >
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
-        {/* Fallback background - always visible */}
+        {/* Fallback background - always visible with subtle animation */}
         <div 
-          className="absolute inset-0 w-full h-full bg-cover bg-center"
+          className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-20000 ease-linear"
           style={{ 
             backgroundImage: `url(${fallbackImage})`,
+            transform: `scale(${videoState === 'fallback' ? '1.05' : '1'})`,
+            animation: videoState === 'fallback' ? 'heroZoom 20s ease-in-out infinite alternate' : 'none'
           }}
         />
         
@@ -156,6 +158,8 @@ export default function HeroSection({
               exit={{ opacity: 0 }}
               transition={{ duration: 1 }}
             >
+              <source src="/hero-desktop.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
               <source src={videoSrc} type="video/mp4" />
               Your browser does not support the video tag.
             </motion.video>

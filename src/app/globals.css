@@ -113,4 +113,14 @@ body {
   .animate-shimmer {
     animation: shimmer 2s infinite;
   }
+
+  /* Hero background animation - subtle video-like movement */
+  @keyframes heroZoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.05);
+    }
+  }
 }
