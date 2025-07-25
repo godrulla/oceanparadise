@@ -97,7 +97,7 @@ export default function HeroSection({
     loadTimeout = setTimeout(() => {
       console.log('Hero video load timeout, using image background with zoom effect');
       setVideoState('fallback');
-    }, 2000); // 2 second timeout for better UX
+    }, 3000); // 3 second timeout - balance between UX and video loading success
 
     // Try to play if already ready
     if (video.readyState >= 3) {
@@ -142,7 +142,7 @@ export default function HeroSection({
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster={posterSrc}
               className="absolute inset-0 w-full h-full object-cover"
               onLoadedData={handleVideoLoad}
