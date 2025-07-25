@@ -11,12 +11,14 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ 
-  videoSrc = '/hero-desktop.mp4',
-  posterSrc = '/aerialview.jpg',
-  fallbackImage = '/aerialview.jpg'
+  videoSrc = '',
+  posterSrc = '/images/pool-aerial.jpg',
+  fallbackImage = '/images/pool-aerial.jpg'
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>('loading');
+  const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>(
+    videoSrc ? 'loading' : 'fallback'
+  );
   const [, setIsIntersecting] = useState(false);
 
   // Intersection Observer for performance
@@ -48,7 +50,7 @@ export default function HeroSection({
   // Auto-play with error handling and timeout
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !videoSrc) return;
 
     let playTimeout: NodeJS.Timeout;
     let loadTimeout: NodeJS.Timeout;
@@ -136,7 +138,7 @@ export default function HeroSection({
         
         {/* Video overlay when ready */}
         <AnimatePresence>
-          {(videoState === 'playing' || videoState === 'loading') && (
+          {videoSrc && (videoState === 'playing' || videoState === 'loading') && (
             <motion.video
               ref={videoRef}
               autoPlay
@@ -161,7 +163,7 @@ export default function HeroSection({
         </AnimatePresence>
         
         {/* Loading indicator */}
-        {videoState === 'loading' && (
+        {videoSrc && videoState === 'loading' && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/20">
             <div className="flex items-center space-x-3 text-white">
               <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
