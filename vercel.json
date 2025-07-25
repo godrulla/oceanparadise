@@ -1,13 +1,11 @@
 {
-  "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": ".next",
   "installCommand": "npm install",
-  "devCommand": "npm run dev",
-  "regions": ["iad1", "fra1"],
+  "framework": "nextjs",
   "functions": {
-    "app/**/*.{js,ts}": {
-      "runtime": "nodejs20.x"
+    "src/app/**/*.{js,ts,tsx}": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 10
     }
   },
   "headers": [
@@ -29,20 +27,11 @@
       ]
     },
     {
-      "source": "/(.*)\\.(jpg|jpeg|png|gif|ico|svg|webp)",
+      "source": "/(.*)\\.(jpg|jpeg|png|gif|ico|svg|webp|pdf)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(mp4|mov|webm)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000"
         }
       ]
     }
