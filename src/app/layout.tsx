@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Poppins, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "../components/layout/Header";
 import Footer from "../components/Footer";
+import Script from "next/script";
+import { siteConfig, generateStructuredData } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,37 +24,109 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Ocean Paradise Beach Condos | Luxury Beachfront Living in Punta Cana",
-  description: "Discover luxury beachfront condominiums in Punta Cana, Dominican Republic. 468 exclusive units with world-class amenities and investment opportunities.",
-  metadataBase: new URL('https://oceanparadiserd.com'),
-  keywords: "Punta Cana real estate, luxury condos, beachfront property, Dominican Republic investment, Ocean Paradise",
+  title: {
+    default: "Ocean Paradise - Luxury Beachfront Condos in Uvero Alto, Punta Cana",
+    template: "%s | Ocean Paradise Uvero Alto"
+  },
+  description: "Discover Ocean Paradise: 468 luxury beachfront condos in Uvero Alto, Punta Cana. Pre-construction investment opportunity with private beach access, world-class amenities, and guaranteed ROI. Condominios de lujo frente al mar.",
+  metadataBase: new URL('https://oceanparadise.do'),
+  keywords: [
+    // English keywords
+    "Ocean Paradise Punta Cana",
+    "Uvero Alto condos",
+    "Punta Cana beachfront property",
+    "luxury beach condos Dominican Republic",
+    "pre-construction condos Punta Cana",
+    "beachfront investment property",
+    "Uvero Alto real estate",
+    "Caribbean luxury condos",
+    "Dominican Republic property investment",
+    "beach condos for sale Punta Cana",
+    // Spanish keywords
+    "condominios Uvero Alto",
+    "propiedad frente al mar Punta Cana",
+    "condominios de playa República Dominicana",
+    "inversión inmobiliaria playa",
+    "bienes raíces Uvero Alto",
+    "condominios de lujo Punta Cana",
+    "playa privada Punta Cana",
+    "inversión pre-construcción"
+  ].join(", "),
+  authors: [{ name: "Ocean Paradise Development" }],
+  creator: "Ocean Paradise",
+  publisher: "Ocean Paradise",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   icons: {
     icon: '/images/logonbg.png',
     shortcut: '/images/logonbg.png',
     apple: '/images/logonbg.png',
   },
+  alternates: {
+    canonical: "https://oceanparadise.do",
+    languages: {
+      'en-US': '/en',
+      'es-DO': '/es',
+    },
+  },
   openGraph: {
-    title: "Ocean Paradise Beach Condos | Luxury Beachfront Living",
-    description: "Luxury beachfront condominiums in Punta Cana with 468 exclusive units and world-class amenities.",
-    url: "https://oceanparadiserd.com",
-    siteName: "Ocean Paradise",
+    title: "Ocean Paradise - Luxury Beachfront Condos in Uvero Alto, Punta Cana",
+    description: "468 luxury beachfront condos in Uvero Alto with private beach, infinity pools, spa, and world-class amenities. Pre-construction investment opportunity.",
+    url: "https://oceanparadise.do",
+    siteName: "Ocean Paradise Beach Condos",
     images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ocean Paradise - Luxury Beachfront Condos in Uvero Alto, Punta Cana",
+      },
       {
         url: "/aerialview.jpg",
         width: 1200,
         height: 630,
-        alt: "Ocean Paradise Beach Condos",
+        alt: "Ocean Paradise Aerial View - Uvero Alto Beach",
       },
     ],
     locale: "en_US",
+    alternateLocale: "es_DO",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ocean Paradise Beach Condos",
-    description: "Luxury beachfront condominiums in Punta Cana",
-    images: ["/aerialview.jpg"],
+    title: "Ocean Paradise - Luxury Beachfront Condos Uvero Alto",
+    description: "468 luxury beachfront condos in Uvero Alto, Punta Cana. Pre-construction investment opportunity.",
+    images: ["/og-image.jpg"],
+    creator: "@oceanparadise",
+    site: "@oceanparadise",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: 'google-site-verification-code',
+    yandex: 'yandex-verification-code',
+    yahoo: 'yahoo-verification-code',
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: '#0891b2',
 };
 
 export default function RootLayout({
@@ -60,8 +134,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationData = generateStructuredData('Organization');
+  const realEstateData = generateStructuredData('RealEstateListing');
+  
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${cormorant.variable}`}>
+      <head>
+        <link rel="alternate" hrefLang="es" href="https://oceanparadise.do/es" />
+        <link rel="alternate" hrefLang="en" href="https://oceanparadise.do/en" />
+        <link rel="alternate" hrefLang="x-default" href="https://oceanparadise.do" />
+        
+        <Script
+          id="organization-structured-data"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationData),
+          }}
+        />
+        <Script
+          id="realestate-structured-data"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(realEstateData),
+          }}
+        />
+      </head>
       <body className="min-h-screen overflow-x-hidden font-sans">
         <Header />
         <main>

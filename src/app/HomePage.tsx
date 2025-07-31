@@ -1,0 +1,363 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { Suspense, memo } from 'react';
+import Image from 'next/image';
+import HeroSection from "../components/sections/HeroSection";
+import PropertyPreview from "../components/sections/PropertyPreview";
+import Link from "next/link";
+import { FaUmbrellaBeach, FaWater, FaFutbol, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { useContactForm } from '../hooks/useContactForm';
+import { useLazySection } from '../hooks/useLazyLoad';
+
+// Dynamic imports for heavy components
+const MapComponent = dynamic(() => import('../components/ui/MapComponent'), {
+  loading: () => <div className="w-full h-96 bg-ocean-100 animate-pulse rounded-lg" />
+});
+
+export default function HomePage() {
+  const contactForm = useContactForm();
+  const amenitiesSection = useLazySection({ rootMargin: '300px' });
+  const locationSection = useLazySection({ rootMargin: '200px' });
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const success = await contactForm.submitForm();
+    if (success) {
+      alert('Thank you for your message! We will contact you soon.');
+    } else {
+      alert('There was an error sending your message. Please try again.');
+    }
+  };
+
+  return (
+    <>
+      <HeroSection />
+      <PropertyPreview />
+      
+      {/* About Section - SEO Optimized */}
+      <section id="about" className="section-padding bg-white text-gray-800">
+        <div className="max-w-6xl mx-auto container-fluid">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
+                Luxury Beachfront Living in Uvero Alto, Punta Cana
+              </h2>
+              <div className="space-y-4 text-lg text-warm-gray-700">
+                <p>
+                  Ocean Paradise represents the pinnacle of <strong>luxury beachfront condos in Punta Cana</strong>, 
+                  offering 468 exclusive residences in the pristine shores of <strong>Uvero Alto</strong>. 
+                  Each unit is designed to maximize ocean views and natural light, creating a seamless 
+                  connection with the Caribbean's natural beauty.
+                </p>
+                <p>
+                  Located on one of <strong>Punta Cana's most exclusive beaches</strong>, our development offers 
+                  <em>condominios de lujo frente al mar</em> with world-class amenities including private beach access, 
+                  infinity pools, spa services, and gourmet restaurants. Whether you're seeking a vacation home, 
+                  investment property, or permanent residence, Ocean Paradise delivers an unparalleled lifestyle.
+                </p>
+                <p className="text-ocean-700 font-medium">
+                  Pre-construction pricing available • Flexible payment plans • Guaranteed ROI programs
+                </p>
+              </div>
+              <div className="mt-8 space-x-4">
+                <Link href="/properties" className="btn-primary">
+                  Explore Properties
+                </Link>
+                <Link href="/investment" className="btn-secondary">
+                  Investment Guide
+                </Link>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+              className="relative"
+            >
+              <Image
+                src="/pooloceanview.jpg"
+                alt="Ocean Paradise luxury beachfront condos pool and ocean view in Uvero Alto"
+                width={600}
+                height={400}
+                className="rounded-lg shadow-xl w-full"
+                priority
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Location Section - SEO Optimized */}
+      <section ref={locationSection.elementRef} id="location" className="section-padding bg-ocean-50">
+        {locationSection.isIntersecting && (
+          <div className="max-w-6xl mx-auto container-fluid">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800">
+                Prime Location in Uvero Alto Beach
+              </h2>
+              <p className="text-xl text-warm-gray-700 max-w-3xl mx-auto">
+                Discover the perfect <strong>beachfront location in Punta Cana</strong>. Ocean Paradise is strategically 
+                positioned in <strong>Uvero Alto</strong>, offering pristine beaches, crystal-clear waters, and easy access 
+                to world-class amenities. Just 15 minutes from Punta Cana International Airport.
+              </p>
+            </motion.div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+              >
+                <h3 className="text-2xl font-serif font-bold mb-6 text-ocean-700">
+                  Why Uvero Alto?
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <span className="text-ocean-600 mr-3">•</span>
+                    <div>
+                      <strong>Pristine Beaches:</strong> Miles of untouched white sand beaches, 
+                      perfect for <em>playa privada</em> experiences
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-ocean-600 mr-3">•</span>
+                    <div>
+                      <strong>Exclusive Location:</strong> Away from crowds, surrounded by luxury resorts 
+                      and championship golf courses
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-ocean-600 mr-3">•</span>
+                    <div>
+                      <strong>Investment Growth:</strong> Rapidly developing area with strong appreciation 
+                      potential for <em>bienes raíces</em>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-ocean-600 mr-3">•</span>
+                    <div>
+                      <strong>Accessibility:</strong> 15 minutes to airport, 30 minutes to downtown Punta Cana
+                    </div>
+                  </li>
+                </ul>
+                <div className="mt-8">
+                  <Link href="/location" className="btn-primary">
+                    Explore the Area
+                  </Link>
+                </div>
+              </motion.div>
+              
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+                className="h-96 rounded-lg overflow-hidden shadow-xl"
+              >
+                <Suspense fallback={<div className="w-full h-full bg-ocean-100 animate-pulse" />}>
+                  <MapComponent height="h-full" interactive={true} />
+                </Suspense>
+              </motion.div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Amenities Section - SEO Optimized */}
+      <section ref={amenitiesSection.elementRef} id="amenities" className="section-padding bg-white">
+        {amenitiesSection.isIntersecting && (
+          <div className="max-w-6xl mx-auto container-fluid">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800">
+                World-Class Resort Amenities
+              </h2>
+              <p className="text-xl text-warm-gray-700 max-w-3xl mx-auto">
+                Experience luxury living with our comprehensive amenities designed for the discerning resident. 
+                From <strong>private beach clubs</strong> to <strong>infinity pools with ocean views</strong>, 
+                every detail enhances your Caribbean lifestyle.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+            >
+              {[
+                { icon: FaUmbrellaBeach, name: "Private Beach Club", description: "Club de playa privado" },
+                { icon: FaWater, name: "Infinity Pools", description: "Piscinas infinitas" },
+                { icon: FaFutbol, name: "Sports Courts", description: "Canchas deportivas" },
+                { icon: FaSpa, name: "Luxury Spa", description: "Spa de lujo" },
+                { icon: FaDumbbell, name: "Fitness Center", description: "Gimnasio completo" },
+                { icon: FaUtensils, name: "Gourmet Restaurants", description: "Restaurantes gourmet" },
+                { icon: FaChild, name: "Kids Club", description: "Club infantil" },
+                { icon: FaConciergeBell, name: "Concierge Services", description: "Servicios de concierge" },
+              ].map((amenity, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  className="bg-ocean-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow"
+                >
+                  <amenity.icon className="text-4xl text-ocean-600 mx-auto mb-4" />
+                  <h3 className="font-semibold text-lg mb-1">{amenity.name}</h3>
+                  <p className="text-sm text-warm-gray-600 italic">{amenity.description}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
+              className="text-center mt-12"
+            >
+              <Link href="/amenities" className="btn-primary">
+                Discover All Amenities
+              </Link>
+            </motion.div>
+          </div>
+        )}
+      </section>
+
+      {/* Contact Section - Local SEO Optimized */}
+      <section id="contact" className="section-padding bg-ocean-800 text-white">
+        <div className="max-w-6xl mx-auto container-fluid">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">
+              Schedule Your Private Tour
+            </h2>
+            <p className="text-xl text-ocean-100 max-w-3xl mx-auto">
+              Visit Ocean Paradise in <strong>Uvero Alto, Punta Cana</strong> and discover your dream 
+              beachfront home. Our sales team is ready to show you available units and investment opportunities.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            >
+              <h3 className="text-2xl font-serif font-bold mb-6">Get in Touch</h3>
+              <form onSubmit={handleFormSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name / Su Nombre"
+                    value={contactForm.data.name}
+                    onChange={(e) => contactForm.updateField('name', e.target.value)}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                    required
+                  />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address / Correo Electrónico"
+                    value={contactForm.data.email}
+                    onChange={(e) => contactForm.updateField('email', e.target.value)}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                    required
+                  />
+                </div>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone Number / Teléfono"
+                  value={contactForm.data.phone}
+                  onChange={(e) => contactForm.updateField('phone', e.target.value)}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                />
+                <textarea
+                  name="message"
+                  placeholder="Your Message / Su Mensaje"
+                  value={contactForm.data.message}
+                  onChange={(e) => contactForm.updateField('message', e.target.value)}
+                  rows={4}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                />
+                <button
+                  type="submit"
+                  disabled={contactForm.isSubmitting}
+                  className="w-full btn-hero-primary disabled:opacity-50"
+                >
+                  {contactForm.isSubmitting ? 'Sending...' : 'Send Message / Enviar Mensaje'}
+                </button>
+              </form>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+              className="space-y-8"
+            >
+              <div>
+                <h3 className="text-2xl font-serif font-bold mb-4">Sales Office Location</h3>
+                <address className="not-italic space-y-2 text-ocean-100">
+                  <p className="font-semibold">Ocean Paradise Sales Center</p>
+                  <p>Uvero Alto Beach, Punta Cana</p>
+                  <p>La Altagracia 23000</p>
+                  <p>Dominican Republic / República Dominicana</p>
+                </address>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="text-xl font-semibold mb-4">Contact Methods</h4>
+                <a href="tel:+18095551234" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                  <FaPhone className="text-xl" />
+                  <span>+1 (809) 555-1234</span>
+                </a>
+                <a href="https://wa.me/18095551234" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                  <FaWhatsapp className="text-xl" />
+                  <span>WhatsApp: +1 (809) 555-1234</span>
+                </a>
+                <a href="mailto:info@oceanparadise.do" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                  <FaEnvelope className="text-xl" />
+                  <span>info@oceanparadise.do</span>
+                </a>
+              </div>
+
+              <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+                <h4 className="text-xl font-semibold mb-3">Office Hours / Horario</h4>
+                <div className="space-y-1 text-ocean-100">
+                  <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                  <p>Saturday: 10:00 AM - 5:00 PM</p>
+                  <p>Sunday: By Appointment / Con Cita</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

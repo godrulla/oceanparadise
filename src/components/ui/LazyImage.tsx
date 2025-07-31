@@ -56,24 +56,12 @@ export default function LazyImage({
     onError?.();
   };
 
-  // Generate a simple blur placeholder if none provided (client-side only)
+  // Generate a simple blur placeholder that works consistently on server and client
   const generateBlurDataURL = (w: number = 10, h: number = 10) => {
-    if (typeof window === 'undefined') {
-      // Return a simple data URL for SSR
-      return `data:image/svg+xml;base64,${btoa(
-        `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#f3f4f6"/></svg>`
-      )}`;
-    }
-    
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.fillStyle = '#f3f4f6';
-      ctx.fillRect(0, 0, w, h);
-    }
-    return canvas.toDataURL();
+    // Use a consistent SVG data URL for both server and client
+    return `data:image/svg+xml;base64,${btoa(
+      `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#f3f4f6"/></svg>`
+    )}`;
   };
 
   const defaultBlurDataURL = blurDataURL || generateBlurDataURL();
@@ -120,17 +108,6 @@ export default function LazyImage({
         </motion.div>
       )}
 
-      {/* Low-quality placeholder for immediate display */}
-      {!priority && !imageLoaded && (
-        <div
-          className="absolute inset-0 bg-gray-200"
-          style={{
-            backgroundImage: `url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${width || 400} ${height || 300}'%3E%3Crect width='${width || 400}' height='${height || 300}' fill='%23f3f4f6'/%3E%3C/svg%3E")`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-      )}
     </div>
   );
 }
