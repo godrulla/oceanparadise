@@ -96,9 +96,11 @@ export default function AboutClient() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
                 >
+                  <source src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"} type="video/mp4" />
+                  <source src="/videos/overall-views-flyover.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -127,9 +129,11 @@ export default function AboutClient() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
                 >
+                  <source src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"} type="video/mp4" />
+                  <source src="/videos/beachfront-2bedroom-condo.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </motion.div>
@@ -262,9 +266,11 @@ export default function AboutClient() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
                 >
+                  <source src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"} type="video/mp4" />
+                  <source src="/videos/beachside-pool.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
@@ -293,9 +299,11 @@ export default function AboutClient() {
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
                 >
+                  <source src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"} type="video/mp4" />
+                  <source src="/videos/beach-penthouse.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </motion.div>
