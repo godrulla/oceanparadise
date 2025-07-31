@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -12,6 +13,19 @@ import {
 } from 'react-icons/fa';
 
 export default function AboutClient() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white dark:bg-midnight-100">
       
@@ -83,8 +97,9 @@ export default function AboutClient() {
                   loop
                   playsInline
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
                 >
-                  <source src="/videos/overall-views-flyover-optimized.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
               </motion.div>
@@ -113,8 +128,9 @@ export default function AboutClient() {
                   loop
                   playsInline
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
                 >
-                  <source src="/videos/beachfront-2bedroom-condo-optimized.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
                 </video>
               </motion.div>
             </div>
@@ -247,8 +263,9 @@ export default function AboutClient() {
                   loop
                   playsInline
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
                 >
-                  <source src="/videos/beachside-pool-optimized.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
               </motion.div>
@@ -277,8 +294,9 @@ export default function AboutClient() {
                   loop
                   playsInline
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
                 >
-                  <source src="/videos/beach-penthouse-optimized.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
                 </video>
               </motion.div>
             </div>
