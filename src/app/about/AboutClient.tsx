@@ -14,6 +14,12 @@ import {
 
 export default function AboutClient() {
   const [isMobile, setIsMobile] = useState(false);
+  const [videoLoading, setVideoLoading] = useState({
+    video1: true,
+    video2: true,
+    video3: true,
+    video4: true
+  });
   const video1Ref = useRef<HTMLVideoElement>(null);
   const video2Ref = useRef<HTMLVideoElement>(null);
   const video3Ref = useRef<HTMLVideoElement>(null);
@@ -42,35 +48,63 @@ export default function AboutClient() {
     }
   };
 
-  // Force video loading and play on mount
+  // Lazy load and play videos when they come into view
   useEffect(() => {
-    const loadAndPlayVideos = () => {
-      const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
-      videos.forEach((video) => {
-        if (video) {
-          // Force load
-          video.load();
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '50px 0px'
+    };
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const video = entry.target as HTMLVideoElement;
           
-          // Try to play after a short delay
+          // Load video if not already loaded
+          if (video.readyState === 0) {
+            video.load();
+            
+            // Update loading state when video starts loading
+            const videoId = video.dataset.videoId as keyof typeof videoLoading;
+            if (videoId) {
+              setVideoLoading(prev => ({ ...prev, [videoId]: false }));
+            }
+          }
+          
+          // Try to play the video after a short delay
           setTimeout(() => {
             const playPromise = video.play();
             if (playPromise !== undefined) {
               playPromise.then(() => {
-                console.log('Video playing successfully');
+                console.log(`Video ${video.dataset.videoId} playing successfully`);
               }).catch(error => {
-                console.log('Video autoplay failed, will play on user interaction:', error);
-                // Add a play button overlay if autoplay fails
-                video.setAttribute('data-autoplay-failed', 'true');
+                console.log(`Video ${video.dataset.videoId} autoplay failed:`, error);
               });
             }
-          }, 100);
+          }, 200);
+          
+          // Stop observing this video once it's loaded
+          videoObserver.unobserve(video);
         }
       });
-    };
+    }, observerOptions);
 
-    // Wait for component to mount and videos to be ready
-    const timer = setTimeout(loadAndPlayVideos, 500);
-    return () => clearTimeout(timer);
+    // Observe all videos
+    const videos = [
+      { ref: video1Ref.current, id: 'video1' },
+      { ref: video2Ref.current, id: 'video2' },
+      { ref: video3Ref.current, id: 'video3' },
+      { ref: video4Ref.current, id: 'video4' }
+    ];
+    
+    videos.forEach(({ ref: video, id }) => {
+      if (video) {
+        video.dataset.videoId = id;
+        videoObserver.observe(video);
+      }
+    });
+
+    return () => videoObserver.disconnect();
   }, [isMobile]);
 
   return (
@@ -140,11 +174,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video1Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
                   onLoadedData={() => console.log('Video 1 loaded')}
@@ -175,11 +208,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video2Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
                   onLoadedData={() => console.log('Video 2 loaded')}
@@ -314,11 +346,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video3Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
                   onLoadedData={() => console.log('Video 3 loaded')}
@@ -349,11 +380,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video4Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
                   onLoadedData={() => console.log('Video 4 loaded')}
