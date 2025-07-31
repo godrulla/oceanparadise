@@ -12,6 +12,39 @@ import ImageGalleryModal, { useImageGallery } from '@/components/ui/ImageGallery
 import { getPropertyGalleryImages } from '@/lib/utils/imageMapping';
 import { getFloorPlanPath } from '@/lib/utils/floorPlanMapping';
 
+// View label utility function
+const getViewLabel = (view: Property['view']) => {
+  switch (view) {
+    case 'ocean': return 'Ocean View';
+    case 'garden': return 'Garden View';
+    case 'pool': return 'Pool View';
+    case 'partial-ocean': return 'Partial Ocean View';
+    default: return 'View';
+  }
+};
+
+// Enhanced property descriptions based on catalog information
+const getEnhancedDescription = (property: Property): string => {
+  const viewDescription = getViewLabel(property.view).toLowerCase();
+  
+  switch (property.type) {
+    case '1-bedroom':
+      return `Experience modern open-concept design with tropical elegance in this ${property.size}m² one-bedroom residence. Features intelligent design for fluidity and aesthetics with private balconies offering ${viewDescription}s. Includes premium porcelain floors, European modular kitchen cabinets with soft-close system, modern bathroom with tempered glass shower, and smart home features including LED lighting and USB outlets. Perfect for sophisticated living in Uvero Alto.`;
+    
+    case '2-bedroom':
+      return `Discover this spacious ${property.size}m² two-bedroom residence featuring an open-concept living room flooded with natural light and equipped with modern finishes that elevate every detail of the space. Includes ${property.bathrooms} full bathroom${property.bathrooms > 1 ? 's' : ''}, premium European kitchen with waterproof countertops, and ${viewDescription}s from private balconies. Smart electrical systems with 110V/220V compatibility and pre-installed Split A/C ensure year-round comfort.`;
+    
+    case 'penthouse':
+      return `Exclusive penthouse combining elegance and coastal sophistication with principal level plus rooftop terrace featuring rest area, outdoor dining, solarium and jacuzzi - the perfect place to relax with ocean views. This ${property.size}m² luxury residence offers ${viewDescription}s, premium finishes including anti-slip porcelain exterior flooring, tempered glass railings, and optional BBQ zone. Features reinforced concrete construction with anti-seismic design and sustainable, energy-efficient materials.`;
+    
+    case 'studio':
+      return `Compact yet elegant ${property.size}m² studio designed with modern concepts and tropical sophistication. Features private balcony with ${viewDescription}s, premium finishes including large-format porcelain floors, contemporary kitchen with European cabinets, and modern bathroom with premium ceramics. Smart home technology includes LED lighting, USB outlets, and pre-installed air conditioning for optimal comfort.`;
+    
+    default:
+      return `This beautiful ${property.type.replace('-', ' ')} offers premium luxury living in Ocean Paradise Beach Condos, Uvero Alto. With ${property.bathrooms} bathroom${property.bathrooms > 1 ? 's' : ''} and ${property.size}m² of intelligently designed living space, featuring ${viewDescription}s and modern amenities. Includes reinforced concrete construction, premium finishes, and smart home features for the ultimate Caribbean lifestyle experience.`;
+  }
+};
+
 export default function PropertyDetailPage() {
   const params = useParams();
   const property = getPropertyById(params.id as string);
@@ -41,17 +74,6 @@ export default function PropertyDetailPage() {
   }
 
   const relatedProperties = getRelatedProperties(property.id, property.type, 3);
-
-
-  const getViewLabel = (view: Property['view']) => {
-    switch (view) {
-      case 'ocean': return 'Ocean View';
-      case 'garden': return 'Garden View';
-      case 'pool': return 'Pool View';
-      case 'partial-ocean': return 'Partial Ocean View';
-      default: return 'View';
-    }
-  };
 
   const monthlyRent = calculateMonthlyRent(property.price);
   const annualROI = calculateAnnualROI();
@@ -291,7 +313,7 @@ export default function PropertyDetailPage() {
               <div className="mb-8">
                 <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">Description</h2>
                 <p className="text-gray-600 leading-relaxed">
-                  {property.description || `This beautiful ${property.type.replace('-', ' ')} offers modern luxury living in the heart of Ocean Paradise. With ${property.bathrooms} bathroom${property.bathrooms > 1 ? 's' : ''} and ${property.size}m² of carefully designed living space, this property represents the perfect blend of comfort and elegance. The ${getViewLabel(property.view).toLowerCase()} adds to the serene atmosphere, making this an ideal choice for both personal enjoyment and investment purposes.`}
+                  {property.description || getEnhancedDescription(property)}
                 </p>
               </div>
 

@@ -387,7 +387,7 @@ function PropertiesPageContent() {
   return (
     <div className="min-h-screen bg-white">
       {/* SEO Optimized Hero Section */}
-      <section className="relative h-[50vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
+      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1

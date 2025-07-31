@@ -66,23 +66,27 @@ export default function HomePage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800 dark:text-dark-ocean-700">
-                Luxury Beachfront Living in Uvero Alto, Punta Cana
+                Where the Best Memories Begin
               </h2>
               <div className="space-y-4 text-lg text-warm-gray-700 dark:text-dark-ocean-600">
                 <p>
-                  Ocean Paradise represents the pinnacle of <strong>luxury beachfront condos in Punta Cana</strong>, 
-                  offering 468 exclusive residences in the pristine shores of <strong>Uvero Alto</strong>. 
-                  Each unit is designed to maximize ocean views and natural light, creating a seamless 
-                  connection with the Caribbean's natural beauty.
+                  Welcome to Ocean Paradise, a visionary community in <strong>Uvero Alto, Punta Cana</strong>, where 
+                  luxury, nature, and innovation intertwine to offer you a life experience like no other. Here, 
+                  every dawn over the ocean is a reminder that you deserve the best.
                 </p>
                 <p>
-                  Located on one of <strong>Punta Cana's most exclusive beaches</strong>, our development offers 
-                  <em>condominios de lujo frente al mar</em> with world-class amenities including private beach access, 
-                  infinity pools, spa services, and gourmet restaurants. Whether you're seeking a vacation home, 
-                  investment property, or permanent residence, Ocean Paradise delivers an unparalleled lifestyle.
+                  <strong>Ocean Paradise is not just a residence</strong> - it's a daily invitation to live 
+                  immersed in natural beauty. The refined comfort and effortless rhythm of Caribbean coastal 
+                  life create an experience where <em>intelligent design meets fluidity and aesthetics</em>, 
+                  offering spectacular ocean, pool, and tropical garden views.
+                </p>
+                <p>
+                  Our development features <strong>shaded pedestrian paths and recreation areas</strong>, 
+                  thoughtfully planned common spaces for events and relaxation, and a <strong>secure, 
+                  comfortable, and modern lifestyle</strong> that reflects the true essence of Caribbean luxury.
                 </p>
                 <p className="text-ocean-700 dark:text-dark-ocean-600 font-medium">
-                  Pre-construction pricing available • Flexible payment plans • Guaranteed ROI programs
+                  Pre-construction starting from $147,500 • Golf cart reception service • Premium arrival experience
                 </p>
               </div>
               <div className="mt-8 space-x-4">
@@ -208,9 +212,9 @@ export default function HomePage() {
                 World-Class Resort Amenities
               </h2>
               <p className="text-xl text-warm-gray-700 dark:text-dark-ocean-600 max-w-3xl mx-auto">
-                Experience luxury living with our comprehensive amenities designed for the discerning resident. 
-                From <strong>private beach clubs</strong> to <strong>infinity pools with ocean views</strong>, 
-                every detail enhances your Caribbean lifestyle.
+                From the moment you arrive, owners and guests are welcomed in our <strong>elegant lobby</strong> 
+                and transported by <strong>golf cart directly to your unit</strong> - a comfortable, personalized 
+                experience full of Caribbean charm. Every amenity is designed to enhance your exclusive lifestyle.
               </p>
             </motion.div>
 
@@ -221,14 +225,14 @@ export default function HomePage() {
               className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
             >
               {[
-                { icon: FaUmbrellaBeach, name: "Private Beach Club", description: "Club de playa privado" },
-                { icon: FaWater, name: "Infinity Pools", description: "Piscinas infinitas" },
-                { icon: FaFutbol, name: "Sports Courts", description: "Canchas deportivas" },
-                { icon: FaSpa, name: "Luxury Spa", description: "Spa de lujo" },
-                { icon: FaDumbbell, name: "Fitness Center", description: "Gimnasio completo" },
-                { icon: FaUtensils, name: "Gourmet Restaurants", description: "Restaurantes gourmet" },
-                { icon: FaChild, name: "Kids Club", description: "Club infantil" },
-                { icon: FaConciergeBell, name: "Concierge Services", description: "Servicios de concierge" },
+                { icon: FaUmbrellaBeach, name: "Private Beach Club", description: "Direct ocean access" },
+                { icon: FaWater, name: "Infinity Pools", description: "Ocean-facing pools" },
+                { icon: FaConciergeBell, name: "Golf Cart Service", description: "Direct to unit transport" },
+                { icon: FaSpa, name: "Modern Gym & Spa", description: "Professional equipment" },
+                { icon: FaDumbbell, name: "Rooftop Amenities", description: "Bar lounge & rest areas" },
+                { icon: FaUtensils, name: "Commercial Complex", description: "Restaurants & boutiques" },
+                { icon: FaChild, name: "Kids Club", description: "Within complex recreation" },
+                { icon: FaShoppingBag, name: "Supermarket", description: "On-site convenience" },
               ].map((amenity, index) => (
                 <motion.div
                   key={index}
@@ -269,11 +273,12 @@ export default function HomePage() {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 dark:text-dark-ocean-700">
-              Schedule Your Private Tour
+              Reserve Your Paradise Now
             </h2>
             <p className="text-xl text-ocean-100 dark:text-dark-ocean-600 max-w-3xl mx-auto">
-              Visit Ocean Paradise in <strong>Uvero Alto, Punta Cana</strong> and discover your dream 
-              beachfront home. Our sales team is ready to show you available units and investment opportunities.
+              Experience the <strong>premium arrival service</strong> at Ocean Paradise - from our elegant, 
+              climatized lobby to <strong>golf cart transportation directly to your unit</strong>. 
+              Discover a comfortable, personalized experience full of Caribbean charm in <strong>Uvero Alto, Punta Cana</strong>.
             </p>
           </motion.div>
 

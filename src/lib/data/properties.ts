@@ -118,6 +118,34 @@ export const amenities: Amenity[] = [
     description: 'On-site supermarket and boutique shops for convenience',
     icon: '🛍️',
     category: 'services'
+  },
+  {
+    id: 'golf-cart-service',
+    name: 'Golf Cart Transportation',
+    description: 'Premium golf cart service directly from elegant lobby to your unit',
+    icon: '🚗',
+    category: 'services'
+  },
+  {
+    id: 'rooftop-amenities',
+    name: 'Rooftop Bar & Lounge',
+    description: 'Exclusive rooftop areas with bar, lounge, and panoramic ocean views',
+    icon: '🌅',
+    category: 'entertainment'
+  },
+  {
+    id: 'commercial-complex',
+    name: 'Commercial Complex',
+    description: 'Integrated restaurants, cafés, boutiques, and business center within development',
+    icon: '🏢',
+    category: 'services'
+  },
+  {
+    id: 'smart-systems',
+    name: 'Intelligent Security Systems',
+    description: '24/7 surveillance with smart security technology and controlled access',
+    icon: '📱',
+    category: 'services'
   }
 ];
 

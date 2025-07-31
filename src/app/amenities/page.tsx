@@ -263,7 +263,7 @@ export default function AmenitiesPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
       {/* Minimal Hero Section */}
-      <section className="relative h-[40vh] bg-gradient-to-r from-ocean-900/90 to-ocean-700/90 flex items-center justify-center">
+      <section className="relative h-[40vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
         <div className="text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
