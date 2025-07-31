@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
@@ -12,6 +12,18 @@ export default function HeroSection({
   posterSrc = '/hero-poster.jpg'
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <section 
@@ -28,23 +40,11 @@ export default function HeroSection({
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster={posterSrc}
           className="absolute inset-0 w-full h-full object-cover"
+          src={isMobile ? "/hero-optimized-720p.mp4" : "/hero-optimized-1080p.mp4"}
         >
-          {/* Responsive video sources - optimized versions */}
-          <source 
-            src="/hero-optimized-720p.mp4" 
-            type="video/mp4" 
-            media="(max-width: 768px)" 
-          />
-          <source 
-            src="/hero-optimized-1080p.mp4" 
-            type="video/mp4" 
-            media="(min-width: 769px)" 
-          />
-          {/* Fallback for older browsers */}
-          <source src="/hero-optimized-1080p.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         
