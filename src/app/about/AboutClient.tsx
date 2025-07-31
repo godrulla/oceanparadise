@@ -42,32 +42,36 @@ export default function AboutClient() {
     }
   };
 
-  // Try to play videos when they come into view
+  // Force video loading and play on mount
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const video = entry.target as HTMLVideoElement;
+    const loadAndPlayVideos = () => {
+      const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
+      videos.forEach((video) => {
+        if (video) {
+          // Force load
+          video.load();
+          
+          // Try to play after a short delay
+          setTimeout(() => {
             const playPromise = video.play();
             if (playPromise !== undefined) {
-              playPromise.catch(error => {
-                console.log('Video autoplay failed:', error);
+              playPromise.then(() => {
+                console.log('Video playing successfully');
+              }).catch(error => {
+                console.log('Video autoplay failed, will play on user interaction:', error);
+                // Add a play button overlay if autoplay fails
+                video.setAttribute('data-autoplay-failed', 'true');
               });
             }
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+          }, 100);
+        }
+      });
+    };
 
-    const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
-    videos.forEach(video => {
-      if (video) observer.observe(video);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+    // Wait for component to mount and videos to be ready
+    const timer = setTimeout(loadAndPlayVideos, 500);
+    return () => clearTimeout(timer);
+  }, [isMobile]);
 
   return (
     <div className="min-h-screen bg-white dark:bg-midnight-100">
@@ -141,11 +145,11 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
-                  onClick={() => playVideo(video1Ref)}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
+                  onLoadedData={() => console.log('Video 1 loaded')}
+                  onError={(e) => console.log('Video 1 error:', e)}
                 >
-                  <source src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"} type="video/mp4" />
-                  <source src="/videos/overall-views-flyover.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -176,11 +180,11 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
-                  onClick={() => playVideo(video2Ref)}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
+                  onLoadedData={() => console.log('Video 2 loaded')}
+                  onError={(e) => console.log('Video 2 error:', e)}
                 >
-                  <source src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"} type="video/mp4" />
-                  <source src="/videos/beachfront-2bedroom-condo.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </motion.div>
@@ -315,11 +319,11 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
-                  onClick={() => playVideo(video3Ref)}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
+                  onLoadedData={() => console.log('Video 3 loaded')}
+                  onError={(e) => console.log('Video 3 error:', e)}
                 >
-                  <source src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"} type="video/mp4" />
-                  <source src="/videos/beachside-pool.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
@@ -350,11 +354,11 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
-                  onClick={() => playVideo(video4Ref)}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
+                  onLoadedData={() => console.log('Video 4 loaded')}
+                  onError={(e) => console.log('Video 4 error:', e)}
                 >
-                  <source src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"} type="video/mp4" />
-                  <source src="/videos/beach-penthouse.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </motion.div>
