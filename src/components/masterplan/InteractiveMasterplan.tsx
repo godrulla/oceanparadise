@@ -102,16 +102,16 @@ const getBuildingStats = (): Record<string, ProcessedBuildingData> => {
 // --- End of moved logic ---
 
 const staticBuildingData = {
-  A: { name: 'Building A', link: '/properties?building=A', coords: { top: '28%', left: '50%' } },
-  B: { name: 'Building B', link: '/properties?building=B', coords: { top: '49%', left: '50%' } },
-  C: { name: 'Building C', link: '/properties?building=C', coords: { top: '55.5%', left: '35.6%' } },
-  D: { name: 'Building D', link: '/properties?building=D', coords: { top: '77.7%', left: '33.8%' } },
-  E: { name: 'Building E', link: '/properties?building=E', coords: { top: '84.4%', left: '22%' } },
-  F: { name: 'Building F', link: '/properties?building=F', coords: { top: '62.2%', left: '18.1%' } },
-  G: { name: 'Building G', link: '/properties?building=G', coords: { top: '50%', left: '10%' } },
-  H: { name: 'Building H', link: '/properties?building=H', coords: { top: '42.2%', left: '28.1%' } },
-  I: { name: 'Building I', link: '/properties?building=I', coords: { top: '20%', left: '18%' } },
-  J: { name: 'Building J', link: '/properties?building=J', coords: { top: '14.4%', left: '31.1%' } },
+  A: { name: 'Building A', link: '/properties?building=A', coords: { top: '23%', left: '53%' } },
+  B: { name: 'Building B', link: '/properties?building=B', coords: { top: '53%', left: '53%' } },
+  C: { name: 'Building C', link: '/properties?building=C', coords: { top: '53%', left: '33%' } },
+  D: { name: 'Building D', link: '/properties?building=D', coords: { top: '77.7%', left: '38%' } },
+  E: { name: 'Building E', link: '/properties?building=E', coords: { top: '84.4%', left: '25%' } },
+  F: { name: 'Building F', link: '/properties?building=F', coords: { top: '56%', left: '21%' } },
+  G: { name: 'Building G', link: '/properties?building=G', coords: { top: '55%', left: '7%' } },
+  H: { name: 'Building H', link: '/properties?building=H', coords: { top: '40%', left: '24%' } },
+  I: { name: 'Building I', link: '/properties?building=I', coords: { top: '9%', left: '16%' } },
+  J: { name: 'Building J', link: '/properties?building=J', coords: { top: '7%', left: '28%' } },
 };
 
 interface BuildingInfo {
@@ -140,7 +140,8 @@ const ClickableArea = ({ info }: ClickableAreaProps) => {
     >
       <Link
         href={info.link}
-        className="block w-10 h-10 rounded-full bg-cyan-400/30 hover:bg-cyan-400/50 transition-colors duration-200 cursor-pointer border-2 border-cyan-200"
+        className="block rounded-full bg-transparent hover:bg-white/10 transition-colors duration-200 cursor-pointer"
+        style={{ width: '160px', height: '160px' }}
         title={`Click to view ${info.name} units`}
       >
         <span className="sr-only">{info.name}</span>

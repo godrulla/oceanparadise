@@ -463,19 +463,19 @@ export default function PropertyDetailPage() {
                 <div className="space-y-3">
                   {property.available ? (
                     <>
-                      <Link href={createContactUrl('schedule-viewing')} className="btn-primary w-full text-center block">
+                      <Link href={createContactUrl('schedule-viewing')} className="btn-primary w-full text-center block !text-gray-800">
                         Schedule Viewing
                       </Link>
-                      <Link href={createContactUrl('request-info')} className="btn-secondary w-full text-center block">
+                      <Link href={createContactUrl('request-info')} className="btn-secondary w-full text-center block !text-gray-800">
                         Request Info
                       </Link>
                     </>
                   ) : (
                     <>
-                      <Link href={createContactUrl('join-waitlist')} className="btn-secondary w-full text-center block">
+                      <Link href={createContactUrl('join-waitlist')} className="btn-secondary w-full text-center block !text-gray-800">
                         Join Waitlist
                       </Link>
-                      <Link href="/properties" className="btn-primary w-full text-center block">
+                      <Link href="/properties" className="btn-primary w-full text-center block !text-gray-800">
                         View Similar
                       </Link>
                     </>

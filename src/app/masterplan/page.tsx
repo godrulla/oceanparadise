@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaBuilding, FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand } from 'react-icons/fa';
+import { FaBuilding, FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import InteractiveMasterplan from '../../components/masterplan/InteractiveMasterplan';
 import propertiesData from '@/lib/data/properties.json';
 
@@ -46,6 +46,10 @@ interface ProcessedBuildingStats extends Omit<BuildingStats, 'types'> {
 
 export default function MasterplanPage() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [isAutoScrolling, setIsAutoScrolling] = useState(true);
 
   // Calculate building data from properties
   const buildingData = propertiesData.reduce((acc: Record<string, BuildingStats>, property: Property) => {
@@ -63,7 +67,13 @@ export default function MasterplanPage() {
     }
     
     acc[block].total++;
-    acc[block].totalPrice += property.price;
+    
+    // Only include properties with actual prices (not 0) in calculations
+    if (property.price > 0) {
+      acc[block].totalPrice += property.price;
+      acc[block].priceRange.min = Math.min(acc[block].priceRange.min, property.price);
+      acc[block].priceRange.max = Math.max(acc[block].priceRange.max, property.price);
+    }
     
     if (property.available) {
       acc[block].available++;
@@ -72,8 +82,6 @@ export default function MasterplanPage() {
     }
     
     acc[block].types.add(property.type);
-    acc[block].priceRange.min = Math.min(acc[block].priceRange.min, property.price);
-    acc[block].priceRange.max = Math.max(acc[block].priceRange.max, property.price);
     
     return acc;
   }, {});
@@ -82,11 +90,17 @@ export default function MasterplanPage() {
   const processedBuildingData: Record<string, ProcessedBuildingStats> = {};
   Object.keys(buildingData).forEach(block => {
     const blockData = buildingData[block];
+    // Count properties with actual prices for average calculation
+    const propertiesWithPrice = propertiesData.filter(p => p.block === block && p.price > 0).length;
     processedBuildingData[block] = {
       ...blockData,
-      avgPrice: Math.round(blockData.totalPrice / blockData.total),
+      avgPrice: propertiesWithPrice > 0 ? Math.round(blockData.totalPrice / propertiesWithPrice) : 0,
       types: Array.from(blockData.types),
-      availabilityRate: Math.round((blockData.available / blockData.total) * 100)
+      availabilityRate: Math.round((blockData.available / blockData.total) * 100),
+      priceRange: {
+        min: blockData.priceRange.min === Infinity ? 0 : blockData.priceRange.min,
+        max: blockData.priceRange.max
+      }
     };
   });
 
@@ -118,6 +132,59 @@ export default function MasterplanPage() {
     if (rate >= 40) return 'text-yellow-600 bg-yellow-100';
     return 'text-red-600 bg-red-100';
   };
+
+  // Carousel navigation functions
+  const scrollLeft = () => {
+    if (carouselRef.current) {
+      setIsAutoScrolling(false);
+      carouselRef.current.scrollBy({ left: -320, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (carouselRef.current) {
+      setIsAutoScrolling(false);
+      carouselRef.current.scrollBy({ left: 320, behavior: 'smooth' });
+    }
+  };
+
+  const updateScrollButtons = () => {
+    if (carouselRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+    }
+  };
+
+  // Auto-scroll functionality
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isAutoScrolling && carouselRef.current) {
+      interval = setInterval(() => {
+        if (carouselRef.current) {
+          const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+          if (scrollLeft >= scrollWidth - clientWidth - 10) {
+            // Reset to beginning
+            carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            // Scroll to next item
+            carouselRef.current.scrollBy({ left: 320, behavior: 'smooth' });
+          }
+        }
+      }, 3000);
+    }
+    return () => clearInterval(interval);
+  }, [isAutoScrolling]);
+
+  // Update scroll buttons on scroll
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (carousel) {
+      carousel.addEventListener('scroll', updateScrollButtons);
+      updateScrollButtons(); // Initial check
+      return () => carousel.removeEventListener('scroll', updateScrollButtons);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">
@@ -348,85 +415,127 @@ export default function MasterplanPage() {
               Building Blocks A - J
             </h2>
             
-            <motion.div
-              variants={stagger}
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8"
-            >
-              {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'].map((block) => {
+            <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 mb-8">
+              {/* Navigation Buttons */}
+              <button
+                onClick={scrollLeft}
+                disabled={!canScrollLeft}
+                className={`absolute left-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-lg border border-gray-200 flex items-center justify-center transition-all duration-300 ${
+                  canScrollLeft 
+                    ? 'text-ocean-600 hover:bg-ocean-50 hover:text-ocean-700 hover:scale-110' 
+                    : 'text-gray-300 cursor-not-allowed opacity-50'
+                }`}
+                onMouseEnter={() => setIsAutoScrolling(false)}
+              >
+                <FaChevronLeft className="text-lg" />
+              </button>
+
+              <button
+                onClick={scrollRight}
+                disabled={!canScrollRight}
+                className={`absolute right-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-lg border border-gray-200 flex items-center justify-center transition-all duration-300 ${
+                  canScrollRight 
+                    ? 'text-ocean-600 hover:bg-ocean-50 hover:text-ocean-700 hover:scale-110' 
+                    : 'text-gray-300 cursor-not-allowed opacity-50'
+                }`}
+                onMouseEnter={() => setIsAutoScrolling(false)}
+              >
+                <FaChevronRight className="text-lg" />
+              </button>
+
+              <div 
+                ref={carouselRef}
+                className="overflow-x-auto scrollbar-hide"
+                onMouseEnter={() => setIsAutoScrolling(false)}
+                onMouseLeave={() => setIsAutoScrolling(true)}
+              >
+                <div className="flex gap-6 px-4 sm:px-6 lg:px-8 pb-4">
+                  {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'].map((block, index) => {
                 const blockData = processedBuildingData[block];
                 if (!blockData) return null;
                 
                 return (
                   <Link href={`/properties?building=${block}`} key={block}>
                     <motion.div
-                      variants={fadeInUp}
-                      className="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition-all duration-300 group cursor-pointer border border-gray-100"
+                      initial={{ opacity: 0, x: 50 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                      className="relative flex-shrink-0 w-80 aspect-[4/3] overflow-hidden rounded-xl group cursor-pointer shadow-lg hover:shadow-xl transition-shadow duration-300"
                     >
-                      {/* Header */}
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center space-x-2">
-                          <FaBuilding className="text-xl text-ocean-600 group-hover:scale-110 transition-transform" />
-                          <h3 className="font-bold text-ocean-700">Block {block}</h3>
+                      {/* Building Image */}
+                      <Image
+                        src={`/images/buildings/building-${block.toLowerCase()}/building-${block.toLowerCase()}.png`}
+                        alt={`Ocean Paradise Building Block ${block}`}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-700"
+                        sizes="320px"
+                      />
+                      
+                      {/* Gradient overlay for text readability */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      
+                      {/* Left side text */}
+                      <div className="absolute left-4 top-4 bottom-4 flex flex-col justify-between max-w-[60%]">
+                        {/* Building name */}
+                        <div>
+                          <h3 className="text-2xl font-bold text-white mb-2">Building {block}</h3>
+                          <div className="space-y-1">
+                            <p className="text-sm text-white/90">
+                              <span className="font-semibold">{blockData.total}</span> Total Units
+                            </p>
+                            <p className="text-sm text-white/90">
+                              <span className="font-semibold text-green-400">{blockData.available}</span> Available
+                            </p>
+                            {blockData.priceRange.min > 0 && (
+                              <p className="text-sm text-white/90 mt-2">
+                                From <span className="font-semibold">{formatPrice(blockData.priceRange.min)}</span>
+                              </p>
+                            )}
+                          </div>
                         </div>
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getAvailabilityColor(blockData.availabilityRate)}`}>
-                          {blockData.availabilityRate}% Available
-                        </span>
-                      </div>
-
-                      {/* Units Info */}
-                      <div className="space-y-2 mb-4">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Total Units:</span>
-                          <span className="font-semibold">{blockData.total}</span>
-                        </div>
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Available:</span>
-                          <span className="font-semibold text-green-600">{blockData.available}</span>
-                        </div>
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Sold:</span>
-                          <span className="font-semibold text-red-600">{blockData.sold}</span>
-                        </div>
-                      </div>
-
-                      {/* Price Range */}
-                      <div className="mb-4">
-                        <div className="text-xs text-gray-500 mb-1">Price Range</div>
-                        <div className="text-sm font-semibold text-gray-800">
-                          {formatPrice(blockData.priceRange.min)} - {formatPrice(blockData.priceRange.max)}
-                        </div>
-                        <div className="text-xs text-gray-500">
-                          Avg: {formatPrice(blockData.avgPrice)}
-                        </div>
-                      </div>
-
-                      {/* Unit Types */}
-                      <div className="mb-4">
-                        <div className="text-xs text-gray-500 mb-2">Unit Types</div>
+                        
+                        {/* Unit types at bottom */}
                         <div className="flex flex-wrap gap-1">
                           {blockData.types.map((type: string) => (
                             <span
                               key={type}
-                              className="px-2 py-1 bg-ocean-100 text-ocean-700 rounded text-xs"
+                              className="px-2 py-1 bg-white/20 backdrop-blur-sm text-white rounded text-xs font-medium"
                             >
                               {type.charAt(0).toUpperCase() + type.slice(1)}
                             </span>
                           ))}
                         </div>
                       </div>
-
-                      {/* Action */}
-                      <div className="text-xs text-blue-600 group-hover:text-blue-700 font-medium">
-                        Click to view units →
+                      
+                      {/* Top right availability badge */}
+                      <div className="absolute top-4 right-4">
+                        <span className={`px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg backdrop-blur-sm ${
+                          blockData.availabilityRate >= 70 ? 'bg-green-500/90 text-white' :
+                          blockData.availabilityRate >= 40 ? 'bg-yellow-500/90 text-white' :
+                          'bg-red-500/90 text-white'
+                        }`}>
+                          {blockData.availabilityRate}% Available
+                        </span>
+                      </div>
+                      
+                      {/* Hover indicator */}
+                      <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="text-white text-sm font-medium flex items-center">
+                          View Units 
+                          <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
                       </div>
                     </motion.div>
                   </Link>
                 );
-              })}
-            </motion.div>
+                  })}
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           {/* Amenities Layout */}
