@@ -6,6 +6,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: 'media',
   theme: {
     extend: {
       colors: {
@@ -87,6 +88,31 @@ const config: Config = {
         },
         'sophisticated-dark': "#374151",
         'luxury-white': "#FEFEFE",
+        // Dark Theme Colors - Elegant Dark Blues
+        'dark-ocean': {
+          50: "#0f172a",   // Darkest
+          100: "#1e293b",  // Very Dark
+          200: "#334155",  // Dark 
+          300: "#475569",  // Medium Dark
+          400: "#64748b",  // Medium
+          500: "#94a3b8",  // Light Medium
+          600: "#cbd5e1",  // Light
+          700: "#e2e8f0",  // Very Light
+          800: "#f1f5f9",  // Almost White
+          900: "#f8fafc",  // Near White
+        },
+        'midnight': {
+          50: "#020617",   // Almost Black
+          100: "#0f172a",  // Very Dark Blue
+          200: "#1e293b",  // Dark Blue
+          300: "#334155",  // Medium Dark Blue
+          400: "#475569",  // Medium Blue
+          500: "#64748b",  // Light Blue Gray
+          600: "#94a3b8",  // Lighter Blue Gray
+          700: "#cbd5e1",  // Light Gray Blue
+          800: "#e2e8f0",  // Very Light
+          900: "#f1f5f9",  // Almost White
+        },
         coral: {
           50: "#fef2f2",
           100: "#fee2e2",

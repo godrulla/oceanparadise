@@ -7,7 +7,7 @@ interface StaticMapProps {
 
 export default function StaticMap({ height = 'h-96', className = '' }: StaticMapProps) {
   return (
-    <div className={`${height} w-full rounded-2xl shadow-lg overflow-hidden ${className} relative bg-gradient-to-br from-ocean-200 via-ocean-300 to-ocean-400`}>
+    <div className={`${height} w-full rounded-2xl shadow-lg overflow-hidden ${className} relative bg-gradient-to-br from-ocean-200 via-ocean-300 to-ocean-400 dark:from-midnight-200 dark:via-midnight-300 dark:to-midnight-400 transition-colors duration-300`}>
       {/* Map Content */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-center">
@@ -17,10 +17,10 @@ export default function StaticMap({ height = 'h-96', className = '' }: StaticMap
           </div>
           
           {/* Location Info */}
-          <div className="bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
-            <h3 className="font-bold text-ocean-800 mb-2">Ocean Paradise</h3>
-            <p className="text-sm text-gray-600 mb-2">Uvero Alto, Punta Cana</p>
-            <div className="text-xs text-gray-500">
+          <div className="bg-white/95 dark:bg-midnight-100/95 backdrop-blur-sm rounded-xl p-4 shadow-lg transition-colors duration-300">
+            <h3 className="font-bold text-ocean-800 dark:text-dark-ocean-700 mb-2">Ocean Paradise</h3>
+            <p className="text-sm text-gray-600 dark:text-dark-ocean-600 mb-2">Uvero Alto, Punta Cana</p>
+            <div className="text-xs text-gray-500 dark:text-dark-ocean-500">
               18.832631°N, 68.6057665°W
             </div>
           </div>
@@ -41,20 +41,20 @@ export default function StaticMap({ height = 'h-96', className = '' }: StaticMap
       </div>
       
       {/* Nearby Locations Info */}
-      <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-lg max-w-xs">
-        <h4 className="font-bold text-ocean-800 text-sm mb-2">Nearby</h4>
+      <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-midnight-100/95 backdrop-blur-sm rounded-xl p-3 shadow-lg max-w-xs transition-colors duration-300">
+        <h4 className="font-bold text-ocean-800 dark:text-dark-ocean-700 text-sm mb-2">Nearby</h4>
         <div className="space-y-1 text-xs">
           <div className="flex justify-between">
-            <span className="text-gray-600">Airport:</span>
-            <span className="text-ocean-600 font-medium">15 min</span>
+            <span className="text-gray-600 dark:text-dark-ocean-600">Airport:</span>
+            <span className="text-ocean-600 dark:text-dark-ocean-500 font-medium">15 min</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-600">Beach:</span>
-            <span className="text-ocean-600 font-medium">Direct</span>
+            <span className="text-gray-600 dark:text-dark-ocean-600">Beach:</span>
+            <span className="text-ocean-600 dark:text-dark-ocean-500 font-medium">Direct</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-600">Hotels:</span>
-            <span className="text-ocean-600 font-medium">2-3 min</span>
+            <span className="text-gray-600 dark:text-dark-ocean-600">Hotels:</span>
+            <span className="text-ocean-600 dark:text-dark-ocean-500 font-medium">2-3 min</span>
           </div>
         </div>
       </div>

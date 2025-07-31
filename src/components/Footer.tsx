@@ -41,15 +41,15 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-ocean-950 text-white py-12">
+    <footer className="bg-ocean-950 dark:bg-midnight-50 text-white dark:text-dark-ocean-800 py-12 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-ocean-800 pb-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-ocean-800 dark:border-midnight-300 pb-8 mb-8">
           {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-bold font-display mb-4 text-silver-400">
+            <h3 className="text-2xl font-bold font-display mb-4 text-silver-400 dark:text-dark-ocean-600">
               Ocean Paradise
             </h3>
-            <p className="text-ocean-200 leading-relaxed">
+            <p className="text-ocean-200 dark:text-dark-ocean-500 leading-relaxed">
               Luxury beachfront living in the heart of Punta Cana, Dominican Republic.
               Experience unparalleled comfort and exclusive amenities.
             </p>
@@ -57,13 +57,13 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Quick Links</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Quick Links</h3>
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-ocean-200 hover:text-silver-400 transition-colors duration-300"
+                    className="text-ocean-200 dark:text-dark-ocean-500 hover:text-silver-400 dark:hover:text-dark-ocean-700 transition-colors duration-300"
                   >
                     {link.name}
                   </Link>
@@ -74,11 +74,11 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Contact Us</h3>
-            <p className="text-ocean-200 mb-2">Email: sales@oceanparadiserd.com</p>
-            <p className="text-ocean-200 mb-2">DR: +1 (809) 860-0000</p>
-            <p className="text-ocean-200 mb-2">US: +1 (786) 786-5352</p>
-            <p className="text-ocean-200">Uvero Alto, Punta Cana, DR</p>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Contact Us</h3>
+            <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">Email: sales@oceanparadiserd.com</p>
+            <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">DR: +1 (809) 860-0000</p>
+            <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">US: +1 (786) 786-5352</p>
+            <p className="text-ocean-200 dark:text-dark-ocean-500">Uvero Alto, Punta Cana, DR</p>
             <div className="flex space-x-4 mt-6">
               <a 
                 href="https://www.facebook.com/oceanparadiserd" 
@@ -121,13 +121,13 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white">Legal</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Legal</h3>
             <ul className="space-y-2">
               {legalDocuments.map((doc, index) => (
                 <li key={index}>
                   <Link
                     href={doc.href}
-                    className="text-ocean-200 hover:text-silver-400 transition-colors duration-300"
+                    className="text-ocean-200 dark:text-dark-ocean-500 hover:text-silver-400 dark:hover:text-dark-ocean-700 transition-colors duration-300"
                   >
                     {doc.name}
                   </Link>
@@ -138,7 +138,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="text-center text-ocean-400 text-sm">
+        <div className="text-center text-ocean-400 dark:text-dark-ocean-400 text-sm">
           &copy; {currentYear} Ocean Paradise. All rights reserved.
         </div>
       </div>

@@ -157,7 +157,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen overflow-x-hidden font-sans">
+      <body className="min-h-screen overflow-x-hidden font-sans bg-luxury-white dark:bg-midnight-50 text-gray-900 dark:text-dark-ocean-800 transition-colors duration-300">
         <Header />
         <main>
           {children}

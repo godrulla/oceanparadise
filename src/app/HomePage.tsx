@@ -12,8 +12,27 @@ import { useContactForm } from '../hooks/useContactForm';
 import { useLazySection } from '../hooks/useLazyLoad';
 
 // Dynamic imports for heavy components
-const MapComponent = dynamic(() => import('../components/ui/MapComponent'), {
-  loading: () => <div className="w-full h-96 bg-ocean-100 animate-pulse rounded-lg" />
+const MapComponent = dynamic(() => import('../components/ui/MapComponent').catch(() => {
+  // Fallback component if import fails
+  return { default: () => (
+    <div className="w-full h-96 bg-gradient-to-br from-ocean-200 via-ocean-300 to-ocean-400 dark:from-midnight-200 dark:via-midnight-300 dark:to-midnight-400 rounded-lg flex items-center justify-center transition-colors duration-300">
+      <div className="text-center text-white dark:text-dark-ocean-800">
+        <div className="w-8 h-8 bg-coral-500 rounded-full shadow-lg animate-pulse flex items-center justify-center mx-auto mb-4">
+          <div className="w-4 h-4 bg-white rounded-full"></div>
+        </div>
+        <div className="bg-white/95 dark:bg-midnight-100/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
+          <h3 className="font-bold text-ocean-800 dark:text-dark-ocean-700 mb-2">Ocean Paradise</h3>
+          <p className="text-sm text-gray-600 dark:text-dark-ocean-600 mb-2">Uvero Alto, Punta Cana</p>
+          <div className="text-xs text-gray-500 dark:text-dark-ocean-500">
+            18.832631°N, 68.6057665°W
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+}), {
+  loading: () => <div className="w-full h-96 bg-ocean-100 dark:bg-midnight-200 animate-pulse rounded-lg transition-colors duration-300" />,
+  ssr: false
 });
 
 export default function HomePage() {
@@ -37,7 +56,7 @@ export default function HomePage() {
       <PropertyPreview />
       
       {/* About Section - SEO Optimized */}
-      <section id="about" className="section-padding bg-white text-gray-800">
+      <section id="about" className="section-padding bg-white dark:bg-midnight-100 text-gray-800 dark:text-dark-ocean-800 transition-colors duration-300">
         <div className="max-w-6xl mx-auto container-fluid">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -46,10 +65,10 @@ export default function HomePage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800 dark:text-dark-ocean-700">
                 Luxury Beachfront Living in Uvero Alto, Punta Cana
               </h2>
-              <div className="space-y-4 text-lg text-warm-gray-700">
+              <div className="space-y-4 text-lg text-warm-gray-700 dark:text-dark-ocean-600">
                 <p>
                   Ocean Paradise represents the pinnacle of <strong>luxury beachfront condos in Punta Cana</strong>, 
                   offering 468 exclusive residences in the pristine shores of <strong>Uvero Alto</strong>. 
@@ -62,7 +81,7 @@ export default function HomePage() {
                   infinity pools, spa services, and gourmet restaurants. Whether you're seeking a vacation home, 
                   investment property, or permanent residence, Ocean Paradise delivers an unparalleled lifestyle.
                 </p>
-                <p className="text-ocean-700 font-medium">
+                <p className="text-ocean-700 dark:text-dark-ocean-600 font-medium">
                   Pre-construction pricing available • Flexible payment plans • Guaranteed ROI programs
                 </p>
               </div>
@@ -96,7 +115,7 @@ export default function HomePage() {
       </section>
 
       {/* Location Section - SEO Optimized */}
-      <section ref={locationSection.elementRef} id="location" className="section-padding bg-ocean-50">
+      <section ref={locationSection.elementRef} id="location" className="section-padding bg-ocean-50 dark:bg-midnight-200 transition-colors duration-300">
         {locationSection.isIntersecting && (
           <div className="max-w-6xl mx-auto container-fluid">
             <motion.div
@@ -105,10 +124,10 @@ export default function HomePage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800 dark:text-dark-ocean-700">
                 Prime Location in Uvero Alto Beach
               </h2>
-              <p className="text-xl text-warm-gray-700 max-w-3xl mx-auto">
+              <p className="text-xl text-warm-gray-700 dark:text-dark-ocean-600 max-w-3xl mx-auto">
                 Discover the perfect <strong>beachfront location in Punta Cana</strong>. Ocean Paradise is strategically 
                 positioned in <strong>Uvero Alto</strong>, offering pristine beaches, crystal-clear waters, and easy access 
                 to world-class amenities. Just 15 minutes from Punta Cana International Airport.
@@ -121,7 +140,7 @@ export default function HomePage() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
               >
-                <h3 className="text-2xl font-serif font-bold mb-6 text-ocean-700">
+                <h3 className="text-2xl font-serif font-bold mb-6 text-ocean-700 dark:text-dark-ocean-600">
                   Why Uvero Alto?
                 </h3>
                 <ul className="space-y-4">
@@ -176,7 +195,7 @@ export default function HomePage() {
       </section>
 
       {/* Amenities Section - SEO Optimized */}
-      <section ref={amenitiesSection.elementRef} id="amenities" className="section-padding bg-white">
+      <section ref={amenitiesSection.elementRef} id="amenities" className="section-padding bg-white dark:bg-midnight-100 transition-colors duration-300">
         {amenitiesSection.isIntersecting && (
           <div className="max-w-6xl mx-auto container-fluid">
             <motion.div
@@ -185,10 +204,10 @@ export default function HomePage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-ocean-800 dark:text-dark-ocean-700">
                 World-Class Resort Amenities
               </h2>
-              <p className="text-xl text-warm-gray-700 max-w-3xl mx-auto">
+              <p className="text-xl text-warm-gray-700 dark:text-dark-ocean-600 max-w-3xl mx-auto">
                 Experience luxury living with our comprehensive amenities designed for the discerning resident. 
                 From <strong>private beach clubs</strong> to <strong>infinity pools with ocean views</strong>, 
                 every detail enhances your Caribbean lifestyle.
@@ -216,11 +235,11 @@ export default function HomePage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="bg-ocean-50 p-6 rounded-lg text-center hover:shadow-lg transition-shadow"
+                  className="bg-ocean-50 dark:bg-midnight-200 p-6 rounded-lg text-center hover:shadow-lg dark:hover:shadow-midnight-400/20 transition-all duration-300"
                 >
                   <amenity.icon className="text-4xl text-ocean-600 mx-auto mb-4" />
-                  <h3 className="font-semibold text-lg mb-1">{amenity.name}</h3>
-                  <p className="text-sm text-warm-gray-600 italic">{amenity.description}</p>
+                  <h3 className="font-semibold text-lg mb-1 dark:text-dark-ocean-700">{amenity.name}</h3>
+                  <p className="text-sm text-warm-gray-600 dark:text-dark-ocean-500 italic">{amenity.description}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -240,7 +259,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact Section - Local SEO Optimized */}
-      <section id="contact" className="section-padding bg-ocean-800 text-white">
+      <section id="contact" className="section-padding bg-ocean-800 dark:bg-midnight-50 text-white dark:text-dark-ocean-800 transition-colors duration-300">
         <div className="max-w-6xl mx-auto container-fluid">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -249,10 +268,10 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 dark:text-dark-ocean-700">
               Schedule Your Private Tour
             </h2>
-            <p className="text-xl text-ocean-100 max-w-3xl mx-auto">
+            <p className="text-xl text-ocean-100 dark:text-dark-ocean-600 max-w-3xl mx-auto">
               Visit Ocean Paradise in <strong>Uvero Alto, Punta Cana</strong> and discover your dream 
               beachfront home. Our sales team is ready to show you available units and investment opportunities.
             </p>
@@ -265,7 +284,7 @@ export default function HomePage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
-              <h3 className="text-2xl font-serif font-bold mb-6">Get in Touch</h3>
+              <h3 className="text-2xl font-serif font-bold mb-6 dark:text-dark-ocean-700">Get in Touch</h3>
               <form onSubmit={handleFormSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <input
@@ -274,7 +293,7 @@ export default function HomePage() {
                     placeholder="Your Name / Su Nombre"
                     value={contactForm.data.name}
                     onChange={(e) => contactForm.updateField('name', e.target.value)}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                    className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
                     required
                   />
                   <input
@@ -283,7 +302,7 @@ export default function HomePage() {
                     placeholder="Email Address / Correo Electrónico"
                     value={contactForm.data.email}
                     onChange={(e) => contactForm.updateField('email', e.target.value)}
-                    className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                    className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
                     required
                   />
                 </div>
@@ -306,7 +325,7 @@ export default function HomePage() {
                 <button
                   type="submit"
                   disabled={contactForm.isSubmitting}
-                  className="w-full btn-hero-primary disabled:opacity-50"
+                  className="w-full btn-hero-primary disabled:opacity-50 dark:bg-ocean-600 dark:hover:bg-ocean-700 transition-colors duration-300"
                 >
                   {contactForm.isSubmitting ? 'Sending...' : 'Send Message / Enviar Mensaje'}
                 </button>
@@ -321,8 +340,8 @@ export default function HomePage() {
               className="space-y-8"
             >
               <div>
-                <h3 className="text-2xl font-serif font-bold mb-4">Sales Office Location</h3>
-                <address className="not-italic space-y-2 text-ocean-100">
+                <h3 className="text-2xl font-serif font-bold mb-4 dark:text-dark-ocean-700">Sales Office Location</h3>
+                <address className="not-italic space-y-2 text-ocean-100 dark:text-dark-ocean-600">
                   <p className="font-semibold">Ocean Paradise Sales Center</p>
                   <p>Uvero Alto Beach, Punta Cana</p>
                   <p>La Altagracia 23000</p>
@@ -331,28 +350,28 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-xl font-semibold mb-4">Contact Methods</h4>
-                <a href="tel:+18098600000" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <h4 className="text-xl font-semibold mb-4 dark:text-dark-ocean-700">Contact Methods</h4>
+                <a href="tel:+18098600000" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaPhone className="text-xl" />
                   <span>DR: +1 (809) 860-0000</span>
                 </a>
-                <a href="tel:+17867865352" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="tel:+17867865352" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaPhone className="text-xl" />
                   <span>US: +1 (786) 786-5352</span>
                 </a>
-                <a href="https://wa.me/18098600000" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="https://wa.me/18098600000" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaWhatsapp className="text-xl" />
                   <span>WhatsApp: +1 (809) 860-0000</span>
                 </a>
-                <a href="mailto:sales@oceanparadiserd.com" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="mailto:sales@oceanparadiserd.com" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaEnvelope className="text-xl" />
                   <span>sales@oceanparadiserd.com</span>
                 </a>
               </div>
 
-              <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
-                <h4 className="text-xl font-semibold mb-3">Office Hours / Horario</h4>
-                <div className="space-y-1 text-ocean-100">
+              <div className="bg-white/10 dark:bg-midnight-300/20 p-6 rounded-lg backdrop-blur-sm transition-colors duration-300">
+                <h4 className="text-xl font-semibold mb-3 dark:text-dark-ocean-700">Office Hours / Horario</h4>
+                <div className="space-y-1 text-ocean-100 dark:text-dark-ocean-600">
                   <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
                   <p>Saturday: 10:00 AM - 5:00 PM</p>
                   <p>Sunday: By Appointment / Con Cita</p>

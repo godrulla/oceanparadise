@@ -34,7 +34,7 @@ export default function Header() {
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
+          ? 'bg-white/95 dark:bg-midnight-100/95 backdrop-blur-md shadow-lg dark:shadow-midnight-300/20'
           : 'bg-transparent'
       }`}
     >
@@ -59,7 +59,7 @@ export default function Header() {
               </div>
               <div className="hidden sm:block">
                 <span className={`font-display font-bold text-lg ${
-                  isScrolled ? 'text-ocean-900' : 'text-white'
+                  isScrolled ? 'text-ocean-900 dark:text-dark-ocean-800' : 'text-white'
                 }`}>
                   Ocean Paradise
                 </span>
@@ -80,7 +80,7 @@ export default function Header() {
                   href={item.href}
                   className={`font-medium nav-link-animate ${
                     isScrolled
-                      ? 'text-gray-600 hover:text-ocean-600'
+                      ? 'text-gray-600 dark:text-dark-ocean-600 hover:text-ocean-600 dark:hover:text-ocean-400'
                       : 'text-white/90 hover:text-white'
                   }`}
                 >
@@ -90,12 +90,12 @@ export default function Header() {
             ))}
           </div>
 
-          {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center space-x-4">
+          {/* CTA Button */}
+          <div className="hidden lg:flex items-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.3 }}
             >
               <Link href="/contact" className="btn-header-glass">
                 Book Visit
@@ -104,12 +104,12 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`p-2 rounded-lg transition-colors ${
                 isScrolled
-                  ? 'text-gray-600 hover:bg-gray-100'
+                  ? 'text-gray-600 dark:text-dark-ocean-600 hover:bg-gray-100 dark:hover:bg-midnight-200'
                   : 'text-white hover:bg-white/10'
               }`}
             >
@@ -132,14 +132,14 @@ export default function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-white border-t border-gray-200"
+              className="lg:hidden bg-white dark:bg-midnight-100 border-t border-gray-200 dark:border-midnight-300"
             >
               <div className="py-4 space-y-2">
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="block px-4 py-2 text-gray-600 hover:text-ocean-600 hover:bg-gray-50 rounded-lg transition-colors nav-link-animate"
+                    className="block px-4 py-2 text-gray-600 dark:text-dark-ocean-600 hover:text-ocean-600 dark:hover:text-ocean-400 hover:bg-gray-50 dark:hover:bg-midnight-200 rounded-lg transition-colors nav-link-animate"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {item.name}
