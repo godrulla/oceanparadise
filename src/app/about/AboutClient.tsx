@@ -30,31 +30,26 @@ export default function AboutClient() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Simple video play on intersection
+  // Play videos on intersection (simplified)
   useEffect(() => {
-    const handleVideoIntersection = (entries: IntersectionObserverEntry[]) => {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const video = entry.target as HTMLVideoElement;
         if (entry.isIntersecting) {
+          const video = entry.target as HTMLVideoElement;
           video.play().catch(() => {
-            // Silent fail for autoplay restrictions
+            // Autoplay might be blocked
           });
         }
       });
-    };
+    }, { threshold: 0.3 });
 
-    const observer = new IntersectionObserver(handleVideoIntersection, {
-      threshold: 0.5
-    });
-
-    // Observe all video elements
     const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
     videos.forEach(video => {
       if (video) observer.observe(video);
     });
 
     return () => observer.disconnect();
-  }, [isMobile]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white dark:bg-midnight-100">
@@ -123,10 +118,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video1Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   poster="/videos/overall-views-flyover-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
@@ -156,10 +151,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video2Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   poster="/videos/beachfront-2bedroom-condo-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
@@ -293,10 +288,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video3Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   poster="/videos/beachside-pool-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
@@ -326,10 +321,10 @@ export default function AboutClient() {
               >
                 <video
                   ref={video4Ref}
-                  autoPlay
                   muted
                   loop
                   playsInline
+                  preload="metadata"
                   poster="/videos/beach-penthouse-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
