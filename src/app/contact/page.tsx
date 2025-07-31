@@ -222,7 +222,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-6 py-3 border border-white/20"
             >
               <FaPhone className="text-ocean-300" />
-              <span className="text-white font-medium">+1 (809) 452-6789</span>
+              <span className="text-white font-medium">+1 (809) 860-0000</span>
             </motion.div>
           </motion.div>
         </div>
@@ -272,7 +272,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                   </div>
                   <div>
                     <h3 className="font-medium text-red-800 mb-1">Message Failed to Send</h3>
-                    <p className="text-red-600 text-sm">Please try again or contact us directly at +1 (809) 452-6789.</p>
+                    <p className="text-red-600 text-sm">Please try again or contact us directly at +1 (809) 860-0000.</p>
                   </div>
                 </div>
               </motion.div>
@@ -481,7 +481,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       <FaPhone className="text-xs" />
                     </div>
                     <div>
-                      <p className="font-medium text-sophisticated-dark">+1 (809) 452-6789</p>
+                      <p className="font-medium text-sophisticated-dark">DR: +1 (809) 860-0000</p>
                       <p className="text-xs text-warm-gray-600">Direct line</p>
                     </div>
                   </div>
@@ -501,7 +501,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       <FaEnvelope className="text-xs" />
                     </div>
                     <div>
-                      <p className="font-medium text-sophisticated-dark">info@oceanparadiserd.com</p>
+                      <p className="font-medium text-sophisticated-dark">sales@oceanparadiserd.com</p>
                       <p className="text-xs text-warm-gray-600">Email us</p>
                     </div>
                   </div>

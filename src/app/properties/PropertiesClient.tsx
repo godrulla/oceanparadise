@@ -115,11 +115,12 @@ function PropertiesPageContent() {
             else if (term === '1' || term === '2' || term === '3') {
               const bedroomCount = term;
               termMatches = property.type.includes(`${bedroomCount}-bedroom`) || 
-                           (bedroomCount === '1' && property.type === 'studio');
+                           (bedroomCount === '1' && property.type === 'studio') ||
+                           (bedroomCount === '1' && property.type === 'penthouse'); // Penthouses are typically 1-bedroom
             }
             // Check for "bedroom" or "bed" terms
             else if (term === 'bedroom' || term === 'bed' || term === 'br') {
-              termMatches = property.type.includes('bedroom');
+              termMatches = property.type.includes('bedroom') || property.type === 'penthouse';
             }
             // Check for penthouse
             else if (term === 'penthouse' || term === 'pent' || term === 'ph') {

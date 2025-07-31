@@ -75,8 +75,9 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-xl font-semibold mb-4 text-white">Contact Us</h3>
-            <p className="text-ocean-200 mb-2">Email: info@oceanparadiserd.com</p>
-            <p className="text-ocean-200 mb-2">Phone: +1 (829) 552-0123</p>
+            <p className="text-ocean-200 mb-2">Email: sales@oceanparadiserd.com</p>
+            <p className="text-ocean-200 mb-2">DR: +1 (809) 860-0000</p>
+            <p className="text-ocean-200 mb-2">US: +1 (786) 786-5352</p>
             <p className="text-ocean-200">Uvero Alto, Punta Cana, DR</p>
             <div className="flex space-x-4 mt-6">
               <a 

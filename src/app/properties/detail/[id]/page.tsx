@@ -467,15 +467,19 @@ export default function PropertyDetailPage() {
                   Contact Our Team
                 </h3>
                 <div className="space-y-3">
-                  <a href="tel:+18295520123" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="tel:+18098600000" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
                     <FaPhone className="text-ocean-600 mr-3" />
-                    <span className="text-gray-700">+1 (829) 552-0123</span>
+                    <span className="text-gray-700">DR: +1 (809) 860-0000</span>
                   </a>
-                  <a href="https://wa.me/18295520123" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="tel:+17867865352" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                    <FaPhone className="text-ocean-600 mr-3" />
+                    <span className="text-gray-700">US: +1 (786) 786-5352</span>
+                  </a>
+                  <a href="https://wa.me/18098600000" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
                     <FaWhatsapp className="text-green-600 mr-3" />
                     <span className="text-gray-700">WhatsApp</span>
                   </a>
-                  <a href="mailto:info@oceanparadiserd.com" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="mailto:sales@oceanparadiserd.com" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
                     <FaEnvelope className="text-ocean-600 mr-3" />
                     <span className="text-gray-700">Email Us</span>
                   </a>

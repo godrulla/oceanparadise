@@ -332,17 +332,21 @@ export default function HomePage() {
 
               <div className="space-y-4">
                 <h4 className="text-xl font-semibold mb-4">Contact Methods</h4>
-                <a href="tel:+18095551234" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="tel:+18098600000" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
                   <FaPhone className="text-xl" />
-                  <span>+1 (809) 555-1234</span>
+                  <span>DR: +1 (809) 860-0000</span>
                 </a>
-                <a href="https://wa.me/18095551234" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="tel:+17867865352" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                  <FaPhone className="text-xl" />
+                  <span>US: +1 (786) 786-5352</span>
+                </a>
+                <a href="https://wa.me/18098600000" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
                   <FaWhatsapp className="text-xl" />
-                  <span>WhatsApp: +1 (809) 555-1234</span>
+                  <span>WhatsApp: +1 (809) 860-0000</span>
                 </a>
-                <a href="mailto:info@oceanparadise.do" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
+                <a href="mailto:sales@oceanparadiserd.com" className="flex items-center space-x-3 text-ocean-100 hover:text-white transition-colors">
                   <FaEnvelope className="text-xl" />
-                  <span>info@oceanparadise.do</span>
+                  <span>sales@oceanparadiserd.com</span>
                 </a>
               </div>
 
