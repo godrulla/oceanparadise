@@ -32,19 +32,19 @@ export default function HeroSection({
           poster={posterSrc}
           className="absolute inset-0 w-full h-full object-cover"
         >
-          {/* Responsive video sources */}
+          {/* Responsive video sources - optimized versions */}
           <source 
-            src="/newhero-720p.mp4" 
+            src="/hero-720p-optimized.mp4" 
             type="video/mp4" 
             media="(max-width: 768px)" 
           />
           <source 
-            src="/newhero-1080p.mp4" 
+            src="/hero-1080p-optimized.mp4" 
             type="video/mp4" 
             media="(min-width: 769px)" 
           />
           {/* Fallback for older browsers */}
-          <source src="/newhero-1080p.mp4" type="video/mp4" />
+          <source src="/hero-1080p-optimized.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         
