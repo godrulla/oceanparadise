@@ -8,9 +8,6 @@ import {
   FaLeaf,
   FaShieldAlt,
   FaUsers,
-  FaMapMarkerAlt,
-  FaCalendarAlt,
-  FaStar,
   FaArrowRight,
   FaPhone,
   FaEye
@@ -34,26 +31,6 @@ const values = [
   }
 ];
 
-const milestones = [
-  {
-    year: '2021',
-    title: 'Vision Born',
-    description: 'Ocean Paradise concept conceived as the pinnacle of Caribbean luxury living.',
-    icon: <FaStar />
-  },
-  {
-    year: '2022',
-    title: 'Land Secured',
-    description: 'Prime beachfront location acquired in prestigious Uvero Alto.',
-    icon: <FaMapMarkerAlt />
-  },
-  {
-    year: '2023',
-    title: 'Construction Launch',
-    description: 'Groundbreaking ceremony marked the beginning of our ambitious vision.',
-    icon: <FaCalendarAlt />
-  }
-];
 
 const leadership = [
   {
@@ -227,69 +204,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Journey Timeline - Horizontal Elegance */}
-      <section className="py-24 lg:py-32 bg-warm-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl lg:text-4xl font-light text-sophisticated-dark mb-4">
-              Our Journey
-            </h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-ocean-500 to-ocean-700 rounded-full mx-auto"></div>
-          </motion.div>
-
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-warm-gray-300 transform -translate-y-1/2"></div>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-              {milestones.map((milestone, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="relative text-center group"
-                >
-                  {/* Timeline Dot */}
-                  <div className="hidden lg:flex absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-ocean-600 text-white rounded-full items-center justify-center text-xl z-10 group-hover:scale-110 transition-transform duration-300">
-                    {milestone.icon}
-                  </div>
-                  
-                  {/* Content Card */}
-                  <div className="bg-white rounded-2xl shadow-luxury p-6 lg:p-8 lg:mt-20 group-hover:shadow-xl transition-shadow duration-300">
-                    <div className="lg:hidden w-12 h-12 bg-ocean-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg">
-                      {milestone.icon}
-                    </div>
-                    
-                    <div className="text-2xl lg:text-3xl font-light text-ocean-600 mb-2">
-                      {milestone.year}
-                    </div>
-                    
-                    <h3 className="text-lg lg:text-xl font-medium text-sophisticated-dark mb-3">
-                      {milestone.title}
-                    </h3>
-                    
-                    <p className="text-warm-gray-600 leading-relaxed">
-                      {milestone.description}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Leadership - Elegant Two-Person Focus */}
-      <section className="py-24 lg:py-32">
+      <section className="py-24 lg:py-32 bg-warm-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <motion.div
@@ -346,7 +263,7 @@ export default function AboutPage() {
       </section>
 
       {/* Location Excellence */}
-      <section className="py-24 lg:py-32 bg-warm-gray-50">
+      <section className="py-24 lg:py-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
