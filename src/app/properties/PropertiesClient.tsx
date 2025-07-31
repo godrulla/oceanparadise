@@ -6,6 +6,7 @@ import { useState, useEffect, useMemo, Suspense, memo, useCallback } from 'react
 import { useSearchParams } from 'next/navigation';
 import { allProperties } from '@/lib/data/properties';
 import PropertyCard from '@/components/ui/PropertyCard';
+import PropertySearch from '@/components/ui/PropertySearch';
 
 
 // Memoized PropertyCard for better performance
@@ -51,16 +52,59 @@ function PropertiesPageContent() {
   const filteredProperties = useMemo(() => {
     let filtered = allProperties;
 
-    // Search filter
+    // Enhanced search filter
     if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(property =>
-        property.name.toLowerCase().includes(query) ||
-        property.id.toLowerCase().includes(query) ||
-        property.block.toLowerCase().includes(query) ||
-        property.description?.toLowerCase().includes(query) ||
-        property.features.some(feature => feature.toLowerCase().includes(query))
-      );
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(property => {
+        // Search in property name
+        if (property.name.toLowerCase().includes(query)) return true;
+        
+        // Search in property ID
+        if (property.id.toLowerCase().includes(query)) return true;
+        
+        // Search in block (including "Block X" format)
+        if (property.block.toLowerCase().includes(query)) return true;
+        if (`block ${property.block}`.toLowerCase().includes(query)) return true;
+        
+        // Search in property type (handle different formats)
+        const typeVariations = [
+          property.type,
+          property.type.replace('-', ' '),
+          property.type.replace('-', ''),
+          property.type.charAt(0).toUpperCase() + property.type.slice(1).replace('-', ' ')
+        ];
+        if (typeVariations.some(type => type.toLowerCase().includes(query))) return true;
+        
+        // Search in view type
+        const viewVariations = [
+          property.view,
+          property.view.replace('-', ' '),
+          `${property.view} view`,
+          property.view.charAt(0).toUpperCase() + property.view.slice(1).replace('-', ' ')
+        ];
+        if (viewVariations.some(view => view.toLowerCase().includes(query))) return true;
+        
+        // Search in features
+        if (property.features.some(feature => feature.toLowerCase().includes(query))) return true;
+        
+        // Search in description if available
+        if (property.description && property.description.toLowerCase().includes(query)) return true;
+        
+        // Search in price range (if user types "$" or price numbers)
+        if (query.includes('$') || /^\d+k?$/i.test(query)) {
+          const numericQuery = query.replace(/[$,k]/gi, '');
+          const priceInK = Math.round(property.price / 1000);
+          if (priceInK.toString().includes(numericQuery)) return true;
+        }
+        
+        // Search in size (if user types "m²" or size numbers)
+        if (query.includes('m²') || query.includes('sqm') || (/^\d+$/i.test(query) && parseInt(query) < 1000)) {
+          const numericQuery = query.replace(/[m²sqm\s]/gi, '');
+          if (property.size.toString().includes(numericQuery)) return true;
+        }
+        
+        return false;
+      });
     }
 
     // Apply all filters
@@ -298,18 +342,14 @@ function PropertiesPageContent() {
       <section className="section-padding bg-gray-50">
         <div className="max-w-7xl mx-auto container-fluid">
           <div className="mb-8">
-            {/* Search Bar and Controls */}
+            {/* Enhanced Search Bar and Controls */}
             <div className="flex flex-col lg:flex-row gap-4 mb-6">
-              <div className="flex-1 relative">
-                <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Search Uvero Alto condos by name, block, ocean view, or features..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                />
-              </div>
+              <PropertySearch
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                placeholder="Search Uvero Alto condos by name, block, ocean view, or features..."
+                className="flex-1"
+              />
               
               {/* Sort Dropdown */}
               <div className="relative">
