@@ -178,6 +178,7 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="none"
+                  poster="/videos/overall-views-flyover-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"}
                   onLoadedData={() => console.log('Video 1 loaded')}
@@ -212,6 +213,7 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="none"
+                  poster="/videos/beachfront-2bedroom-condo-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"}
                   onLoadedData={() => console.log('Video 2 loaded')}
@@ -350,6 +352,7 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="none"
+                  poster="/videos/beachside-pool-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"}
                   onLoadedData={() => console.log('Video 3 loaded')}
@@ -384,6 +387,7 @@ export default function AboutClient() {
                   loop
                   playsInline
                   preload="none"
+                  poster="/videos/beach-penthouse-poster.jpg"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"}
                   onLoadedData={() => console.log('Video 4 loaded')}
