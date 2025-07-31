@@ -79,16 +79,16 @@ export const metadata: Metadata = {
     siteName: "Ocean Paradise Beach Condos",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/hero-poster.jpg",
         width: 1200,
         height: 630,
         alt: "Ocean Paradise - Luxury Beachfront Condos in Uvero Alto, Punta Cana",
       },
       {
-        url: "/aerialview.jpg",
+        url: "/hero-aerial-view.jpg",
         width: 1200,
         height: 630,
-        alt: "Ocean Paradise Aerial View - Uvero Alto Beach",
+        alt: "Ocean Paradise Aerial View - Uvero Alto Beach Development",
       },
     ],
     locale: "en_US",
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ocean Paradise - Luxury Beachfront Condos Uvero Alto",
     description: "468 luxury beachfront condos in Uvero Alto, Punta Cana. Pre-construction investment opportunity.",
-    images: ["/og-image.jpg"],
+    images: ["/hero-poster.jpg"],
     creator: "@oceanparadise",
     site: "@oceanparadise",
   },
