@@ -91,58 +91,138 @@ function parseCSVProperty(csvRow) {
              (m2 > 100 && (lastTwoDigits === 11 || lastTwoDigits === 15));
     };
     
-    // Determine view based on floor and block
+    // Determine view based on building location and floor
     const getView = () => {
-      // Premium blocks A and B have complex view combinations
+      // Buildings A & B: All have ocean view (frontal or partial) and pool view
       if (['A', 'B'].includes(block)) {
         if (floor >= 4) {
-          // Beach-facing units and penthouses have full ocean view
+          // Top floor units have full frontal ocean view
           if (apartmentId.endsWith('01') || apartmentId.endsWith('02') || 
               apartmentId.endsWith('10') || apartmentId.endsWith('11')) {
             return 'ocean';
           }
-          return 'partial-ocean'; // Other top floor units
+          return 'partial-ocean'; // Other top floor units have partial ocean view
         }
-        return 'pool'; // Lower floors have direct pool view
+        // Lower floors have partial ocean view (all in A&B have some ocean view)
+        return 'partial-ocean';
       }
       
-      // Other blocks follow original logic
-      if (floor >= 4) return 'partial-ocean';
-      if (floor >= 3) return 'partial-ocean';
-      if (floor === 2) return 'pool';
+      // Buildings C, F, H and part of G: Pool views
+      if (['C', 'F', 'H'].includes(block)) {
+        return 'pool';
+      }
+      
+      // Building G: Mixed pool views (part of G has pool views)
+      if (block === 'G') {
+        // Front section of G has pool view, back section has garden view
+        const unitNumber = parseInt(apartmentId.split('-')[1]);
+        const lastTwoDigits = unitNumber % 100;
+        return lastTwoDigits <= 6 ? 'pool' : 'garden';
+      }
+      
+      // Buildings J, I, E, D: Garden views
+      if (['J', 'I', 'E', 'D'].includes(block)) {
+        return 'garden';
+      }
+      
+      // Default fallback
       return 'garden';
     };
     
-    // Generate features based on property characteristics
+    // Generate features based on property characteristics and building location
     const getFeatures = () => {
       const features = ['Modern Kitchen', 'Air Conditioning', 'Private Terrace'];
       
-      // Premium features for blocks A and B
+      // Buildings A & B: Premium beachfront with ocean and pool views
       if (['A', 'B'].includes(block)) {
-        features.push('Premium Location', 'Beach Access');
+        features.push('Premium Beachfront Location', 'Direct Beach Access', 'Pool Views');
         
         if (floor >= 4) {
-          features.push('Full Pool Views');
-          
           if (apartmentId.endsWith('01') || apartmentId.endsWith('02') || 
               apartmentId.endsWith('10') || apartmentId.endsWith('11')) {
-            features.push('Full Ocean Views', 'Frontal Ocean Views', 'Penthouse Level');
+            features.push('Frontal Ocean Views', 'Full Ocean Views', 'Penthouse Level');
           } else {
-            features.push('Partial Ocean Views');
+            features.push('Partial Ocean Views', 'Elevated Ocean Position');
           }
         } else {
-          features.push('Direct Pool Views', 'Partial Ocean Views');
+          features.push('Partial Ocean Views', 'Close to Beach');
         }
       }
       
-      if (isCornerUnit()) features.push('Corner Unit');
+      // Buildings C, F, H: Pool view buildings
+      else if (['C', 'F', 'H'].includes(block)) {
+        features.push('Direct Pool Views', 'Pool Area Access', 'Resort-Style Living');
+        if (floor >= 3) features.push('Elevated Pool Views');
+      }
+      
+      // Building G: Mixed views
+      else if (block === 'G') {
+        const unitNumber = parseInt(apartmentId.split('-')[1]);
+        const lastTwoDigits = unitNumber % 100;
+        if (lastTwoDigits <= 6) {
+          features.push('Pool Views', 'Pool Area Access');
+        } else {
+          features.push('Garden Views', 'Tropical Landscaping', 'Quiet Location');
+        }
+      }
+      
+      // Buildings J, I, E, D: Garden view buildings
+      else if (['J', 'I', 'E', 'D'].includes(block)) {
+        features.push('Garden Views', 'Tropical Landscaping', 'Private Quiet Setting', 'Lush Greenery');
+        if (floor >= 3) features.push('Elevated Garden Views');
+      }
+      
+      // Universal features based on unit characteristics
+      if (isCornerUnit()) features.push('Corner Unit', 'Multiple Exposures');
       if (m2 > 80) features.push('Spacious Layout');
-      if (floor === 1) features.push('Ground Floor Access');
-      if (floor >= 4 && !['A', 'B'].includes(block)) features.push('Elevated Position');
+      if (floor === 1) features.push('Ground Floor Access', 'Easy Beach Access');
+      if (floor >= 4) features.push('Top Floor Location', 'Elevated Position');
       if (bedrooms >= 2) features.push('Master Suite', 'Multiple Bathrooms');
-      if (apartmentId.endsWith('01') || apartmentId.endsWith('10')) features.push('Premium Unit');
+      if (apartmentId.endsWith('01') || apartmentId.endsWith('10')) features.push('Premium Unit Number');
       
       return features;
+    };
+    
+    // Generate detailed description based on building location and views
+    const getDetailedDescription = () => {
+      const baseType = propertyType.replace('-', ' ');
+      const view = getView();
+      
+      // Building-specific descriptions
+      if (['A', 'B'].includes(block)) {
+        if (view === 'ocean') {
+          return `Experience unparalleled luxury in this ${baseType} with stunning frontal ocean views and direct pool access. Located in the premium beachfront Building ${block}, this residence offers the best of both worlds with panoramic Caribbean views and resort-style pool amenities right at your doorstep.`;
+        } else {
+          return `Discover luxury beachfront living in this ${baseType} with partial ocean views and full pool views. Building ${block}'s prime location ensures all residents enjoy both ocean vistas and direct access to the resort's infinity pools and beach club facilities.`;
+        }
+      }
+      
+      if (['C', 'F', 'H'].includes(block) || (block === 'G' && view === 'pool')) {
+        return `Embrace resort-style living in this ${baseType} with direct pool views from your private terrace. Building ${block} offers the perfect balance of tranquility and convenience, with stunning views of the infinity pools and easy access to all Ocean Paradise amenities.`;
+      }
+      
+      if (['J', 'I', 'E', 'D'].includes(block) || (block === 'G' && view === 'garden')) {
+        return `Enjoy peaceful luxury in this ${baseType} surrounded by lush tropical gardens and landscaping. Building ${block} provides a serene retreat with beautiful garden views, offering privacy and tranquility while remaining just steps away from the beach and resort facilities.`;
+      }
+      
+      // Fallback description
+      return `Experience luxury living in this beautiful ${baseType} in Building ${block} of Ocean Paradise, featuring ${view.replace('-', ' ')} views and premium amenities.`;
+    };
+    
+    // Get all available views for the property (buildings A & B have multiple views)
+    const getAvailableViews = () => {
+      // Buildings A & B have both ocean and pool views
+      if (['A', 'B'].includes(block)) {
+        const primaryView = getView();
+        if (primaryView === 'ocean') {
+          return ['ocean', 'pool']; // Frontal ocean view units also have pool view
+        } else {
+          return ['partial-ocean', 'pool']; // Partial ocean view units also have pool view
+        }
+      }
+      
+      // Other buildings have single primary view
+      return [getView()];
     };
     
     // Generate images based on model type and block characteristics
@@ -209,7 +289,7 @@ function parseCSVProperty(csvRow) {
       images: getImages(),
       available: !sold,
       featured: featured,
-      description: `Experience luxury living in this ${propertyType.replace('-', ' ')} apartment in block ${block} of Ocean Paradise.`,
+      description: getDetailedDescription(),
       floorPlan: getFloorPlanPath(modelType),
       pricePerSqm: pricePerM2,
       sqFt: sqFt,
@@ -217,7 +297,7 @@ function parseCSVProperty(csvRow) {
       estimatedROI: parseFloat((0.008 * 12 * 100).toFixed(1)), // 0.8% monthly = 9.6% annual ROI
       cornerUnit: isCornerUnit(),
       floorPremium: floor > 1 ? (floor - 1) * 5 : 0, // 5% premium per floor above ground
-      availableViews: [getView()] // Can be expanded for units with multiple view options
+      availableViews: getAvailableViews() // Multiple views for premium buildings
     };
     
     return property;

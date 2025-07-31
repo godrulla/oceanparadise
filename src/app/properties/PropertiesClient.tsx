@@ -52,10 +52,98 @@ function PropertiesPageContent() {
   const filteredProperties = useMemo(() => {
     let filtered = allProperties;
 
-    // Enhanced search filter
+    // Enhanced search filter with multi-criteria support
     if (searchQuery) {
       const query = searchQuery.toLowerCase().trim();
+      
+      // Check for complex multi-criteria searches
+      const searchTerms = query.split(/\s+/);
+      const hasMultipleTerms = searchTerms.length > 1;
+      
       filtered = filtered.filter(property => {
+        // For multi-term searches, check if ALL terms match
+        if (hasMultipleTerms) {
+          const propertyText = [
+            property.name,
+            property.id,
+            property.block,
+            `block ${property.block}`,
+            property.type,
+            property.type.replace('-', ' '),
+            property.type.replace('-', ''),
+            property.view,
+            property.view.replace('-', ' '),
+            `${property.view} view`,
+            `floor ${property.floor}`,
+            `${property.floor}st floor`,
+            `${property.floor}nd floor`,
+            `${property.floor}rd floor`,
+            `${property.floor}th floor`,
+            `first floor`,
+            `second floor`,
+            `third floor`,
+            `fourth floor`,
+            property.bathrooms === 1 ? '1 bathroom' : `${property.bathrooms} bathrooms`,
+            `${property.bathrooms} bath`,
+            ...property.features,
+            property.description || ''
+          ].join(' ').toLowerCase();
+          
+          // Special handling for floor numbers
+          const floorMapping: { [key: string]: number } = {
+            'first': 1, '1st': 1,
+            'second': 2, '2nd': 2,
+            'third': 3, '3rd': 3,
+            'fourth': 4, '4th': 4
+          };
+          
+          // Check if all search terms are found
+          let allTermsMatch = true;
+          
+          for (const term of searchTerms) {
+            let termMatches = false;
+            
+            // Check floor number matches
+            if (floorMapping[term]) {
+              termMatches = property.floor === floorMapping[term];
+            }
+            // Check direct floor number
+            else if (/^\d+$/.test(term) && parseInt(term) <= 4) {
+              termMatches = property.floor === parseInt(term);
+            }
+            // Check bedroom count variations
+            else if (term === '1' || term === '2' || term === '3') {
+              const bedroomCount = term;
+              termMatches = property.type.includes(`${bedroomCount}-bedroom`) || 
+                           (bedroomCount === '1' && property.type === 'studio');
+            }
+            // Check for "bedroom" or "bed" terms
+            else if (term === 'bedroom' || term === 'bed' || term === 'br') {
+              termMatches = property.type.includes('bedroom');
+            }
+            // Check for penthouse
+            else if (term === 'penthouse' || term === 'pent' || term === 'ph') {
+              termMatches = property.type === 'penthouse';
+            }
+            // Check for studio
+            else if (term === 'studio' || term === 'std') {
+              termMatches = property.type === 'studio';
+            }
+            // General text search
+            else {
+              termMatches = propertyText.includes(term);
+            }
+            
+            if (!termMatches) {
+              allTermsMatch = false;
+              break;
+            }
+          }
+          
+          return allTermsMatch;
+        }
+        
+        // Single term search - original logic
         // Search in property name
         if (property.name.toLowerCase().includes(query)) return true;
         
@@ -83,6 +171,16 @@ function PropertiesPageContent() {
           property.view.charAt(0).toUpperCase() + property.view.slice(1).replace('-', ' ')
         ];
         if (viewVariations.some(view => view.toLowerCase().includes(query))) return true;
+        
+        // Search in floor
+        const floorVariations = [
+          `floor ${property.floor}`,
+          `${property.floor}st floor`,
+          `${property.floor}nd floor`,
+          `${property.floor}rd floor`,
+          `${property.floor}th floor`
+        ];
+        if (floorVariations.some(floor => floor.toLowerCase().includes(query))) return true;
         
         // Search in features
         if (property.features.some(feature => feature.toLowerCase().includes(query))) return true;

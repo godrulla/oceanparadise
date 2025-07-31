@@ -21,7 +21,7 @@ interface SearchSuggestion {
 export default function PropertySearch({
   searchQuery,
   onSearchChange,
-  placeholder = "Search properties by name, block, type, or features...",
+  placeholder = "Search: 1 bedroom penthouse, ocean view, 3rd floor...",
   className = ""
 }: PropertySearchProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,6 +33,21 @@ export default function PropertySearch({
   // Generate comprehensive search suggestions
   const allSuggestions = useMemo(() => {
     const suggestions: SearchSuggestion[] = [];
+    
+    // Add natural language search examples
+    const naturalLanguageExamples: SearchSuggestion[] = [
+      { type: 'feature', value: '1 bedroom penthouse', label: '1 bedroom penthouse' },
+      { type: 'feature', value: '2 bedroom first floor', label: '2 bedroom first floor' },
+      { type: 'feature', value: '2 bedroom penthouse', label: '2 bedroom penthouse' },
+      { type: 'view', value: 'ocean view', label: 'ocean view' },
+      { type: 'view', value: 'pool view', label: 'pool view' },
+      { type: 'feature', value: '3rd floor', label: '3rd floor' },
+      { type: 'feature', value: 'first floor ocean view', label: 'first floor ocean view' },
+      { type: 'feature', value: 'penthouse with pool view', label: 'penthouse with pool view' },
+    ];
+    
+    // Add natural language examples first
+    suggestions.push(...naturalLanguageExamples);
     
     // Get unique values and their counts
     const propertyNames = new Set<string>();
@@ -227,7 +242,7 @@ export default function PropertySearch({
           placeholder={placeholder}
           value={searchQuery}
           onChange={handleInputChange}
-          onFocus={() => searchQuery.length > 0 && setIsOpen(true)}
+          onFocus={() => setIsOpen(true)}
           onBlur={() => {
             // Delay closing to allow clicks on suggestions
             setTimeout(() => setIsOpen(false), 200);
@@ -246,10 +261,37 @@ export default function PropertySearch({
       </div>
 
       {/* Suggestions Dropdown */}
-      {isOpen && suggestions.length > 0 && (
+      {isOpen && (searchQuery.length > 0 ? suggestions.length > 0 : true) && (
         <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-80 overflow-y-auto">
           <div className="py-2">
-            {suggestions.map((suggestion, index) => (
+            {searchQuery.length === 0 ? (
+              // Show example searches when input is empty
+              <>
+                <div className="px-4 py-2 text-xs text-gray-500 uppercase tracking-wider">Try searching for:</div>
+                {[
+                  '1 bedroom penthouse',
+                  '2 bedroom first floor', 
+                  'ocean view',
+                  'pool view',
+                  '3rd floor',
+                  'Block A',
+                  'Studio'
+                ].map((example, index) => (
+                  <div
+                    key={example}
+                    onClick={() => {
+                      onSearchChange(example);
+                      setIsOpen(false);
+                    }}
+                    className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-gray-700"
+                  >
+                    <span className="text-sm">{example}</span>
+                  </div>
+                ))}
+              </>
+            ) : (
+              // Show filtered suggestions
+              suggestions.map((suggestion, index) => (
               <div
                 key={`${suggestion.type}-${suggestion.value}`}
                 ref={(el) => {
@@ -272,7 +314,8 @@ export default function PropertySearch({
                 </div>
                 <FaSearch className="text-gray-300 text-sm" />
               </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}

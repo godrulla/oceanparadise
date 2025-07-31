@@ -115,9 +115,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: 'google-site-verification-code',
-    yandex: 'yandex-verification-code',
-    yahoo: 'yahoo-verification-code',
+    google: '6OI0qvdOfukll-BwxNB7cqdTaoFi3KG4wrN4-FgG5lU',
   },
 };
 
