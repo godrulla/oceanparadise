@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -14,6 +14,10 @@ import {
 
 export default function AboutClient() {
   const [isMobile, setIsMobile] = useState(false);
+  const video1Ref = useRef<HTMLVideoElement>(null);
+  const video2Ref = useRef<HTMLVideoElement>(null);
+  const video3Ref = useRef<HTMLVideoElement>(null);
+  const video4Ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -24,6 +28,45 @@ export default function AboutClient() {
     window.addEventListener('resize', checkMobile);
     
     return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Function to attempt video play
+  const playVideo = (videoRef: React.RefObject<HTMLVideoElement | null>) => {
+    if (videoRef.current) {
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('Video autoplay failed:', error);
+        });
+      }
+    }
+  };
+
+  // Try to play videos when they come into view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const video = entry.target as HTMLVideoElement;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(error => {
+                console.log('Video autoplay failed:', error);
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
+    videos.forEach(video => {
+      if (video) observer.observe(video);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -92,12 +135,14 @@ export default function AboutClient() {
                 className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl"
               >
                 <video
+                  ref={video1Ref}
                   autoPlay
                   muted
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
+                  onClick={() => playVideo(video1Ref)}
                 >
                   <source src={isMobile ? "/videos/overall-views-flyover-mobile.mp4" : "/videos/overall-views-flyover-optimized.mp4"} type="video/mp4" />
                   <source src="/videos/overall-views-flyover.mp4" type="video/mp4" />
@@ -125,12 +170,14 @@ export default function AboutClient() {
                 className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl"
               >
                 <video
+                  ref={video2Ref}
                   autoPlay
                   muted
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
+                  onClick={() => playVideo(video2Ref)}
                 >
                   <source src={isMobile ? "/videos/beachfront-2bedroom-condo-mobile.mp4" : "/videos/beachfront-2bedroom-condo-optimized.mp4"} type="video/mp4" />
                   <source src="/videos/beachfront-2bedroom-condo.mp4" type="video/mp4" />
@@ -262,12 +309,14 @@ export default function AboutClient() {
                 className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl"
               >
                 <video
+                  ref={video3Ref}
                   autoPlay
                   muted
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
+                  onClick={() => playVideo(video3Ref)}
                 >
                   <source src={isMobile ? "/videos/beachside-pool-mobile.mp4" : "/videos/beachside-pool-optimized.mp4"} type="video/mp4" />
                   <source src="/videos/beachside-pool.mp4" type="video/mp4" />
@@ -295,12 +344,14 @@ export default function AboutClient() {
                 className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl"
               >
                 <video
+                  ref={video4Ref}
                   autoPlay
                   muted
                   loop
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 cursor-pointer"
+                  onClick={() => playVideo(video4Ref)}
                 >
                   <source src={isMobile ? "/videos/beach-penthouse-mobile.mp4" : "/videos/beach-penthouse-optimized.mp4"} type="video/mp4" />
                   <source src="/videos/beach-penthouse.mp4" type="video/mp4" />
