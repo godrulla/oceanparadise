@@ -74,25 +74,26 @@ const TRANSPORTATION_INFO = [
 export default function LocationPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Spacer for fixed header */}
-      <div className="h-16 lg:h-20"></div>
-      
-      {/* Header */}
-      <section className="bg-gradient-to-br from-ocean-900 to-ocean-700 text-white py-16">
-        <div className="max-w-7xl mx-auto container-fluid">
+      {/* Hero Header - Half Viewport */}
+      <section className="relative h-[50vh] bg-gradient-to-br from-ocean-900 to-ocean-700 text-white flex items-center justify-center">
+        {/* Back to Home - Top Left */}
+        <div className="absolute top-24 left-4 md:left-8 z-10">
           <Link 
             href="/" 
-            className="inline-flex items-center text-white/80 hover:text-white transition-colors mb-6"
+            className="inline-flex items-center text-white/80 hover:text-white transition-colors"
           >
             <FaArrowLeft className="mr-2" />
             Back to Home
           </Link>
+        </div>
+        
+        {/* Main Content - Centered */}
+        <div className="max-w-4xl mx-auto container-fluid text-center">
           
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
           >
             <div className="flex items-center justify-center mb-6">
               <FaMapMarkerAlt className="text-4xl mr-4" />
@@ -269,10 +270,10 @@ export default function LocationPage() {
               Ready to discover more about Ocean Paradise&apos;s prime beachfront location? Our team is here to help you explore everything this exclusive development has to offer.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/#contact" className="btn-primary-luxury">
+              <Link href="/#contact" className="btn-primary-luxury-dark">
                 Schedule Site Visit
               </Link>
-              <Link href="/properties" className="btn-secondary">
+              <Link href="/properties" className="btn-secondary-dark">
                 View Properties
               </Link>
             </div>

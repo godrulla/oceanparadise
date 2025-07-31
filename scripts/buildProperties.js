@@ -36,12 +36,12 @@ function parseMarkdownProperty(filePath, fileName) {
     const sqFt = sizeSqFtMatch ? parseFloat(sizeSqFtMatch[1]) : 500;
     const bedrooms = bedroomsMatch ? parseInt(bedroomsMatch[1]) : 1;
     const pricePerM2 = pricePerM2Match ? parseFloat(pricePerM2Match[1]) : 3000;
-    const totalPrice = totalPriceMatch ? parseFloat(totalPriceMatch[1]) : 150000;
+    const totalPrice = totalPriceMatch ? parseFloat(totalPriceMatch[1]) : null;
     const floor = floorMatch ? parseInt(floorMatch[1]) : 1;
-    const sold = soldMatch ? soldMatch[1] === 'Yes' : false;
+    const sold = soldMatch ? soldMatch[1] === 'Yes' : (totalPrice === null); // Properties without Total_Price are SOLD
     
     
-    // Determine property type based on bedrooms and size
+    // Determine property type and model based on bedrooms, size, and location
     const getPropertyType = () => {
       // Penthouse designation for premium ocean-facing units in blocks A & B on top floors
       if (['A', 'B'].includes(block) && floor >= 4 && 
@@ -54,6 +54,42 @@ function parseMarkdownProperty(filePath, fileName) {
       if (bedrooms >= 3) return '3-bedroom';
       if (bedrooms === 2) return '2-bedroom';
       return '1-bedroom';
+    };
+    
+    // Determine specific model type for better categorization
+    const getModelType = () => {
+      const type = getPropertyType();
+      
+      switch (type) {
+        case 'studio':
+          return m2 <= 45 ? 'compact-studio' : 'extended-studio';
+          
+        case '1-bedroom':
+          if (m2 >= 133) return 'luxury-1br';
+          if (m2 >= 88 && isCornerUnit()) return 'corner-1br';
+          if (m2 >= 59) return 'premium-1br';
+          return 'standard-1br';
+          
+        case '2-bedroom':
+          return m2 >= 114 ? 'corner-2br' : 'standard-2br';
+          
+        case 'penthouse':
+          return m2 >= 220 ? 'premium-penthouse' : 'standard-penthouse';
+          
+        default:
+          return undefined;
+      }
+    };
+    
+    // Determine if unit is actually a corner unit (only 4 per floor)
+    const isCornerUnit = () => {
+      const unitNumber = parseInt(apartmentId.split('-')[1]);
+      const lastTwoDigits = unitNumber % 100;
+      
+      // Corner units typically end in 01, 10, 11, or similar patterns
+      // This logic needs to be verified against actual floor plans
+      return lastTwoDigits === 1 || lastTwoDigits === 10 || 
+             (m2 > 100 && (lastTwoDigits === 11 || lastTwoDigits === 15));
     };
     
     // Determine view based on floor and block
@@ -107,7 +143,8 @@ function parseMarkdownProperty(filePath, fileName) {
         }
       }
       
-      if (m2 > 80) features.push('Corner Unit', 'Spacious Layout');
+      if (isCornerUnit()) features.push('Corner Unit');
+      if (m2 > 80) features.push('Spacious Layout');
       if (floor === 1) features.push('Ground Floor Access');
       if (floor >= 4 && !['A', 'B'].includes(block)) features.push('Elevated Position');
       if (bedrooms >= 2) features.push('Master Suite', 'Multiple Bathrooms');
@@ -116,43 +153,88 @@ function parseMarkdownProperty(filePath, fileName) {
       return features;
     };
     
-    // Generate images based on block and property characteristics
+    // Generate images based on model type and block characteristics
     const getImages = () => {
-      const premiumImages = [
-        '/aerialview.jpg',
-        '/Beachfront.jpg', 
-        '/pooloceanview.jpg',
-        '/beachview.jpg',
-        '/poolpentbeachview.jpg'
-      ];
+      const modelType = getModelType();
+      const propertyType = getPropertyType();
       
-      const standardImages = [
-        '/building .jpg',
-        '/beavhclub.jpg',
-        '/internal yard.jpg',
-        '/images/pool-aerial.jpg',
-        '/images/beachfront-view.jpg'
-      ];
+      // Check if model-specific images exist, fallback to current system
+      const modelImagePath = `/property-models/${getModelImageFolder()}`;
       
+      // For now, use existing logic but with model-aware selection
       const blockImages = {
         // Premium beachfront blocks A & B get best images
         'A': ['/Beachfront.jpg', '/pooloceanview.jpg', '/aerialview.jpg', '/beachview.jpg', '/poolpentbeachview.jpg'],
         'B': ['/pooloceanview.jpg', '/Beachfront.jpg', '/aerialview.jpg', '/poolpentbeachview.jpg', '/beachview.jpg'],
         
         // Mid-tier blocks get mixed premium/standard
-        'C': ['/aerialview.jpg', '/building .jpg', '/pooloceanview.jpg', '/beavhclub.jpg'],
-        'D': ['/building .jpg', '/aerialview.jpg', '/internal yard.jpg', '/pooloceanview.jpg'],
-        'E': ['/beavhclub.jpg', '/building .jpg', '/aerialview.jpg', '/beachview.jpg'],
-        'F': ['/internal yard.jpg', '/beavhclub.jpg', '/building .jpg', '/aerialview.jpg'],
+        'C': ['/aerialview.jpg', '/building.jpg', '/pooloceanview.jpg', '/beavhclub.jpg'],
+        'D': ['/building.jpg', '/aerialview.jpg', '/internal-yard.jpg', '/pooloceanview.jpg'],
+        'E': ['/beavhclub.jpg', '/building.jpg', '/aerialview.jpg', '/beachview.jpg'],
+        'F': ['/internal-yard.jpg', '/beavhclub.jpg', '/building.jpg', '/aerialview.jpg'],
         
         // Standard blocks get good variety
-        'G': ['/building .jpg', '/internal yard.jpg', '/beavhclub.jpg', '/images/pool-aerial.jpg'],
-        'H': ['/beavhclub.jpg', '/building .jpg', '/internal yard.jpg', '/images/beachfront-view.jpg'],
-        'I': ['/internal yard.jpg', '/building .jpg', '/images/pool-aerial.jpg', '/beavhclub.jpg'],
-        'J': ['/building .jpg', '/images/beachfront-view.jpg', '/internal yard.jpg', '/images/pool-aerial.jpg']
+        'G': ['/building.jpg', '/internal-yard.jpg', '/beavhclub.jpg', '/images/pool-aerial.jpg'],
+        'H': ['/beavhclub.jpg', '/building.jpg', '/internal-yard.jpg', '/images/beachfront-view.jpg'],
+        'I': ['/internal-yard.jpg', '/building.jpg', '/images/pool-aerial.jpg', '/beavhclub.jpg'],
+        'J': ['/building.jpg', '/images/beachfront-view.jpg', '/internal-yard.jpg', '/images/pool-aerial.jpg']
       };
       
-      return blockImages[block] || standardImages.slice(0, 4);
+      return blockImages[block] || ['/aerialview.jpg', '/building.jpg', '/pooloceanview.jpg', '/beachview.jpg'];
+    };
+    
+    // Get the image folder name for the model type
+    const getModelImageFolder = () => {
+      const modelType = getModelType();
+      if (!modelType) return 'general';
+      
+      const modelFolders = {
+        'compact-studio': 'studios/compact-studio',
+        'extended-studio': 'studios/extended-studio',
+        'standard-1br': 'one-bedroom/standard-1br',
+        'premium-1br': 'one-bedroom/premium-1br',
+        'corner-1br': 'one-bedroom/corner-1br',
+        'luxury-1br': 'one-bedroom/luxury-1br',
+        'standard-2br': 'two-bedroom/standard-2br',
+        'corner-2br': 'two-bedroom/corner-2br',
+        'standard-penthouse': 'penthouses/standard-penthouse',
+        'premium-penthouse': 'penthouses/premium-penthouse'
+      };
+      
+      return modelFolders[modelType] || 'general';
+    };
+    
+    // Get floor plan path based on model type or property ID
+    const getFloorPlanPath = (modelType, propertyId) => {
+      // Map of model types to their floor plan paths
+      const floorPlanMapping = {
+        'compact-studio': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'extended-studio': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'standard-1br': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'premium-1br': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'corner-1br': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'luxury-1br': '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg',
+        'standard-2br': '/images/properties/2-bedroom/condo/floor-plans/2bedroom-condo.jpg',
+        'corner-2br': '/images/properties/2-bedroom/condo/floor-plans/2bedroom-condo.jpg',
+        'standard-penthouse': '/images/properties/1-bedroom/penthouse/floor-plans/1bedroom-penthouse-lower-floor.jpg',
+        'premium-penthouse': '/images/properties/2-bedroom/penthouse/floor-plans/2bedroom-penthouse-lower-floor.jpg',
+      };
+      
+      // If model type is available and has a mapping, use it
+      if (modelType && floorPlanMapping[modelType]) {
+        return floorPlanMapping[modelType];
+      }
+      
+      // Fallback based on property type
+      const propertyType = getPropertyType();
+      if (propertyType === 'studio' || propertyType === '1-bedroom') {
+        return '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg';
+      } else if (propertyType === '2-bedroom') {
+        return '/images/properties/2-bedroom/condo/floor-plans/2bedroom-condo.jpg';
+      }
+      
+      // Default fallback
+      return '/images/properties/1-bedroom/condo/floor-plans/1bedroom-condo-floorplan.jpg';
     };
     
     // Extract description from markdown content
@@ -175,7 +257,8 @@ function parseMarkdownProperty(filePath, fileName) {
       id: apartmentId.toLowerCase(),
       name: `Ocean Paradise ${apartmentId}`,
       type: getPropertyType(),
-      price: totalPrice,
+      modelType: getModelType(),
+      price: totalPrice || 0, // 0 for sold properties without price
       size: Math.round(m2),
       floor: floor,
       block: block,
@@ -188,11 +271,14 @@ function parseMarkdownProperty(filePath, fileName) {
       available: !sold,
       featured: apartmentId.includes('-101') || apartmentId.includes('-110') || apartmentId.includes('-201'),
       description: getDescription(),
-      floorPlan: `/floor-plans/${apartmentId.toLowerCase()}.pdf`,
+      floorPlan: getFloorPlanPath(getModelType(), apartmentId),
       pricePerSqm: pricePerM2,
       sqFt: sqFt,
       interestedParties: 0,
-      estimatedROI: parseFloat((0.008 * 12 * 100).toFixed(1)) // 0.8% monthly = 9.6% annual ROI
+      estimatedROI: parseFloat((0.008 * 12 * 100).toFixed(1)), // 0.8% monthly = 9.6% annual ROI
+      cornerUnit: isCornerUnit(),
+      floorPremium: floor > 1 ? (floor - 1) * 5 : 0, // 5% premium per floor above ground
+      availableViews: [getView()] // Can be expanded for units with multiple view options
     };
     
     return property;

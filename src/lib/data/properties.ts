@@ -2,6 +2,7 @@ export interface Property {
   id: string;
   name: string;
   type: 'studio' | '1-bedroom' | '2-bedroom' | '3-bedroom' | 'penthouse';
+  modelType?: 'compact-studio' | 'extended-studio' | 'standard-1br' | 'premium-1br' | 'corner-1br' | 'luxury-1br' | 'standard-2br' | 'corner-2br' | 'standard-penthouse' | 'premium-penthouse';
   price: number;
   size: number;
   floor: number;
@@ -11,7 +12,7 @@ export interface Property {
   available: boolean;
   featured: boolean;
   description?: string;
-  floorPlan?: string;
+  floorPlan?: string | string[];
   view: 'ocean' | 'garden' | 'pool' | 'partial-ocean';
   bathrooms: number;
   balcony: boolean;
@@ -20,6 +21,9 @@ export interface Property {
   sqFt?: number;
   interestedParties?: number;
   estimatedROI?: number;
+  cornerUnit?: boolean;
+  floorPremium?: number;
+  availableViews?: ('ocean' | 'garden' | 'pool' | 'partial-ocean')[];
 }
 
 export interface Amenity {
@@ -166,7 +170,68 @@ export const getPropertiesByType = (type: Property['type']): Property[] => {
 };
 
 export const getFeaturedProperties = (): Property[] => {
-  return allProperties.filter(property => property.featured).slice(0, 6);
+  // If no properties are explicitly marked as featured in CSV, 
+  // automatically select diverse featured properties
+  const explicitlyFeatured = allProperties.filter(property => property.featured);
+  
+  if (explicitlyFeatured.length >= 6) {
+    return explicitlyFeatured.slice(0, 6);
+  }
+  
+  // Auto-select featured properties: mix of types, buildings, and price points
+  const available = allProperties.filter(property => property.available);
+  const featured: Property[] = [];
+  
+  // Priority 1: Get one penthouse if available
+  const penthouses = available.filter(p => p.type === 'penthouse');
+  if (penthouses.length > 0) {
+    featured.push(penthouses[0]);
+  }
+  
+  // Priority 2: Get premium properties from blocks A & B (beachfront)
+  const beachfront = available.filter(p => 
+    (p.block === 'A' || p.block === 'B') && 
+    !featured.includes(p) &&
+    (p.view === 'ocean' || p.view === 'partial-ocean')
+  );
+  if (beachfront.length > 0) {
+    featured.push(...beachfront.slice(0, 2));
+  }
+  
+  // Priority 3: Get corner units with good views
+  const cornerUnits = available.filter(p => 
+    p.cornerUnit && 
+    !featured.includes(p) &&
+    p.price > 0
+  );
+  if (cornerUnits.length > 0) {
+    featured.push(cornerUnits[0]);
+  }
+  
+  // Priority 4: Fill remaining with diverse property types
+  const remaining = available.filter(p => !featured.includes(p) && p.price > 0);
+  const typesSeen = new Set(featured.map(p => p.type));
+  
+  for (const property of remaining) {
+    if (featured.length >= 6) break;
+    
+    // Prefer properties we haven't shown this type yet
+    if (!typesSeen.has(property.type)) {
+      featured.push(property);
+      typesSeen.add(property.type);
+    }
+  }
+  
+  // Fill any remaining slots with highest priced available properties
+  if (featured.length < 6) {
+    const remaining2 = available
+      .filter(p => !featured.includes(p) && p.price > 0)
+      .sort((a, b) => b.price - a.price);
+    
+    featured.push(...remaining2.slice(0, 6 - featured.length));
+  }
+  
+  return featured.slice(0, 6);
 };
 
 export const getAvailableProperties = (): Property[] => {
@@ -252,28 +317,82 @@ export const filterAllProperties = (filters: {
   });
 };
 
-export const getPropertyStats = () => {
-  const available = allProperties.filter(p => p.available);
-  const sold = allProperties.filter(p => !p.available);
-  
-  const prices = allProperties.map(p => p.price).filter(p => p > 0);
-  const sizes = allProperties.map(p => p.size);
-  
-  return {
-    total: allProperties.length,
-    available: available.length,
-    sold: sold.length,
-    soldPercentage: Math.round((sold.length / allProperties.length) * 100),
-    blocks: [...new Set(allProperties.map(p => p.block))],
-    priceRange: {
-      min: Math.min(...prices),
-      max: Math.max(...prices),
-      average: Math.round(prices.reduce((a, b) => a + b, 0) / prices.length)
-    },
-    sizeRange: {
-      min: Math.min(...sizes),
-      max: Math.max(...sizes),
-      average: Math.round(sizes.reduce((a, b) => a + b, 0) / sizes.length)
-    }
+// Property model utility functions
+export const getModelDisplayName = (modelType?: string): string => {
+  const modelNames: Record<string, string> = {
+    'compact-studio': 'Compact Studio',
+    'extended-studio': 'Extended Studio', 
+    'standard-1br': 'Standard 1-Bedroom',
+    'premium-1br': 'Premium 1-Bedroom',
+    'corner-1br': 'Corner 1-Bedroom',
+    'luxury-1br': 'Luxury 1-Bedroom',
+    'standard-2br': 'Standard 2-Bedroom',
+    'corner-2br': 'Corner 2-Bedroom',
+    'standard-penthouse': 'Standard Penthouse',
+    'premium-penthouse': 'Premium Penthouse'
   };
+  
+  return modelNames[modelType || ''] || 'Standard Unit';
+};
+
+export const getModelSizeRange = (modelType?: string): string => {
+  const sizeRanges: Record<string, string> = {
+    'compact-studio': '44-45 sq.m (473-485 sq.ft)',
+    'extended-studio': '50-51 sq.m (540-550 sq.ft)',
+    'standard-1br': '45-50 sq.m (485-540 sq.ft)',
+    'premium-1br': '59-88 sq.m (635-950 sq.ft)',
+    'corner-1br': '88-89 sq.m (950-960 sq.ft)',
+    'luxury-1br': '133 sq.m (1,432 sq.ft)',
+    'standard-2br': '87-88 sq.m (935-950 sq.ft)',
+    'corner-2br': '114 sq.m (1,223 sq.ft)',
+    'standard-penthouse': '200-210 sq.m (2,150-2,260 sq.ft)',
+    'premium-penthouse': '220-227 sq.m (2,370-2,440 sq.ft)'
+  };
+  
+  return sizeRanges[modelType || ''] || 'Size varies';
+};
+
+export const getPropertiesByModel = (modelType: string): Property[] => {
+  return allProperties.filter(p => p.modelType === modelType);
+};
+
+export const getAvailableModels = (): string[] => {
+  const models = new Set<string>();
+  allProperties.forEach(p => {
+    if (p.modelType) models.add(p.modelType);
+  });
+  return Array.from(models).sort();
+};
+
+interface ModelStats {
+  total: number;
+  available: number;
+  priceRange: { min: number; max: number };
+  sizeRange: { min: number; max: number };
+}
+
+export const getModelStats = () => {
+  const modelBreakdown = allProperties.reduce((acc, p) => {
+    if (p.modelType) {
+      if (!acc[p.modelType]) {
+        acc[p.modelType] = {
+          total: 0,
+          available: 0,
+          priceRange: { min: Infinity, max: 0 },
+          sizeRange: { min: Infinity, max: 0 }
+        };
+      }
+      
+      acc[p.modelType].total++;
+      if (p.available) acc[p.modelType].available++;
+      
+      acc[p.modelType].priceRange.min = Math.min(acc[p.modelType].priceRange.min, p.price);
+      acc[p.modelType].priceRange.max = Math.max(acc[p.modelType].priceRange.max, p.price);
+      acc[p.modelType].sizeRange.min = Math.min(acc[p.modelType].sizeRange.min, p.size);
+      acc[p.modelType].sizeRange.max = Math.max(acc[p.modelType].sizeRange.max, p.size);
+    }
+    return acc;
+  }, {} as Record<string, ModelStats>);
+  
+  return modelBreakdown;
 };

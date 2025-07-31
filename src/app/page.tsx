@@ -1,35 +1,26 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+import { Suspense, memo } from 'react';
 import HeroSection from "../components/sections/HeroSection";
 import PropertyPreview from "../components/sections/PropertyPreview";
 import LazyImage from "../components/ui/LazyImage";
-import MapComponent from "../components/ui/MapComponent";
 import Link from "next/link";
 import { FaUmbrellaBeach, FaWater, FaFutbol, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useContactForm } from '../hooks/useContactForm';
 import { useLazySection } from '../hooks/useLazyLoad';
 
+// Dynamic imports for heavy components
+const MapComponent = dynamic(() => import('../components/ui/MapComponent'), {
+  loading: () => <div className="w-full h-96 bg-ocean-100 animate-pulse rounded-lg" />,
+  ssr: false
+});
+
 export default function Home() {
   const contactForm = useContactForm();
   const amenitiesSection = useLazySection({ rootMargin: '300px' });
-  const gallerySection = useLazySection({ rootMargin: '200px' });
   const locationSection = useLazySection({ rootMargin: '200px' });
-  
-  const images = [
-    '/aerialview.jpg',
-    '/Beachfront.jpg',
-    '/beachview.jpg',
-    '/pooloceanview.jpg',
-    '/poolpentbeachview.jpg',
-    '/beavhclub.jpg',
-    '/longpoolview.jpg',
-    '/building.jpg',
-    '/internal-yard.jpg',
-    '/images/pool-aerial.jpg',
-    '/images/beachfront-view.jpg',
-    '/images/hero-render.jpg',
-  ];
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -251,52 +242,40 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="gallery" className="section-padding bg-gray-900 text-white" ref={gallerySection.elementRef}>
-        <div className="max-w-7xl mx-auto container-fluid">
-          <div className="text-center mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-4xl md:text-5xl font-serif font-bold mb-6"
+      <section id="contact-cta" className="section-padding bg-gradient-to-br from-ocean-600 to-ocean-800 text-white">
+        <div className="max-w-4xl mx-auto container-fluid text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
+              Ready to Make Ocean Paradise Your Home?
+            </h2>
+            <p className="text-xl text-white/90 max-w-2xl mx-auto mb-12">
+              Connect with our expert team today and discover your perfect luxury residence in this exclusive beachfront development.
+            </p>
+            
+            <Link 
+              href="/contact"
+              className="inline-flex items-center px-12 py-4 bg-white text-ocean-600 font-semibold text-lg rounded-full hover:bg-gray-100 hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-3xl"
             >
-              Visual Gallery
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="text-xl text-gray-300 max-w-3xl mx-auto"
-            >
-              Explore the beauty and luxury of Ocean Paradise through our stunning collection of images and videos.
-            </motion.p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {images.map((src, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-                className="relative group aspect-square rounded-2xl overflow-hidden shadow-lg"
-              >
-                <LazyImage
-                  src={src}
-                  alt={`Ocean Paradise Gallery ${index + 1}`}
-                  width={400}
-                  height={400}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                  priority={false}
-                  showSkeleton={true}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </motion.div>
-            ))}
-          </div>
+              <FaEnvelope className="mr-3" />
+              Contact Us Today
+            </Link>
+            
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-white/80">
+              <div className="flex items-center">
+                <FaPhone className="mr-2" />
+                <span>+1 (809) 555-0123</span>
+              </div>
+              <div className="flex items-center">
+                <FaWhatsapp className="mr-2" />
+                <span>WhatsApp Available</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
       <section id="location" className="section-padding bg-white" ref={locationSection.elementRef}>
@@ -341,144 +320,9 @@ export default function Home() {
               className="relative"
               id="map"
             >
-              <MapComponent height="h-96" interactive={true} />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-      <section id="contact" className="section-padding bg-gradient-to-br from-ocean-900 to-ocean-800 text-white">
-        <div className="max-w-6xl mx-auto container-fluid">
-          <div className="text-center mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-4xl md:text-5xl font-serif font-bold mb-6"
-            >
-              Contact Us Today
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="text-xl text-ocean-100 max-w-3xl mx-auto"
-            >
-              Ready to invest in your piece of paradise? Our expert team is here to guide you through every step of your Ocean Paradise journey.
-            </motion.p>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              <h3 className="text-xl font-serif font-bold mb-6 text-silver-300">Get in Touch</h3>
-              <div className="space-y-6">
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-ocean-700 rounded-lg flex items-center justify-center mr-4">
-                    <FaEnvelope className="text-white text-xl" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Email</div>
-                    <div className="text-ocean-200">info@oceanparadiserd.com</div>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-ocean-700 rounded-lg flex items-center justify-center mr-4">
-                    <FaWhatsapp className="text-white text-xl" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">WhatsApp</div>
-                    <div className="text-ocean-200">+1 (829) 552-0123</div>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-ocean-700 rounded-lg flex items-center justify-center mr-4">
-                    <FaPhone className="text-white text-xl" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Phone (USA/DR)</div>
-                    <div className="text-ocean-200">+1 (829) 552-0123</div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl"
-            >
-              <h3 className="text-xl font-serif font-bold mb-6 text-silver-300">Send Us a Message</h3>
-              <form className="space-y-6" onSubmit={handleFormSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                    <input 
-                      type="text" 
-                      id="name" 
-                      name="name" 
-                      value={contactForm.data.name}
-                      onChange={(e) => contactForm.updateField('name', e.target.value)}
-                      className={`w-full px-4 py-3 bg-white/20 border ${contactForm.errors.name ? 'border-red-400' : 'border-white/30'} rounded-lg text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-silver-400 focus:border-transparent`} 
-                      placeholder="Your full name"
-                    />
-                    {contactForm.errors.name && <p className="text-red-400 text-sm mt-1">{contactForm.errors.name}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                    <input 
-                      type="email" 
-                      id="email" 
-                      name="email" 
-                      value={contactForm.data.email}
-                      onChange={(e) => contactForm.updateField('email', e.target.value)}
-                      className={`w-full px-4 py-3 bg-white/20 border ${contactForm.errors.email ? 'border-red-400' : 'border-white/30'} rounded-lg text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-silver-400 focus:border-transparent`} 
-                      placeholder="your@email.com"
-                    />
-                    {contactForm.errors.email && <p className="text-red-400 text-sm mt-1">{contactForm.errors.email}</p>}
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium mb-2">Phone</label>
-                  <input 
-                    type="tel" 
-                    id="phone" 
-                    name="phone" 
-                    value={contactForm.data.phone}
-                    onChange={(e) => contactForm.updateField('phone', e.target.value)}
-                    className={`w-full px-4 py-3 bg-white/20 border ${contactForm.errors.phone ? 'border-red-400' : 'border-white/30'} rounded-lg text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-silver-400 focus:border-transparent`} 
-                    placeholder="+1 (829) 552-0123"
-                  />
-                  {contactForm.errors.phone && <p className="text-red-400 text-sm mt-1">{contactForm.errors.phone}</p>}
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-                  <textarea 
-                    id="message" 
-                    name="message" 
-                    rows={4} 
-                    value={contactForm.data.message}
-                    onChange={(e) => contactForm.updateField('message', e.target.value)}
-                    className={`w-full px-4 py-3 bg-white/20 border ${contactForm.errors.message ? 'border-red-400' : 'border-white/30'} rounded-lg text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-silver-400 focus:border-transparent`} 
-                    placeholder="Tell us about your interest in Ocean Paradise..."
-                  ></textarea>
-                  {contactForm.errors.message && <p className="text-red-400 text-sm mt-1">{contactForm.errors.message}</p>}
-                </div>
-                <button 
-                  type="submit" 
-                  disabled={contactForm.isSubmitting}
-                  className="w-full bg-gradient-luxury hover:shadow-xl text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {contactForm.isSubmitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
+              <Suspense fallback={<div className="w-full h-96 bg-ocean-100 animate-pulse rounded-lg" />}>
+                <MapComponent height="h-96" interactive={true} />
+              </Suspense>
             </motion.div>
           </div>
         </div>

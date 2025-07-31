@@ -33,7 +33,8 @@ export default function StaticMap({ height = 'h-96', className = '' }: StaticMap
           href="https://maps.app.goo.gl/M4uZ6ArHd6neZbUy8"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-ocean-600 hover:bg-ocean-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg"
+          className="bg-ocean-900/25 backdrop-blur-md border border-ocean-700/40 hover:bg-ocean-800/35 hover:border-ocean-600/50 text-white font-semibold px-3 py-2 rounded-lg text-sm transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-ocean-700/50"
+          style={{ color: 'rgb(255 255 255 / 1.0)' }}
         >
           View in Maps
         </a>

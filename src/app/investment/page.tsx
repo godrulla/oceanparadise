@@ -133,7 +133,7 @@ export default function InvestmentPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[70vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
+      <section className="relative h-[50vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
@@ -158,11 +158,11 @@ export default function InvestmentPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link href="#calculator" className="btn-primary-luxury">
+            <Link href="#calculator" className="btn-primary-luxury-dark">
               <FaCalculator className="mr-2" />
               ROI Calculator
             </Link>
-            <Link href="#plans" className="btn-secondary">
+            <Link href="#plans" className="btn-secondary-dark">
               View Investment Plans
             </Link>
           </motion.div>
@@ -487,11 +487,11 @@ export default function InvestmentPage() {
               Join successful investors who have already discovered the potential of Ocean Paradise. Our expert team is ready to guide you through every step of the investment process.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/#contact" className="btn-primary-luxury">
+              <Link href="/#contact" className="btn-primary-luxury-dark">
                 <FaHandshake className="mr-2" />
                 Schedule Consultation
               </Link>
-              <Link href="/properties" className="btn-secondary">
+              <Link href="/properties" className="btn-secondary-dark">
                 View Properties
               </Link>
             </div>

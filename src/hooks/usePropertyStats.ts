@@ -34,9 +34,8 @@ export function usePropertyStats(refreshInterval = 30000) {
       } else {
         setError(result.error || 'Failed to fetch property statistics')
       }
-    } catch (err) {
+    } catch {
       setError('Network error while fetching property statistics')
-      console.error('Error fetching property stats:', err)
     } finally {
       setLoading(false)
     }

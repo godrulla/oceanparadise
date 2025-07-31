@@ -48,47 +48,106 @@ const config: Config = {
           900: "#111827",
           950: "#030712",
         },
+        // Luxury Color System - Avant-garde Minimalism
+        mocha: {
+          50: "#F7F3F0",
+          100: "#EDE4DD",
+          200: "#DACAB9",
+          300: "#C8B096",
+          400: "#B59673",
+          500: "#A0826D",
+          600: "#8B7355",
+          700: "#6D5A43",
+          800: "#4F4032",
+          900: "#332720",
+        },
+        sage: {
+          50: "#F2F6EF",
+          100: "#E5EEDF",
+          200: "#CBDDBE",
+          300: "#B5C9A4",
+          400: "#9CAF88",
+          500: "#8A9D75",
+          600: "#7A9463",
+          700: "#63774F",
+          800: "#4D5A3C",
+          900: "#363E2A",
+        },
+        'warm-gray': {
+          50: "#F8F9FA",
+          100: "#F1F3F4",
+          200: "#E8EAED",
+          300: "#DADCE0",
+          400: "#BDC1C6",
+          500: "#9AA0A6",
+          600: "#80868B",
+          700: "#5F6368",
+          800: "#3C4043",
+          900: "#202124",
+        },
+        'sophisticated-dark': "#374151",
+        'luxury-white': "#FEFEFE",
+        coral: {
+          50: "#fef2f2",
+          100: "#fee2e2",
+          200: "#fecaca", 
+          300: "#fca5a5",
+          400: "#f87171",
+          500: "#ef4444",
+          600: "#dc2626",
+          700: "#b91c1c",
+          800: "#991b1b",
+          900: "#7f1d1d",
+        },
+        emerald: {
+          50: "#ecfdf5",
+          100: "#d1fae5",
+          200: "#a7f3d0",
+          300: "#6ee7b7",
+          400: "#34d399",
+          500: "#10b981",
+          600: "#059669",
+          700: "#047857",
+          800: "#065f46",
+          900: "#064e3b",
+        },
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
         serif: ["var(--font-cormorant)", "Cormorant Garamond", "serif"],
         display: ["var(--font-poppins)", "Poppins", "sans-serif"],
       },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-in-out",
-        "slide-up": "slideUp 0.6s ease-out",
-        "float": "float 6s ease-in-out infinite",
-      },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { transform: "translateY(20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
+      fontSize: {
+        // Luxury Typography - Smaller, More Refined Sizes
+        'xs': ['0.75rem', { lineHeight: '1rem' }],      // 12px
+        'sm': ['0.8125rem', { lineHeight: '1.125rem' }], // 13px  
+        'base': ['0.875rem', { lineHeight: '1.25rem' }], // 14px
+        'lg': ['0.9375rem', { lineHeight: '1.375rem' }], // 15px
+        'xl': ['1rem', { lineHeight: '1.5rem' }],        // 16px
+        '2xl': ['1.125rem', { lineHeight: '1.625rem' }], // 18px
+        '3xl': ['1.25rem', { lineHeight: '1.75rem' }],   // 20px
+        '4xl': ['1.5rem', { lineHeight: '2rem' }],       // 24px
+        '5xl': ['1.875rem', { lineHeight: '2.25rem' }],  // 30px
+        '6xl': ['2.25rem', { lineHeight: '2.5rem' }],    // 36px
+        '7xl': ['3rem', { lineHeight: '3.25rem' }],      // 48px
+        '8xl': ['4rem', { lineHeight: '4.25rem' }],      // 64px
+        '9xl': ['5rem', { lineHeight: '5.25rem' }],      // 80px
       },
       backgroundImage: {
         "gradient-ocean": "linear-gradient(135deg, #082f49 0%, #0369a1 100%)",
-        "gradient-ocean-light": "linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%)",
-        "gradient-ocean-dark": "linear-gradient(135deg, #082f49 0%, #0c4a6e 100%)",
-        "gradient-ocean-text": "linear-gradient(90deg, #082f49 0%, #0369a1 100%)",
         "gradient-luxury": "linear-gradient(135deg, #334155 0%, #64748b 100%)",
-        "gradient-silver": "linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)",
-        "gradient-platinum": "linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)",
-        "gradient-accent": "linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)",
-        "gradient-elegant": "linear-gradient(135deg, #1e293b 0%, #475569 100%)",
+        "gradient-mocha": "linear-gradient(135deg, #A0826D 0%, #8B7355 100%)",
+        "gradient-sage": "linear-gradient(135deg, #9CAF88 0%, #7A9463 100%)",
+        "gradient-luxury-mocha": "linear-gradient(135deg, #A0826D 0%, #9CAF88 100%)",
       },
-      boxShadow: {
-        "ocean": "0 10px 20px rgba(8, 47, 73, 0.2)",
-        "luxury": "0 10px 20px rgba(30, 41, 59, 0.2)",
-        "silver": "0 10px 20px rgba(100, 116, 139, 0.15)",
-        "elegant": "0 20px 40px rgba(15, 23, 42, 0.15)",
+      backdropBlur: {
+        'xs': '2px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '40px',
+        '3xl': '64px',
       },
     },
   },

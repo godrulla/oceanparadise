@@ -145,8 +145,7 @@ export function useContactForm() {
         }
         return false;
       }
-    } catch (error) {
-      console.error('Form submission error:', error);
+    } catch {
       setState(prev => ({
         ...prev,
         isSubmitting: false,

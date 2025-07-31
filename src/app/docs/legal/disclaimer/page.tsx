@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
           >
             <div className="text-gray-700 leading-relaxed">
               <p className="text-lg mb-6">
-                The information provided by Ocean Paradise ("we," "our," or "us") on this website (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
+                The information provided by Ocean Paradise (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) on this website (the &quot;Site&quot;) is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
               </p>
               
               <div className="bg-amber-50 border-l-4 border-amber-400 p-6 my-8">

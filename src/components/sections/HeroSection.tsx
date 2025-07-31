@@ -1,119 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 interface HeroSectionProps {
-  videoSrc?: string;
   posterSrc?: string;
-  fallbackImage?: string;
 }
 
 export default function HeroSection({ 
-  videoSrc = '/hero-desktop.mp4',
-  posterSrc = '/aerialview.jpg',
-  fallbackImage = '/aerialview.jpg'
+  posterSrc = '/newhero-poster.jpg'
 }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoState, setVideoState] = useState<'loading' | 'playing' | 'error' | 'fallback'>('loading');
-  const [, setIsIntersecting] = useState(false);
-
-  // Intersection Observer for performance
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsIntersecting(entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-
-    const heroElement = document.getElementById('hero-section');
-    if (heroElement) observer.observe(heroElement);
-
-    return () => {
-      if (heroElement) observer.unobserve(heroElement);
-      observer.disconnect();
-    };
-  }, []);
-
-  // Video loading and error handling
-  const handleVideoLoad = useCallback(() => {
-    setVideoState('playing');
-  }, []);
-
-  const handleVideoError = useCallback(() => {
-    console.error('Hero video failed to load');
-    setVideoState('error');
-  }, []);
-
-  // Auto-play with error handling and timeout
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let playTimeout: NodeJS.Timeout;
-    let loadTimeout: NodeJS.Timeout;
-
-    const playVideo = async () => {
-      try {
-        console.log('Attempting to play hero video:', videoSrc);
-        await video.play();
-        setVideoState('playing');
-        console.log('Hero video playing successfully');
-      } catch (error) {
-        console.error('Video autoplay failed:', error);
-        setVideoState('fallback');
-      }
-    };
-
-    const handleLoadStart = () => {
-      console.log('Hero video load started');
-      setVideoState('loading');
-    };
-
-    const handleCanPlay = () => {
-      console.log('Hero video can play');
-      clearTimeout(playTimeout);
-      playTimeout = setTimeout(playVideo, 100);
-    };
-
-    const handleLoadedData = () => {
-      console.log('Hero video data loaded');
-      handleVideoLoad();
-    };
-
-    const handleError = (e: Event) => {
-      console.error('Hero video error:', e);
-      handleVideoError();
-    };
-
-    // Set up event listeners
-    video.addEventListener('loadstart', handleLoadStart);
-    video.addEventListener('canplay', handleCanPlay);
-    video.addEventListener('loadeddata', handleLoadedData);
-    video.addEventListener('error', handleError);
-    
-    // Fallback timeout in case video takes too long to load
-    // eslint-disable-next-line prefer-const
-    loadTimeout = setTimeout(() => {
-      console.log('Hero video load timeout, using image background with zoom effect');
-      setVideoState('fallback');
-    }, 3000); // 3 second timeout - balance between UX and video loading success
-
-    // Try to play if already ready
-    if (video.readyState >= 3) {
-      console.log('Hero video already ready, playing immediately');
-      playVideo();
-    }
-
-    return () => {
-      video.removeEventListener('loadstart', handleLoadStart);
-      video.removeEventListener('canplay', handleCanPlay);
-      video.removeEventListener('loadeddata', handleLoadedData);
-      video.removeEventListener('error', handleError);
-      clearTimeout(playTimeout);
-      clearTimeout(loadTimeout);
-    };
-  }, [videoSrc, handleVideoLoad, handleVideoError]);
 
   return (
     <section 
@@ -122,52 +20,33 @@ export default function HeroSection({
       role="banner"
       aria-label="Ocean Paradise Hero Section"
     >
-      {/* Video Background */}
+      {/* Hero Video Background - Always visible */}
       <div className="absolute inset-0 z-0">
-        {/* Background image with zoom effect - always visible */}
-        <div 
-          className="absolute inset-0 w-full h-full bg-cover bg-center"
-          style={{ 
-            backgroundImage: `url(${fallbackImage})`,
-            animation: 'heroZoom 20s ease-in-out infinite alternate'
-          }}
-        />
-        
-        {/* Video overlay when ready */}
-        <AnimatePresence>
-          {(videoState === 'playing' || videoState === 'loading') && (
-            <motion.video
-              ref={videoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={posterSrc}
-              className="absolute inset-0 w-full h-full object-cover"
-              onLoadedData={handleVideoLoad}
-              onError={handleVideoError}
-              onCanPlay={() => console.log('Hero video ready to play')}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: videoState === 'playing' ? 1 : 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1 }}
-            >
-              <source src="/hero-desktop.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </motion.video>
-          )}
-        </AnimatePresence>
-        
-        {/* Loading indicator */}
-        {videoState === 'loading' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-            <div className="flex items-center space-x-3 text-white">
-              <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-sm font-medium">Loading video...</span>
-            </div>
-          </div>
-        )}
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={posterSrc}
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          {/* Responsive video sources */}
+          <source 
+            src="/newhero-720p.mp4" 
+            type="video/mp4" 
+            media="(max-width: 768px)" 
+          />
+          <source 
+            src="/newhero-1080p.mp4" 
+            type="video/mp4" 
+            media="(min-width: 769px)" 
+          />
+          {/* Fallback for older browsers */}
+          <source src="/newhero-1080p.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
         
         {/* Gradient Overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />

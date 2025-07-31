@@ -9,12 +9,22 @@ import { getPropertyById, getRelatedProperties, formatPrice, Property, calculate
 import PropertyCard from '@/components/ui/PropertyCard';
 import { useState } from 'react';
 import ImageGalleryModal, { useImageGallery } from '@/components/ui/ImageGalleryModal';
+import { getPropertyGalleryImages } from '@/lib/utils/imageMapping';
+import { getFloorPlanPath } from '@/lib/utils/floorPlanMapping';
 
 export default function PropertyDetailPage() {
   const params = useParams();
   const property = getPropertyById(params.id as string);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const imageGallery = useImageGallery(property?.images || []);
+  
+  // Get property images using the new comprehensive image mapping
+  const propertyImages = property ? getPropertyGalleryImages(property) : [];
+  
+  // Get floor plans for the property
+  const floorPlans = property ? getFloorPlanPath(property) : null;
+  const floorPlanArray = floorPlans ? (Array.isArray(floorPlans) ? floorPlans : [floorPlans]) : [];
+  
+  const imageGallery = useImageGallery(propertyImages.map(img => img.src));
 
   if (!property) {
     return (
@@ -47,6 +57,19 @@ export default function PropertyDetailPage() {
   const annualROI = calculateAnnualROI();
   const expectedROI = formatROI(annualROI);
   const completionDate = 'December 2028';
+
+  // Create contact URL with property details
+  const createContactUrl = (action: string) => {
+    const params = new URLSearchParams({
+      property: property.id,
+      propertyName: property.name,
+      propertyType: property.type.replace('-', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+      propertyPrice: formatPrice(property.price),
+      propertyBlock: property.block,
+      action: action
+    });
+    return `/contact?${params.toString()}`;
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -103,8 +126,8 @@ export default function PropertyDetailPage() {
             onClick={() => imageGallery.openGallery(selectedImageIndex)}
           >
             <Image
-              src={property.images[selectedImageIndex] || '/images/placeholder-property.jpg'}
-              alt={property.name}
+              src={propertyImages[selectedImageIndex]?.src || '/images/hero/hero-render-01.jpg'}
+              alt={propertyImages[selectedImageIndex]?.alt || property.name}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"
               priority={true}
@@ -125,16 +148,16 @@ export default function PropertyDetailPage() {
 
             {/* Image Counter - Top Left */}
             <div className="absolute top-6 left-6 bg-black/70 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
-              {selectedImageIndex + 1} / {property.images.length}
+              {selectedImageIndex + 1} / {propertyImages.length}
             </div>
 
             {/* Navigation Arrows */}
-            {property.images.length > 1 && (
+            {propertyImages.length > 1 && (
               <>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const newIndex = selectedImageIndex === 0 ? property.images.length - 1 : selectedImageIndex - 1;
+                    const newIndex = selectedImageIndex === 0 ? propertyImages.length - 1 : selectedImageIndex - 1;
                     setSelectedImageIndex(newIndex);
                   }}
                   className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
@@ -147,7 +170,7 @@ export default function PropertyDetailPage() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const newIndex = selectedImageIndex === property.images.length - 1 ? 0 : selectedImageIndex + 1;
+                    const newIndex = selectedImageIndex === propertyImages.length - 1 ? 0 : selectedImageIndex + 1;
                     setSelectedImageIndex(newIndex);
                   }}
                   className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
@@ -165,7 +188,7 @@ export default function PropertyDetailPage() {
         {/* Floating Thumbnail Array - Bottom */}
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10">
           <div className="flex items-center space-x-2 bg-black/50 backdrop-blur-md rounded-2xl p-3 shadow-2xl">
-            {property.images.map((image, index) => (
+            {propertyImages.map((imageData, index) => (
               <button
                 key={index}
                 onClick={() => setSelectedImageIndex(index)}
@@ -176,8 +199,8 @@ export default function PropertyDetailPage() {
                 }`}
               >
                 <Image
-                  src={image}
-                  alt={`${property.name} thumbnail ${index + 1}`}
+                  src={imageData.src}
+                  alt={imageData.alt}
                   fill
                   className="object-cover"
                 />
@@ -285,6 +308,63 @@ export default function PropertyDetailPage() {
               </div>
 
               <div className="mb-8">
+                <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">Floor Plan{floorPlanArray.length > 1 ? 's' : ''}</h2>
+                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                  {floorPlanArray.length > 0 ? (
+                    <div className={`grid ${floorPlanArray.length > 1 ? 'grid-cols-1 md:grid-cols-2 gap-6' : 'grid-cols-1'}`}>
+                      {floorPlanArray.map((floorPlan, index) => (
+                        <div key={index} className="space-y-2">
+                          {floorPlanArray.length > 1 && (
+                            <h3 className="text-lg font-semibold text-ocean-700">
+                              {index === 0 ? 'Lower Floor' : 'Upper Floor'}
+                            </h3>
+                          )}
+                          <div className="aspect-[4/3] relative bg-white rounded-lg overflow-hidden shadow-inner">
+                            <Image
+                              src={floorPlan}
+                              alt={`${property.name} floor plan ${floorPlanArray.length > 1 ? (index === 0 ? '- Lower Floor' : '- Upper Floor') : ''}`}
+                              fill
+                              className="object-contain p-4"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="aspect-[4/3] relative bg-white rounded-lg overflow-hidden shadow-inner">
+                      <div className="flex items-center justify-center h-full">
+                        <div className="text-center">
+                          <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                          </svg>
+                          <p className="text-gray-500 text-lg font-medium">Floor Plan Available Soon</p>
+                          <p className="text-gray-400 text-sm mt-2">Contact us for detailed layout information</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                    <div className="text-center p-3 bg-white rounded-lg">
+                      <div className="text-2xl font-bold text-ocean-600">{property.size}m²</div>
+                      <div className="text-sm text-gray-600">Total Area</div>
+                    </div>
+                    <div className="text-center p-3 bg-white rounded-lg">
+                      <div className="text-2xl font-bold text-ocean-600">{property.sqFt || Math.round(property.size * 10.764)}</div>
+                      <div className="text-sm text-gray-600">Square Feet</div>
+                    </div>
+                    <div className="text-center p-3 bg-white rounded-lg">
+                      <div className="text-2xl font-bold text-ocean-600">{property.type.includes('studio') ? '1' : property.type.split('-')[0]}</div>
+                      <div className="text-sm text-gray-600">Rooms</div>
+                    </div>
+                    <div className="text-center p-3 bg-white rounded-lg">
+                      <div className="text-2xl font-bold text-ocean-600">{property.bathrooms}</div>
+                      <div className="text-sm text-gray-600">Bathrooms</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mb-8">
                 <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">Included Amenities</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {property.balcony && (
@@ -361,16 +441,16 @@ export default function PropertyDetailPage() {
                 <div className="space-y-3">
                   {property.available ? (
                     <>
-                      <Link href="/#contact" className="btn-primary w-full text-center block">
+                      <Link href={createContactUrl('schedule-viewing')} className="btn-primary w-full text-center block">
                         Schedule Viewing
                       </Link>
-                      <Link href="/#contact" className="btn-secondary w-full text-center block">
+                      <Link href={createContactUrl('request-info')} className="btn-secondary w-full text-center block">
                         Request Info
                       </Link>
                     </>
                   ) : (
                     <>
-                      <Link href="/#contact" className="btn-secondary w-full text-center block">
+                      <Link href={createContactUrl('join-waitlist')} className="btn-secondary w-full text-center block">
                         Join Waitlist
                       </Link>
                       <Link href="/properties" className="btn-primary w-full text-center block">
@@ -446,7 +526,7 @@ export default function PropertyDetailPage() {
 
       {/* Image Gallery Modal */}
       <ImageGalleryModal
-        images={property.images}
+        images={propertyImages.map(img => img.src)}
         isOpen={imageGallery.isOpen}
         onClose={imageGallery.closeGallery}
         initialIndex={imageGallery.currentIndex}

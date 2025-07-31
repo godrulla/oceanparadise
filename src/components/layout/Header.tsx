@@ -8,10 +8,11 @@ import Image from 'next/image';
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Properties', href: '/properties' },
-  { name: 'Amenities', href: '/#amenities' },
+  { name: 'Masterplan', href: '/masterplan' },
+  { name: 'Amenities', href: '/amenities' },
   { name: 'Location', href: '/location' },
-  { name: 'Investment', href: '/investment' },
-  { name: 'Contact', href: '/#contact' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 export default function Header() {
@@ -77,7 +78,7 @@ export default function Header() {
               >
                 <Link
                   href={item.href}
-                  className={`font-medium transition-all duration-300 hover:scale-105 ${
+                  className={`font-medium nav-link-animate ${
                     isScrolled
                       ? 'text-gray-600 hover:text-ocean-600'
                       : 'text-white/90 hover:text-white'
@@ -96,7 +97,7 @@ export default function Header() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 }}
             >
-              <Link href="/#contact" className="btn-header-glass">
+              <Link href="/contact" className="btn-header-glass">
                 Book Visit
               </Link>
             </motion.div>
@@ -138,14 +139,14 @@ export default function Header() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="block px-4 py-2 text-gray-600 hover:text-ocean-600 hover:bg-gray-50 rounded-lg transition-colors"
+                    className="block px-4 py-2 text-gray-600 hover:text-ocean-600 hover:bg-gray-50 rounded-lg transition-colors nav-link-animate"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {item.name}
                   </Link>
                 ))}
                 <div className="px-4 pt-4 space-y-2">
-                  <Link href="/#contact" className="w-full btn-primary block text-center">
+                  <Link href="/contact" className="w-full btn-primary block text-center">
                     Book Visit
                   </Link>
                 </div>

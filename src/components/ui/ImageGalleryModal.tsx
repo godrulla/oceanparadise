@@ -122,8 +122,8 @@ export default function ImageGalleryModal({
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error('Download failed:', error);
+    } catch {
+      // Download failed silently
     }
   };
 

@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
           >
             <div className="text-gray-700 leading-relaxed">
               <p className="text-lg mb-6">
-                Ocean Paradise ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, including any other media form, media channel, mobile website, or mobile application related or connected thereto (collectively, the "Site").
+                Ocean Paradise (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, including any other media form, media channel, mobile website, or mobile application related or connected thereto (collectively, the &quot;Site&quot;).
               </p>
               
               <p className="mb-8">

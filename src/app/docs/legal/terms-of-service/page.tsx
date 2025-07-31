@@ -48,7 +48,7 @@ export default function TermsOfServicePage() {
           >
             <div className="text-gray-700 leading-relaxed">
               <p className="text-lg mb-6">
-                Please read these Terms of Service ("Terms", "Terms of Service") carefully before using the Ocean Paradise website (the "Service") operated by Ocean Paradise ("us", "we", or "our").
+                Please read these Terms of Service (&quot;Terms&quot;, &quot;Terms of Service&quot;) carefully before using the Ocean Paradise website (the &quot;Service&quot;) operated by Ocean Paradise (&quot;us&quot;, &quot;we&quot;, or &quot;our&quot;).
               </p>
               
               <p className="mb-6">

@@ -52,7 +52,7 @@ export default function LegalNoticePage() {
                 Copyright © 2025 Ocean Paradise. All rights reserved.
               </p>
               <p className="mb-6">
-                All content and materials available on this website (the "Site"), including but not limited to text, graphics, website name, code, images, and logos are the intellectual property of Ocean Paradise, and are protected by applicable copyright and trademark law. Any inappropriate use, including but not limited to the reproduction, distribution, display or transmission of any content on this site is strictly prohibited, unless specifically authorized by Ocean Paradise.
+                All content and materials available on this website (the &quot;Site&quot;), including but not limited to text, graphics, website name, code, images, and logos are the intellectual property of Ocean Paradise, and are protected by applicable copyright and trademark law. Any inappropriate use, including but not limited to the reproduction, distribution, display or transmission of any content on this site is strictly prohibited, unless specifically authorized by Ocean Paradise.
               </p>
 
               <h2 className="text-2xl font-serif font-bold text-ocean-800 mt-12 mb-6">Trademarks</h2>
@@ -62,7 +62,7 @@ export default function LegalNoticePage() {
 
               <h2 className="text-2xl font-serif font-bold text-ocean-800 mt-12 mb-6">Use of Website</h2>
               <p className="mb-4">
-                This Site is provided "as is" and "as available" without any representations or warranties, express or implied. Ocean Paradise makes no representations or warranties in relation to this website or the information and materials provided on this website.
+                This Site is provided &quot;as is&quot; and &quot;as available&quot; without any representations or warranties, express or implied. Ocean Paradise makes no representations or warranties in relation to this website or the information and materials provided on this website.
               </p>
               <p className="mb-4">
                 Without prejudice to the generality of the foregoing paragraph, Ocean Paradise does not warrant that:
@@ -95,10 +95,10 @@ export default function LegalNoticePage() {
 
               <h2 className="text-2xl font-serif font-bold text-ocean-800 mt-12 mb-6">Other Parties</h2>
               <p className="mb-4">
-                You accept that, as a limited liability entity, Ocean Paradise has an interest in limiting the personal liability of its officers and employees. You agree that you will not bring any claim personally against Ocean Paradise's officers or employees in respect of any losses you suffer in connection with the website.
+                You accept that, as a limited liability entity, Ocean Paradise has an interest in limiting the personal liability of its officers and employees. You agree that you will not bring any claim personally against Ocean Paradise&apos;s officers or employees in respect of any losses you suffer in connection with the website.
               </p>
               <p className="mb-6">
-                Without prejudice to the foregoing paragraph, you agree that the limitations of warranties and liability set out in this website disclaimer will protect Ocean Paradise's officers, employees, agents, subsidiaries, successors, assigns and sub-contractors as well as Ocean Paradise.
+                Without prejudice to the foregoing paragraph, you agree that the limitations of warranties and liability set out in this website disclaimer will protect Ocean Paradise&apos;s officers, employees, agents, subsidiaries, successors, assigns and sub-contractors as well as Ocean Paradise.
               </p>
 
               <h2 className="text-2xl font-serif font-bold text-ocean-800 mt-12 mb-6">Severability</h2>

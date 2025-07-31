@@ -1,13 +1,18 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaFilter, FaSearch, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { useState, useEffect, useMemo } from 'react';
+import { FaFilter, FaSearch, FaChevronLeft, FaChevronRight, FaSort } from 'react-icons/fa';
+import { useState, useEffect, useMemo, Suspense, memo, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { allProperties } from '@/lib/data/properties';
 import PropertyCard from '@/components/ui/PropertyCard';
 
 
-export default function PropertiesPage() {
+// Memoized PropertyCard for better performance
+const MemoizedPropertyCard = memo(PropertyCard);
+
+function PropertiesPageContent() {
+  const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState({
     priceRange: [100000, 2000000] as [number, number],
@@ -23,13 +28,26 @@ export default function PropertiesPage() {
     balconyOnly: false
   });
   const [showFilters, setShowFilters] = useState(false);
+  const [sortBy, setSortBy] = useState('default');
   
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [propertiesPerPage] = useState(12);
 
+  // Handle URL parameters for building filtering
+  useEffect(() => {
+    const building = searchParams.get('building');
+    if (building) {
+      setFilters(prev => ({
+        ...prev,
+        blocks: [building.toUpperCase()]
+      }));
+      setShowFilters(true); // Show filters to indicate filtering is active
+    }
+  }, [searchParams]);
+
   
-  // Filter properties client-side
+  // Filter and sort properties client-side
   const filteredProperties = useMemo(() => {
     let filtered = allProperties;
 
@@ -64,8 +82,53 @@ export default function PropertiesPage() {
       return true;
     });
 
-    return filtered;
-  }, [searchQuery, filters]);
+    // Apply sorting
+    const sorted = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case 'price-low':
+          return a.price - b.price;
+        case 'price-high':
+          return b.price - a.price;
+        case 'size-small':
+          return a.size - b.size;
+        case 'size-large':
+          return b.size - a.size;
+        case 'type-studio':
+          return a.type.localeCompare(b.type);
+        case 'type-penthouse':
+          return b.type.localeCompare(a.type);
+        case 'name-az':
+          return a.name.localeCompare(b.name);
+        case 'name-za':
+          return b.name.localeCompare(a.name);
+        case 'block-az':
+          return a.block.localeCompare(b.block);
+        case 'block-za':
+          return b.block.localeCompare(a.block);
+        case 'floor-low':
+          return a.floor - b.floor;
+        case 'floor-high':
+          return b.floor - a.floor;
+        case 'featured':
+          if (a.featured && !b.featured) return -1;
+          if (!a.featured && b.featured) return 1;
+          return 0;
+        case 'available':
+          if (a.available && !b.available) return -1;
+          if (!a.available && b.available) return 1;
+          return 0;
+        default:
+          // Default sorting: featured first, then available, then by name
+          if (a.featured && !b.featured) return -1;
+          if (!a.featured && b.featured) return 1;
+          if (a.available && !b.available) return -1;
+          if (!a.available && b.available) return 1;
+          return a.name.localeCompare(b.name);
+      }
+    });
+
+    return sorted;
+  }, [searchQuery, filters, sortBy]);
 
   // Static filter options and stats
   const propertyStats = useMemo(() => {
@@ -104,17 +167,17 @@ export default function PropertiesPage() {
     return filteredProperties.slice(startIndex, endIndex);
   }, [filteredProperties, currentPage, propertiesPerPage]);
 
-  // Reset to page 1 when filters change
+  // Reset to page 1 when filters or sorting change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, filters]);
+  }, [searchQuery, filters, sortBy]);
 
 
-  const handleFilterChange = (key: string, value: string | number | boolean | string[] | number[]) => {
+  const handleFilterChange = useCallback((key: string, value: string | number | boolean | string[] | number[]) => {
     setFilters(prev => ({ ...prev, [key]: value }));
-  };
+  }, []);
 
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     setFilters({
       priceRange: [filterOptions.priceRange.min, filterOptions.priceRange.max],
       sizeRange: [filterOptions.sizeRange.min, filterOptions.sizeRange.max],
@@ -129,8 +192,9 @@ export default function PropertiesPage() {
       balconyOnly: false
     });
     setSearchQuery('');
+    setSortBy('default');
     setCurrentPage(1);
-  };
+  }, [filterOptions]);
 
   // Pagination functions
   const goToPage = (page: number) => {
@@ -180,7 +244,7 @@ export default function PropertiesPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[60vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
+      <section className="relative h-[50vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
@@ -232,8 +296,8 @@ export default function PropertiesPage() {
       <section className="section-padding bg-gray-50">
         <div className="max-w-7xl mx-auto container-fluid">
           <div className="mb-8">
-            {/* Search Bar */}
-            <div className="flex flex-col md:flex-row gap-4 mb-6">
+            {/* Search Bar and Controls */}
+            <div className="flex flex-col lg:flex-row gap-4 mb-6">
               <div className="flex-1 relative">
                 <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
                 <input
@@ -244,9 +308,57 @@ export default function PropertiesPage() {
                   className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
                 />
               </div>
+              
+              {/* Sort Dropdown */}
+              <div className="relative">
+                <FaSort className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 z-10" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="w-full lg:w-64 pl-12 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent bg-white appearance-none cursor-pointer"
+                >
+                  <option value="default">Sort by: Default</option>
+                  <optgroup label="Price">
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                  </optgroup>
+                  <optgroup label="Size">
+                    <option value="size-small">Size: Smallest First</option>
+                    <option value="size-large">Size: Largest First</option>
+                  </optgroup>
+                  <optgroup label="Property Type">
+                    <option value="type-studio">Type: Studio to Penthouse</option>
+                    <option value="type-penthouse">Type: Penthouse to Studio</option>
+                  </optgroup>
+                  <optgroup label="Name">
+                    <option value="name-az">Name: A to Z</option>
+                    <option value="name-za">Name: Z to A</option>
+                  </optgroup>
+                  <optgroup label="Building">
+                    <option value="block-az">Block: A to J</option>
+                    <option value="block-za">Block: J to A</option>
+                  </optgroup>
+                  <optgroup label="Floor">
+                    <option value="floor-low">Floor: Low to High</option>
+                    <option value="floor-high">Floor: High to Low</option>
+                  </optgroup>
+                  <optgroup label="Status">
+                    <option value="featured">Featured First</option>
+                    <option value="available">Available First</option>
+                  </optgroup>
+                </select>
+                {/* Custom dropdown arrow */}
+                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+              
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="px-6 py-3 bg-ocean-600 text-white rounded-lg hover:bg-ocean-700 transition-colors flex items-center gap-2"
+                className="px-6 py-3 bg-ocean-900/25 backdrop-blur-md border border-ocean-700/40 hover:bg-ocean-800/35 hover:border-ocean-600/50 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-ocean-700/50 flex items-center gap-2 justify-center lg:justify-start"
+                style={{ color: 'rgb(255 255 255 / 1.0)' }}
               >
                 <FaFilter />
                 Filters
@@ -533,23 +645,30 @@ export default function PropertiesPage() {
             transition={{ duration: 0.8 }}
             className="mb-12"
           >
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-ocean-800">
-                {searchQuery || 
-                 filters.blocks.length > 0 ||
-                 filters.types.length > 0 ||
-                 filters.floors.length > 0 ||
-                 filters.views.length > 0 ||
-                 filters.bathrooms.length > 0 ||
-                 filters.availableOnly ||
-                 filters.featuredOnly ||
-                 filters.parkingOnly ||
-                 filters.balconyOnly ||
-                 (filters.priceRange[0] !== filterOptions.priceRange.min || filters.priceRange[1] !== filterOptions.priceRange.max) ||
-                 (filters.sizeRange[0] !== filterOptions.sizeRange.min || filters.sizeRange[1] !== filterOptions.sizeRange.max)
-                  ? 'Search Results' 
-                  : 'All Properties'}
-              </h2>
+            <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-ocean-800">
+                  {searchQuery || 
+                   filters.blocks.length > 0 ||
+                   filters.types.length > 0 ||
+                   filters.floors.length > 0 ||
+                   filters.views.length > 0 ||
+                   filters.bathrooms.length > 0 ||
+                   filters.availableOnly ||
+                   filters.featuredOnly ||
+                   filters.parkingOnly ||
+                   filters.balconyOnly ||
+                   (filters.priceRange[0] !== filterOptions.priceRange.min || filters.priceRange[1] !== filterOptions.priceRange.max) ||
+                   (filters.sizeRange[0] !== filterOptions.sizeRange.min || filters.sizeRange[1] !== filterOptions.sizeRange.max)
+                    ? 'Search Results' 
+                    : 'All Properties'}
+                </h2>
+                {sortBy !== 'default' && (
+                  <div className="text-sm text-ocean-600 mt-1">
+                    Sorted by: {sortBy.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  </div>
+                )}
+              </div>
               <div className="flex items-center gap-4">
                 <div className="text-lg text-gray-600">
                   {filteredProperties.length} properties
@@ -577,7 +696,7 @@ export default function PropertiesPage() {
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {paginatedProperties.map((property, index) => (
-                    <PropertyCard 
+                    <MemoizedPropertyCard 
                       key={property.id} 
                       property={property} 
                       index={index} 
@@ -645,5 +764,15 @@ export default function PropertiesPage() {
       </section>
 
     </div>
+  );
+}
+
+export default function PropertiesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-ocean-600"></div>
+    </div>}>
+      <PropertiesPageContent />
+    </Suspense>
   );
 }

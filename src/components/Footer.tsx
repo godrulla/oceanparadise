@@ -8,12 +8,13 @@ export default function Footer() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About', href: '/#about' },
+    { name: 'About', href: '/about' },
     { name: 'Properties', href: '/properties' },
-    { name: 'Amenities', href: '/#amenities' },
+    { name: 'Masterplan', href: '/masterplan' },
+    { name: 'Amenities', href: '/amenities' },
+    { name: 'Location', href: '/location' },
     { name: 'Investment', href: '/investment' },
-    { name: 'Location', href: '/#location' },
-    { name: 'Contact', href: '/#contact' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const legalDocuments = [

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes, FaHome, FaBuilding, FaMapMarkerAlt, FaEnvelope, FaChartLine } from 'react-icons/fa';
+import { FaBars, FaTimes, FaHome, FaBuilding, FaMapMarkerAlt, FaEnvelope, FaChartLine, FaMap } from 'react-icons/fa';
 import { HiOutlineInformationCircle, HiOutlineStar } from 'react-icons/hi';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -35,6 +35,7 @@ export default function Navbar() {
     { name: 'Home', href: '/', icon: FaHome },
     { name: 'About', href: '/#about', icon: HiOutlineInformationCircle },
     { name: 'Properties', href: '/properties', icon: FaBuilding },
+    { name: 'Masterplan', href: '/masterplan', icon: FaMap },
     { name: 'Amenities', href: '/#amenities', icon: HiOutlineStar },
     { name: 'Investment', href: '/investment', icon: FaChartLine },
     { name: 'Location', href: '/#location', icon: FaMapMarkerAlt },

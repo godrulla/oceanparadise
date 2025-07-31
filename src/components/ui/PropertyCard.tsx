@@ -3,7 +3,9 @@
 import { motion } from 'framer-motion';
 import LazyImage from './LazyImage';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Property, formatPrice } from '@/lib/data/properties';
+import { getPropertyThumbnail } from '@/lib/utils/imageMapping';
 
 interface PropertyCardProps {
   property: Property;
@@ -11,6 +13,8 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, index = 0 }: PropertyCardProps) {
+  // Router for future navigation functionality
+  useRouter();
   const getViewIcon = (view: Property['view']) => {
     switch (view) {
       case 'ocean': return '🌊';
@@ -47,8 +51,8 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
       {/* Image Section */}
       <div className="relative aspect-[4/3] overflow-hidden">
         <LazyImage
-          src={property.images[0] || '/images/placeholder-property.jpg'}
-          alt={property.name}
+          src={getPropertyThumbnail(property)}
+          alt={`${property.name} - ${property.type.replace('-', ' ')} in Block ${property.block}`}
           width={400}
           height={300}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -140,7 +144,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
             )}
             {property.parking && (
               <span className="flex items-center">
-                <span className="w-2 h-2 bg-blue-500 rounded-full mr-1"></span>
+                <span className="w-2 h-2 bg-ocean-500 rounded-full mr-1"></span>
                 Parking
               </span>
             )}
@@ -162,22 +166,36 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
           )}
         </div>
 
-        {/* Click to View Indicator */}
+        {/* Action Buttons */}
         <div className="flex items-center justify-between">
           <div className="text-sm text-ocean-600 font-medium group-hover:text-ocean-700 transition-colors">
             Click to view details →
           </div>
-          <button 
-            className="px-3 py-2 border border-ocean-300 text-ocean-600 rounded-lg hover:bg-ocean-50 transition-colors"
-            aria-label="Add to favorites"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              // Handle favorite action
-            }}
-          >
-            ♡
-          </button>
+          <div className="flex items-center space-x-2">
+            <button
+              className="px-3 py-2 bg-ocean-600 text-white rounded-lg hover:bg-ocean-700 transition-colors text-sm font-medium"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const contactUrl = `/contact?property=${property.id}&propertyName=${encodeURIComponent(property.name)}&propertyType=${encodeURIComponent(property.type.replace('-', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '))}&propertyPrice=${encodeURIComponent(formatPrice(property.price))}&propertyBlock=${property.block}&action=request-info`;
+                window.open(contactUrl, '_blank');
+              }}
+              title="Contact about this property"
+            >
+              Contact
+            </button>
+            <button 
+              className="px-3 py-2 border border-ocean-300 text-ocean-600 rounded-lg hover:bg-ocean-50 transition-colors"
+              aria-label="Add to favorites"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                // Handle favorite action
+              }}
+            >
+              ♡
+            </button>
+          </div>
         </div>
       </div>
       </Link>

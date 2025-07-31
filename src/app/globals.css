@@ -2,14 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --font-inter: 'Inter', sans-serif;
-  --font-poppins: 'Poppins', sans-serif;
-  --font-cormorant: 'Cormorant Garamond', serif;
-}
-
 html,
 body {
   margin: 0;
@@ -30,86 +22,425 @@ body {
   }
   
   body {
-    @apply font-sans text-gray-900 antialiased text-base leading-relaxed;
+    @apply font-sans text-sophisticated-dark antialiased text-sm leading-relaxed;
+    font-weight: 400;
   }
 
   p {
-    @apply mb-4;
+    @apply mb-3 text-sm leading-relaxed;
   }
+
+  /* Luxury Typography System - Smaller, More Refined */
+  .text-display-xs { @apply text-xs font-light tracking-wide; }
+  .text-display-sm { @apply text-sm font-light tracking-wide; }
+  .text-display-base { @apply text-base font-light tracking-normal; }
+  .text-display-lg { @apply text-lg font-normal tracking-normal; }
+  .text-display-xl { @apply text-xl font-normal tracking-tight; }
+  .text-display-2xl { @apply text-2xl font-medium tracking-tight; }
+  .text-display-3xl { @apply text-3xl font-medium tracking-tight; }
+  .text-display-4xl { @apply text-4xl font-semibold tracking-tight; }
 }
 
 @layer components {
   .container-fluid {
     @apply w-full px-4 sm:px-6 lg:px-8;
   }
+
+  /* ===========================================
+     CRYSTAL GLASS BUTTON SYSTEM - Luxury UI
+  =========================================== */
   
+  /* Primary Glass Button - Luxury Gradient */
+  .btn-glass-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply backdrop-blur-md border text-ocean-800 rounded-xl;
+    @apply hover:shadow-xl hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(14, 165, 233, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-glass-primary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(14, 165, 233, 0.4);
+  }
+
+  .btn-glass-primary:focus {
+    --tw-ring-color: rgba(14, 165, 233, 0.3);
+  }
+
+  /* Secondary Glass Button - Ocean Tint */
+  .btn-glass-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply backdrop-blur-md border text-ocean-700 rounded-xl;
+    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(7, 89, 133, 0.25);
+    box-shadow: 0 4px 16px rgba(7, 89, 133, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-glass-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(7, 89, 133, 0.35);
+  }
+
+  .btn-glass-secondary:focus {
+    --tw-ring-color: rgba(7, 89, 133, 0.25);
+  }
+
+  /* Accent Glass Button - Silver Tint (for light backgrounds) */
+  .btn-glass-tertiary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply backdrop-blur-md border text-silver-700 rounded-xl;
+    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(51, 65, 85, 0.25);
+    box-shadow: 0 4px 16px rgba(51, 65, 85, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-glass-tertiary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(51, 65, 85, 0.35);
+  }
+
+  .btn-glass-tertiary:focus {
+    --tw-ring-color: rgba(51, 65, 85, 0.25);
+  }
+
+  /* Accent Glass Button - Silver Tint (for dark backgrounds) */
+  .btn-glass-tertiary-dark {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-glass-tertiary-dark:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-glass-tertiary-dark:focus {
+    --tw-ring-color: rgba(255, 255, 255, 0.25);
+  }
+
+  /* Ultra Premium Glass Button - Dark Luxury (for light backgrounds) */
+  .btn-glass-luxury {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply backdrop-blur-lg border text-ocean-800 rounded-2xl;
+    @apply hover:shadow-2xl hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(14, 165, 233, 0.25);
+    box-shadow: 0 12px 40px rgba(14, 165, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Ultra Premium Glass Button - Dark Luxury (for dark backgrounds) */
+  .btn-glass-luxury-dark {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply backdrop-blur-lg border text-white rounded-2xl;
+    @apply hover:shadow-2xl hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-glass-luxury-dark:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-glass-luxury-dark:focus {
+    --tw-ring-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-glass-luxury:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(14, 165, 233, 0.35);
+  }
+
+  .btn-glass-luxury:focus {
+    --tw-ring-color: rgba(14, 165, 233, 0.25);
+  }
+
+  /* Floating Action Button - Crystal Glass */
+  .btn-glass-floating {
+    @apply fixed bottom-8 right-8 w-14 h-14 flex items-center justify-center;
+    @apply backdrop-blur-xl border text-white rounded-full;
+    @apply hover:scale-110 hover:shadow-2xl;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    z-index: 50;
+  }
+
+  .btn-glass-floating:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-glass-floating:focus {
+    --tw-ring-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Navigation Glass Buttons */
+  .btn-nav-glass {
+    @apply inline-flex items-center px-4 py-2 text-sm font-normal;
+    @apply backdrop-blur-sm border rounded-lg;
+    @apply hover:text-white transition-all duration-200 ease-out;
+    @apply focus:outline-none focus:ring-2;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .btn-nav-glass:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-nav-glass:focus {
+    --tw-ring-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Legacy Button Support - Maintained for Compatibility */
   .btn-primary {
-    @apply bg-ocean-600/80 backdrop-blur-sm border border-ocean-400/30 hover:bg-ocean-500/90 hover:border-ocean-300/40 text-white font-medium px-4 py-2 text-sm rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+    @apply btn-glass-primary;
+  }
+  
+  .btn-crystal-grey {
+    @apply btn-glass-secondary;
   }
   
   .btn-primary-luxury {
-    @apply bg-silver-600/80 backdrop-blur-sm border border-silver-400/30 hover:bg-silver-500/90 hover:border-silver-300/40 text-white font-medium px-4 py-2 text-sm rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+    @apply btn-glass-luxury;
+  }
+  
+  .btn-primary-luxury-dark {
+    @apply btn-glass-luxury-dark;
   }
 
   .btn-secondary {
-    @apply bg-white/5 backdrop-blur-sm border border-white/40 text-white hover:bg-white/15 hover:border-white/60 font-medium px-4 py-2 text-sm rounded-lg transition-all duration-300;
+    @apply btn-glass-tertiary;
+  }
+  
+  .btn-secondary-dark {
+    @apply btn-glass-tertiary-dark;
   }
   
   .btn-hero-glass {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 hover:border-white/40 font-medium px-5 py-2.5 text-sm rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl;
+    @apply btn-glass-primary;
   }
   
   .btn-hero-glass-secondary {
-    @apply bg-black/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/10 hover:border-white/50 font-medium px-5 py-2.5 text-sm rounded-xl transition-all duration-300;
+    @apply btn-glass-secondary;
   }
   
   .btn-header-glass {
-    @apply bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:border-white/40 font-medium px-4 py-2 text-sm rounded-lg transition-all duration-300;
+    @apply btn-nav-glass;
   }
 
-  /* Enhanced Hero Button Styles - Mobile Optimized */
+  /* Enhanced Hero Button Styles - Crystal Glass */
   .btn-hero-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4;
-    @apply bg-ocean-600/20 backdrop-blur-md border border-ocean-400/30;
-    @apply text-white font-semibold text-sm md:text-lg rounded-lg;
-    @apply hover:bg-ocean-500/30 hover:border-ocean-300/40;
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply backdrop-blur-md border text-white rounded-xl;
     @apply transform hover:-translate-y-1 hover:shadow-2xl;
-    @apply transition-all duration-300;
-    @apply focus:outline-none focus:ring-4 focus:ring-ocean-500/50;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(14, 165, 233, 0.1);
+    border-color: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-hero-primary:hover {
+    background-color: rgba(14, 165, 233, 0.15);
+    border-color: rgba(125, 211, 252, 0.3);
+  }
+
+  .btn-hero-primary:focus {
+    --tw-ring-color: rgba(14, 165, 233, 0.2);
   }
 
   .btn-hero-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4;
-    @apply bg-white/10 backdrop-blur-md text-white font-semibold text-sm md:text-lg rounded-lg;
-    @apply hover:bg-white/20;
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply backdrop-blur-md border text-white rounded-xl;
     @apply transform hover:-translate-y-1 hover:shadow-2xl;
-    @apply transition-all duration-300;
-    @apply focus:outline-none focus:ring-4 focus:ring-white/50;
-    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   }
-  
+
   .btn-hero-secondary:hover {
-    border: 0.5px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
   }
 
-  /* General Button Mobile Optimization */
-  .btn-primary {
-    @apply text-sm md:text-base px-4 py-2 md:px-6 md:py-3;
+  .btn-hero-secondary:focus {
+    --tw-ring-color: rgba(255, 255, 255, 0.2);
   }
 
-  .btn-primary-luxury {
-    @apply text-sm md:text-base px-4 py-2 md:px-6 md:py-3;
+  /* ===========================================
+     LUXURY FORM ELEMENTS - Crystal Glass Style
+  =========================================== */
+
+  .luxury-input {
+    @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
+    @apply backdrop-blur-sm text-sophisticated-dark placeholder-warm-gray-400;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-xl;
+    @apply hover:border-mocha-400;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
+
+  .luxury-input:focus {
+    --tw-ring-color: rgba(160, 130, 109, 0.2);
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .luxury-input:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .luxury-select {
+    @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
+    @apply backdrop-blur-sm text-sophisticated-dark;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-xl;
+    @apply hover:border-mocha-400;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .luxury-select:focus {
+    --tw-ring-color: rgba(160, 130, 109, 0.2);
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .luxury-select:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .luxury-textarea {
+    @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
+    @apply backdrop-blur-sm text-sophisticated-dark placeholder-warm-gray-400;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out resize-y rounded-xl;
+    @apply hover:border-mocha-400;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .luxury-textarea:focus {
+    --tw-ring-color: rgba(160, 130, 109, 0.2);
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .luxury-textarea:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* ===========================================
+     LUXURY BUTTON VARIANTS - Updated System
+  =========================================== */
+
+  .luxury-button-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply bg-gradient-to-r from-mocha-500 to-sage-500 text-white rounded-full;
+    @apply hover:from-mocha-600 hover:to-sage-600 hover:shadow-xl hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4;
+    box-shadow: 0 8px 24px rgba(160, 130, 109, 0.2);
+  }
+
+  .luxury-button-primary:focus {
+    --tw-ring-color: rgba(160, 130, 109, 0.3);
+  }
+
+  .luxury-button-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
+    @apply backdrop-blur-sm border text-sophisticated-dark;
+    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out rounded-full;
+    @apply focus:outline-none focus:ring-4;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(55, 65, 81, 0.15);
+    box-shadow: 0 4px 16px rgba(55, 65, 81, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .luxury-button-secondary:hover {
+    background-color: rgba(247, 243, 240, 0.5);
+    border-color: rgba(160, 130, 109, 0.25);
+  }
+
+  .luxury-button-secondary:focus {
+    --tw-ring-color: rgba(160, 130, 109, 0.15);
+  }
+
+  /* ===========================================
+     LUXURY SHADOWS & EFFECTS
+  =========================================== */
+
+  .shadow-luxury {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+
+  .shadow-luxury:hover {
+    box-shadow: 0 20px 64px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-glass {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .shadow-glass-hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* ===========================================
+     LUXURY UTILITIES
+  =========================================== */
   
   .text-gradient-ocean {
     @apply bg-gradient-to-r from-ocean-600 to-ocean-800 bg-clip-text text-transparent;
   }
-  
-  .section-padding {
-    @apply py-16 lg:py-24;
+
+  .text-gradient-luxury {
+    @apply bg-gradient-to-r from-mocha-600 to-sage-600 bg-clip-text text-transparent;
   }
   
-  /* Shimmer animation for lazy loading skeletons */
+  .section-padding {
+    @apply py-12 lg:py-16;
+  }
+
+  /* Navigation Link Animation */
+  .nav-link-animate {
+    display: inline-block;
+    transition: all 0.2s ease;
+    transform: translateY(0);
+  }
+
+  .nav-link-animate:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ===========================================
+     ANIMATIONS & KEYFRAMES
+  =========================================== */
+
   @keyframes shimmer {
     0% {
       transform: translateX(-100%) skewX(-12deg);
@@ -123,16 +454,102 @@ body {
     animation: shimmer 2s infinite;
   }
 
-  /* Hero background animation - cinematic zoom effect */
   @keyframes heroZoom {
     0% {
       transform: scale(1);
     }
     50% {
-      transform: scale(1.08);
+      transform: scale(1.05);
     }
     100% {
       transform: scale(1);
     }
+  }
+
+  .animate-hero-zoom {
+    animation: heroZoom 20s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes glass-shimmer {
+    0% {
+      background-position: -200px 0;
+    }
+    100% {
+      background-position: calc(200px + 100%) 0;
+    }
+  }
+
+  .animate-glass-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200px 100%;
+    animation: glass-shimmer 2s infinite;
+  }
+
+  /* ===========================================
+     RESPONSIVE ADJUSTMENTS - Luxury Mobile
+  =========================================== */
+
+  @media (max-width: 768px) {
+    .btn-glass-primary,
+    .btn-glass-secondary,
+    .btn-glass-tertiary {
+      @apply px-5 py-2.5 text-xs;
+    }
+
+    .btn-glass-luxury {
+      @apply px-6 py-3 text-xs;
+    }
+
+    .luxury-button-primary,
+    .luxury-button-secondary {
+      @apply px-6 py-3 text-xs;
+    }
+
+    .luxury-input,
+    .luxury-select,
+    .luxury-textarea {
+      @apply px-3 py-2.5 text-xs;
+    }
+
+    .section-padding {
+      @apply py-8 lg:py-12;
+    }
+  }
+
+  /* ===========================================
+     GLASS CARD COMPONENTS
+  =========================================== */
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card-hover {
+    @apply hover:bg-white/8 hover:border-white/15 hover:shadow-2xl hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-card-dark {
+    @apply bg-sophisticated-dark/5 backdrop-blur-md border border-sophisticated-dark/10 rounded-2xl p-6;
+    box-shadow: 0 8px 32px rgba(55, 65, 81, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
