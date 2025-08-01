@@ -30,26 +30,29 @@ export default function AboutClient() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Play videos on intersection (simplified)
+  // Auto-play videos when they load (like hero)
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const video = entry.target as HTMLVideoElement;
+    const playVideoWhenReady = (video: HTMLVideoElement) => {
+      const attemptPlay = () => {
+        if (video && video.readyState >= 3) {
           video.play().catch(() => {
-            // Autoplay might be blocked
+            // Autoplay blocked, that's fine
           });
         }
-      });
-    }, { threshold: 0.3 });
+      };
+      
+      if (video.readyState >= 3) {
+        attemptPlay();
+      } else {
+        video.addEventListener('canplay', attemptPlay, { once: true });
+      }
+    };
 
     const videos = [video1Ref.current, video2Ref.current, video3Ref.current, video4Ref.current];
     videos.forEach(video => {
-      if (video) observer.observe(video);
+      if (video) playVideoWhenReady(video);
     });
-
-    return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   return (
     <div className="min-h-screen bg-white dark:bg-midnight-100">
@@ -118,6 +121,7 @@ export default function AboutClient() {
               >
                 <video
                   ref={video1Ref}
+                  autoPlay
                   muted
                   loop
                   playsInline
@@ -151,6 +155,7 @@ export default function AboutClient() {
               >
                 <video
                   ref={video2Ref}
+                  autoPlay
                   muted
                   loop
                   playsInline
@@ -288,6 +293,7 @@ export default function AboutClient() {
               >
                 <video
                   ref={video3Ref}
+                  autoPlay
                   muted
                   loop
                   playsInline
@@ -321,6 +327,7 @@ export default function AboutClient() {
               >
                 <video
                   ref={video4Ref}
+                  autoPlay
                   muted
                   loop
                   playsInline
