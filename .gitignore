@@ -40,11 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# large video files (use CDN instead)
-*.mp4
-*.mov
-*.avi
-*.mkv
+# large video files (use CDN instead) - commented out to allow About section videos
+# *.mp4
+# *.mov
+# *.avi
+# *.mkv
 
 # prisma generated
 /src/generated/prisma
