@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaBuilding, FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { FaBuilding, FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand, FaChevronLeft, FaChevronRight, FaAward, FaLeaf, FaSolarPanel } from 'react-icons/fa';
 import InteractiveMasterplan from '../../components/masterplan/InteractiveMasterplan';
 import propertiesData from '@/lib/data/properties.json';
 
@@ -45,6 +46,7 @@ interface ProcessedBuildingStats extends Omit<BuildingStats, 'types'> {
 }
 
 export default function MasterplanPage() {
+  const { t } = useLanguage();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -198,16 +200,39 @@ export default function MasterplanPage() {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-5xl font-serif font-bold mb-6"
           >
-            Ocean Paradise Masterplan
+            {t.masterplanPage.hero.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8"
           >
-            Discover the complete vision of our luxury beachfront development with 468 exclusive units across 10 building blocks
+            {t.masterplanPage.hero.description}
           </motion.p>
+
+          {/* Quality Icons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8"
+          >
+            <div className="flex items-center gap-2 text-sm">
+              <FaAward className="text-gold-400 text-lg" />
+              <span className="text-white/90 font-medium">{t.masterplanPage.hero.qualityBadges.premiumQuality}</span>
+            </div>
+            <div className="hidden sm:block w-px h-6 bg-white/20"></div>
+            <div className="flex items-center gap-2 text-sm">
+              <FaLeaf className="text-green-400 text-lg" />
+              <span className="text-white/90 font-medium">{t.masterplanPage.hero.qualityBadges.sustainability}</span>
+            </div>
+            <div className="hidden sm:block w-px h-6 bg-white/20"></div>
+            <div className="flex items-center gap-2 text-sm">
+              <FaSolarPanel className="text-yellow-400 text-lg" />
+              <span className="text-white/90 font-medium">{t.masterplanPage.hero.qualityBadges.greenEnergy}</span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -222,12 +247,10 @@ export default function MasterplanPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-ocean-800 mb-6">
-              Development Overview
+              {t.masterplanPage.overview.title}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Ocean Paradise represents the pinnacle of beachfront luxury in Punta Cana. Our masterplan seamlessly integrates 
-              residential excellence with world-class amenities, creating an unparalleled living experience on the beautiful 
-              Uvero Alto beach.
+              {t.masterplanPage.overview.description}
             </p>
           </motion.div>
 
@@ -238,10 +261,10 @@ export default function MasterplanPage() {
             className="mb-16"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-6 text-center">
-              Interactive Development Map
+              {t.masterplanPage.interactiveMap.title}
             </h2>
             <p className="text-lg text-gray-600 mb-8 text-center max-w-3xl mx-auto">
-              Click on any building to explore availability, pricing, and unit types. Each building is color-coded by availability status.
+              {t.masterplanPage.interactiveMap.description}
             </p>
             
             <InteractiveMasterplan />
@@ -260,7 +283,7 @@ export default function MasterplanPage() {
                 <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
                 </svg>
-                Download Complete Masterplan PDF
+                {t.masterplanPage.interactiveMap.downloadPdf}
               </Link>
             </div>
           </motion.div>
@@ -272,12 +295,12 @@ export default function MasterplanPage() {
             className="mb-16"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-6 text-center">
-              Development Views
+              {t.masterplanPage.developmentViews.title}
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Aerial Masterplan View */}
               <div 
-                className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl cursor-pointer group"
+                className="relative aspect-[16/10] rounded-lg overflow-hidden shadow-2xl cursor-pointer group"
                 onClick={() => setSelectedImage('/MasterArial.jpg')}
               >
                 <Image
@@ -289,8 +312,8 @@ export default function MasterplanPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent group-hover:from-black/50 transition-all duration-300" />
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="text-lg font-semibold mb-1">Aerial Masterplan</h3>
-                  <p className="text-sm text-white/90">Complete development layout</p>
+                  <h3 className="text-lg font-semibold mb-1">{t.masterplanPage.developmentViews.aerialMasterplan.title}</h3>
+                  <p className="text-sm text-white/90">{t.masterplanPage.developmentViews.aerialMasterplan.description}</p>
                 </div>
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <FaExpand className="text-white text-lg" />
@@ -299,7 +322,7 @@ export default function MasterplanPage() {
               
               {/* Design View */}
               <div 
-                className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl cursor-pointer group"
+                className="relative aspect-[16/10] rounded-lg overflow-hidden shadow-2xl cursor-pointer group"
                 onClick={() => setSelectedImage('/MasterDesign.jpg')}
               >
                 <Image
@@ -311,8 +334,8 @@ export default function MasterplanPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent group-hover:from-black/50 transition-all duration-300" />
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="text-lg font-semibold mb-1">Design Overview</h3>
-                  <p className="text-sm text-white/90">Architectural concept and styling</p>
+                  <h3 className="text-lg font-semibold mb-1">{t.masterplanPage.developmentViews.designOverview.title}</h3>
+                  <p className="text-sm text-white/90">{t.masterplanPage.developmentViews.designOverview.description}</p>
                 </div>
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <FaExpand className="text-white text-lg" />
@@ -321,7 +344,7 @@ export default function MasterplanPage() {
 
               {/* Map View */}
               <div 
-                className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl cursor-pointer group"
+                className="relative aspect-[16/10] rounded-lg overflow-hidden shadow-2xl cursor-pointer group"
                 onClick={() => setSelectedImage('/Mastermap.jpg')}
               >
                 <Image
@@ -333,8 +356,8 @@ export default function MasterplanPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent group-hover:from-black/50 transition-all duration-300" />
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="text-lg font-semibold mb-1">Site Map</h3>
-                  <p className="text-sm text-white/90">Detailed development map</p>
+                  <h3 className="text-lg font-semibold mb-1">{t.masterplanPage.developmentViews.siteMap.title}</h3>
+                  <p className="text-sm text-white/90">{t.masterplanPage.developmentViews.siteMap.description}</p>
                 </div>
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <FaExpand className="text-white text-lg" />
@@ -387,21 +410,21 @@ export default function MasterplanPage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
           >
-            <div className="text-center p-6 bg-ocean-50 rounded-xl">
+            <div className="text-center p-6 bg-ocean-50 rounded-md">
               <div className="text-3xl font-bold text-ocean-600 mb-2">468</div>
-              <div className="text-sm text-gray-600 uppercase tracking-wide">Total Units</div>
+              <div className="text-sm text-gray-600 uppercase tracking-wide">{t.masterplanPage.keyStats.totalUnits}</div>
             </div>
-            <div className="text-center p-6 bg-silver-50 rounded-xl">
+            <div className="text-center p-6 bg-silver-50 rounded-md">
               <div className="text-3xl font-bold text-silver-600 mb-2">10</div>
-              <div className="text-sm text-gray-600 uppercase tracking-wide">Building Blocks</div>
+              <div className="text-sm text-gray-600 uppercase tracking-wide">{t.masterplanPage.keyStats.buildingBlocks}</div>
             </div>
-            <div className="text-center p-6 bg-ocean-50 rounded-xl">
+            <div className="text-center p-6 bg-ocean-50 rounded-md">
               <div className="text-3xl font-bold text-ocean-600 mb-2">50+</div>
-              <div className="text-sm text-gray-600 uppercase tracking-wide">Commercial Spaces</div>
+              <div className="text-sm text-gray-600 uppercase tracking-wide">{t.masterplanPage.keyStats.commercialSpaces}</div>
             </div>
-            <div className="text-center p-6 bg-silver-50 rounded-xl">
+            <div className="text-center p-6 bg-silver-50 rounded-md">
               <div className="text-3xl font-bold text-silver-600 mb-2">2028</div>
-              <div className="text-sm text-gray-600 uppercase tracking-wide">Completion</div>
+              <div className="text-sm text-gray-600 uppercase tracking-wide">{t.masterplanPage.keyStats.completion}</div>
             </div>
           </motion.div>
 
@@ -412,7 +435,7 @@ export default function MasterplanPage() {
             className="mb-16"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-8 text-center">
-              Building Blocks A - J
+              {t.masterplanPage.buildingBlocks.title}
             </h2>
             
             <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 mb-8">
@@ -461,7 +484,7 @@ export default function MasterplanPage() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
-                      className="relative flex-shrink-0 w-80 aspect-[4/3] overflow-hidden rounded-xl group cursor-pointer shadow-lg hover:shadow-xl transition-shadow duration-300"
+                      className="relative flex-shrink-0 w-80 aspect-[4/3] overflow-hidden rounded-md group cursor-pointer shadow-lg hover:shadow-xl transition-shadow duration-300"
                     >
                       {/* Building Image */}
                       <Image
@@ -483,14 +506,14 @@ export default function MasterplanPage() {
                           <h3 className="text-2xl font-bold text-white mb-2">Building {block}</h3>
                           <div className="space-y-1">
                             <p className="text-sm text-white/90">
-                              <span className="font-semibold">{blockData.total}</span> Total Units
+                              <span className="font-semibold">{blockData.total}</span> {t.masterplanPage.buildingBlocks.totalUnits}
                             </p>
                             <p className="text-sm text-white/90">
-                              <span className="font-semibold text-green-400">{blockData.available}</span> Available
+                              <span className="font-semibold text-green-400">{blockData.available}</span> {t.masterplanPage.buildingBlocks.available}
                             </p>
                             {blockData.priceRange.min > 0 && (
                               <p className="text-sm text-white/90 mt-2">
-                                From <span className="font-semibold">{formatPrice(blockData.priceRange.min)}</span>
+                                {t.masterplanPage.buildingBlocks.from} <span className="font-semibold">{formatPrice(blockData.priceRange.min)}</span>
                               </p>
                             )}
                           </div>
@@ -516,14 +539,14 @@ export default function MasterplanPage() {
                           blockData.availabilityRate >= 40 ? 'bg-yellow-500/90 text-white' :
                           'bg-red-500/90 text-white'
                         }`}>
-                          {blockData.availabilityRate}% Available
+                          {blockData.availabilityRate}{t.masterplanPage.buildingBlocks.availablePercent}
                         </span>
                       </div>
                       
                       {/* Hover indicator */}
                       <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <span className="text-white text-sm font-medium flex items-center">
-                          View Units 
+                          {t.masterplanPage.buildingBlocks.viewUnits} 
                           <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
@@ -545,17 +568,17 @@ export default function MasterplanPage() {
             className="mb-16"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-8 text-center">
-              Amenities & Facilities
+              {t.masterplanPage.amenities.title}
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { icon: FaUmbrellaBeach, title: "Beach Access", desc: "Direct access to Uvero Alto beach" },
-                { icon: FaSwimmingPool, title: "Swimming Pools", desc: "Multiple infinity pools" },
-                { icon: FaUtensils, title: "Restaurants", desc: "Gourmet dining options" },
-                { icon: FaTree, title: "Landscaping", desc: "Tropical gardens & green spaces" },
-                { icon: FaParking, title: "Parking", desc: "Covered parking facilities" },
-                { icon: FaShoppingBag, title: "Commercial", desc: "50+ retail & service spaces" },
+                { icon: FaUmbrellaBeach, title: t.masterplanPage.amenities.items.beachAccess.title, desc: t.masterplanPage.amenities.items.beachAccess.description },
+                { icon: FaSwimmingPool, title: t.masterplanPage.amenities.items.swimmingPools.title, desc: t.masterplanPage.amenities.items.swimmingPools.description },
+                { icon: FaUtensils, title: t.masterplanPage.amenities.items.restaurants.title, desc: t.masterplanPage.amenities.items.restaurants.description },
+                { icon: FaTree, title: t.masterplanPage.amenities.items.landscaping.title, desc: t.masterplanPage.amenities.items.landscaping.description },
+                { icon: FaParking, title: t.masterplanPage.amenities.items.parking.title, desc: t.masterplanPage.amenities.items.parking.description },
+                { icon: FaShoppingBag, title: t.masterplanPage.amenities.items.commercial.title, desc: t.masterplanPage.amenities.items.commercial.description },
               ].map((amenity, index) => (
                 <motion.div
                   key={index}
@@ -563,7 +586,7 @@ export default function MasterplanPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="text-center p-6 bg-white border border-gray-200 rounded-xl hover:shadow-lg transition-all duration-300 group"
+                  className="text-center p-6 bg-white border border-gray-200 rounded-md hover:shadow-lg transition-all duration-300 group"
                 >
                   <amenity.icon className="text-3xl text-ocean-600 mx-auto mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="font-semibold text-gray-800 mb-2">{amenity.title}</h3>
@@ -577,21 +600,14 @@ export default function MasterplanPage() {
           <motion.div
             {...fadeInUp}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="bg-gradient-to-br from-ocean-50 to-silver-50 rounded-2xl p-8 mb-16"
+            className="bg-gradient-to-br from-ocean-50 to-silver-50 rounded-lg p-8 mb-16"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-6 text-center">
-              Prime Location Benefits
+              {t.masterplanPage.locationBenefits.title}
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                "Between W Marriott and Excellence Punta Cana resorts",
-                "Direct beachfront access to pristine Uvero Alto beach", 
-                "15 minutes from Punta Cana International Airport",
-                "Close proximity to world-class golf courses",
-                "Access to upscale shopping and dining destinations",
-                "Strategic location for rental income potential"
-              ].map((benefit, index) => (
+              {t.masterplanPage.locationBenefits.benefits.map((benefit, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -614,24 +630,24 @@ export default function MasterplanPage() {
             className="text-center"
           >
             <h2 className="text-3xl font-serif font-bold text-ocean-800 mb-6">
-              Ready to Be Part of Ocean Paradise?
+              {t.masterplanPage.cta.title}
             </h2>
             <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Explore our available properties and discover your perfect luxury residence in this exclusive beachfront development.
+              {t.masterplanPage.cta.description}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 
                 href="/properties" 
-                className="btn-primary"
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium backdrop-blur-md border text-ocean-800 bg-white/80 border-ocean-200 rounded-md hover:bg-white hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-ocean-200"
               >
-                View Available Properties
+                {t.masterplanPage.cta.viewProperties}
               </Link>
               <Link 
                 href="/investment" 
-                className="btn-crystal-grey"
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium backdrop-blur-md border text-gray-700 bg-white/60 border-gray-300 rounded-md hover:bg-white/80 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-gray-200"
               >
-                Investment Information
+                {t.masterplanPage.cta.investmentInfo}
               </Link>
             </div>
           </motion.div>

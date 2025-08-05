@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { allProperties } from '@/lib/data/properties';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface PropertySearchProps {
   searchQuery: string;
@@ -21,14 +22,17 @@ interface SearchSuggestion {
 export default function PropertySearch({
   searchQuery,
   onSearchChange,
-  placeholder = "Search: 1 bedroom penthouse, ocean view, 3rd floor...",
+  placeholder,
   className = ""
 }: PropertySearchProps) {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const suggestionRefs = useRef<(HTMLDivElement | null)[]>([]);
+  
+  const defaultPlaceholder = placeholder || t.properties.search.placeholder;
 
   // Generate comprehensive search suggestions
   const allSuggestions = useMemo(() => {
@@ -239,7 +243,7 @@ export default function PropertySearch({
         <input
           ref={inputRef}
           type="text"
-          placeholder={placeholder}
+          placeholder={defaultPlaceholder}
           value={searchQuery}
           onChange={handleInputChange}
           onFocus={() => setIsOpen(true)}

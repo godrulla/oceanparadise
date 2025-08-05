@@ -50,10 +50,13 @@ function parseCSVProperty(csvRow) {
         return 'penthouse';
       }
       
-      if (m2 < 45) return 'studio';
+      // Use bedroom count as primary indicator, then size as secondary
       if (bedrooms >= 3) return '3-bedroom';
       if (bedrooms === 2) return '2-bedroom';
-      return '1-bedroom';
+      if (bedrooms === 1) return '1-bedroom';
+      // Only classify as studio if 0 bedrooms OR very small size with no bedroom info
+      if (bedrooms === 0 || (m2 < 40 && bedrooms < 1)) return 'studio';
+      return '1-bedroom'; // Default to 1-bedroom for unclear cases
     };
     
     // Determine specific model type for better categorization

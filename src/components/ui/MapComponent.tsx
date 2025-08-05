@@ -18,7 +18,7 @@ export default function MapComponent({ height = 'h-96', className = '', interact
 
   if (interactive) {
     return (
-      <div className={`${height} w-full rounded-2xl shadow-lg overflow-hidden ${className} relative`}>
+      <div className={`${height} w-full rounded-lg shadow-lg overflow-hidden ${className} relative`}>
         {!mapLoaded && (
           <div className="absolute inset-0 bg-gradient-to-br from-ocean-200 via-ocean-300 to-ocean-400 flex items-center justify-center">
             <div className="text-center text-white">

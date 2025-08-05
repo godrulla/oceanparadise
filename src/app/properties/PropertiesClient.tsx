@@ -7,12 +7,14 @@ import { useSearchParams } from 'next/navigation';
 import { allProperties } from '@/lib/data/properties';
 import PropertyCard from '@/components/ui/PropertyCard';
 import PropertySearch from '@/components/ui/PropertySearch';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 
 // Memoized PropertyCard for better performance
 const MemoizedPropertyCard = memo(PropertyCard);
 
 function PropertiesPageContent() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState({
@@ -396,7 +398,7 @@ function PropertiesPageContent() {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-5xl font-serif font-bold mb-6"
           >
-            Luxury Beachfront Condos for Sale in Uvero Alto
+            {t.properties.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -404,9 +406,7 @@ function PropertiesPageContent() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto"
           >
-            Discover your perfect <strong>luxury beachfront condo in Punta Cana</strong>. 
-            {propertyStats.totalUnits} exclusive <em>condominios frente al mar</em> with ocean views, 
-            private beach access, and world-class amenities in prestigious Uvero Alto.
+            {t.properties.subtitle}
           </motion.p>
           
           {/* Real-time Stats Bar - SEO Enhanced */}
@@ -418,19 +418,19 @@ function PropertiesPageContent() {
           >
             <div className="text-center">
               <div className="text-2xl font-bold">{propertyStats.totalUnits}</div>
-              <div className="text-sm text-white/80">Total Units</div>
+              <div className="text-sm text-white/80">{t.properties.card.total || 'Total Units'}</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">{propertyStats.availableUnits}</div>
-              <div className="text-sm text-white/80">Available</div>
+              <div className="text-sm text-white/80">{t.properties.card.available}</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">{propertyStats.preSoldPercentage}%</div>
-              <div className="text-sm text-white/80">Pre-Sold</div>
+              <div className="text-sm text-white/80">{t.properties.card.preSold || 'Pre-Sold'}</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">${Math.round(propertyStats.startingPrice / 1000)}K</div>
-              <div className="text-sm text-white/80">Starting Price</div>
+              <div className="text-sm text-white/80">{t.properties.card.starting}</div>
             </div>
           </motion.div>
 
@@ -446,7 +446,7 @@ function PropertiesPageContent() {
               <PropertySearch
                 searchQuery={searchQuery}
                 onSearchChange={setSearchQuery}
-                placeholder="Search Uvero Alto condos by name, block, ocean view, or features..."
+                placeholder={t.properties.search.placeholder}
                 className="flex-1"
               />
               
@@ -458,7 +458,7 @@ function PropertiesPageContent() {
                   onChange={(e) => setSortBy(e.target.value)}
                   className="w-full lg:w-64 pl-12 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent bg-white appearance-none cursor-pointer"
                 >
-                  <option value="default">Sort by: Default</option>
+                  <option value="default">{t.properties.search.sort}: {t.properties.sort.default}</option>
                   <optgroup label="Price">
                     <option value="price-low">Price: Low to High</option>
                     <option value="price-high">Price: High to Low</option>

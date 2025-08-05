@@ -2,8 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaChartBar, FaCalculator, FaChartLine, FaShieldAlt, FaDollarSign, FaHome, FaGlobe, FaHandshake, FaClock, FaInfoCircle } from 'react-icons/fa';
-import { useROICalculator } from '@/hooks/useROICalculator';
+import { FaChartBar, FaCalculator, FaChartLine, FaShieldAlt, FaDollarSign, FaHome, FaGlobe, FaHandshake, FaClock, FaInfoCircle, FaGavel, FaPercent, FaCalendarAlt } from 'react-icons/fa';
 
 const investmentBenefits = [
   {
@@ -14,8 +13,8 @@ const investmentBenefits = [
   },
   {
     icon: <FaGlobe />,
-    title: 'Prime Location',
-    description: 'Punta Cana is a world-class destination with consistent tourism growth',
+    title: 'Prime Punta Cana Real Estate Location',
+    description: 'Uvero Alto Real Estate in Punta Cana is a world-class destination with consistent tourism growth',
     highlight: 'Tourism Hub'
   },
   {
@@ -26,14 +25,14 @@ const investmentBenefits = [
   },
   {
     icon: <FaShieldAlt />,
-    title: 'Legal Security',
-    description: 'Full legal ownership rights for foreign investors in Dominican Republic',
+    title: 'Legal Security for Dominican Republic Real Estate',
+    description: 'Full legal ownership rights for foreign investors in Dominican Republic Real Estate market',
     highlight: '100% Ownership'
   },
   {
     icon: <FaChartLine />,
-    title: 'Market Growth',
-    description: 'Dominican Republic real estate market showing consistent 5-7% annual growth',
+    title: 'Dominican Republic Real Estate Market Growth',
+    description: 'Dominican Republic Real Estate market showing consistent 5-7% annual growth, especially in Punta Cana Real Estate',
     highlight: '5-7% Growth'
   },
   {
@@ -128,12 +127,56 @@ const processSteps = [
   }
 ];
 
+const confoturBenefits = [
+  {
+    icon: <FaGavel />,
+    title: 'CONFOTUR Law Overview',
+    description: 'Dominican Republic Law 158-01 may provide tax incentives for qualifying tourism development projects',
+    benefits: ['Potential tax exemption periods', 'Possible import duty reductions', 'Subject to government approval']
+  },
+  {
+    icon: <FaPercent />,
+    title: 'Potential Tax Benefits',
+    description: 'Possible tax advantages for qualifying Ocean Paradise investors (subject to legal verification)',
+    benefits: ['Reduced property tax rates', 'Potential rental income benefits', 'Possible capital gains advantages']
+  },
+  {
+    icon: <FaCalendarAlt />,
+    title: 'Timeline Consideration',
+    description: 'Potential benefit period if project qualifies for CONFOTUR protection',
+    benefits: ['Subject to approval process', 'Professional consultation required', 'Terms may vary by project']
+  }
+];
+
+const taxSavingsData = [
+  {
+    category: 'Property Taxes',
+    normalRate: 'Standard DR rates',
+    confoturRate: 'Potentially reduced',
+    estimatedSavings: 'TBD*',
+    description: 'Subject to qualification and approval'
+  },
+  {
+    category: 'Rental Income Tax',
+    normalRate: 'Standard DR rates',
+    confoturRate: 'Potentially reduced',
+    estimatedSavings: 'TBD*',
+    description: 'Subject to qualification and approval'
+  },
+  {
+    category: 'Capital Gains Tax',
+    normalRate: 'Standard DR rates',
+    confoturRate: 'Potentially reduced',
+    estimatedSavings: 'TBD*',
+    description: 'Subject to qualification and approval'
+  }
+];
+
 export default function InvestmentPage() {
-  const { inputs, updateInput, results, formatCurrency, formatPercentage } = useROICalculator();
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[50vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
+      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
@@ -158,11 +201,11 @@ export default function InvestmentPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link href="#calculator" className="btn-primary-luxury-dark">
-              <FaCalculator className="mr-2" />
-              ROI Calculator
+            <Link href="/contact" className="btn-primary-luxury-dark">
+              <FaGavel className="mr-2" />
+              Tax Benefits
             </Link>
-            <Link href="#plans" className="btn-secondary-dark">
+            <Link href="/contact" className="btn-secondary-dark">
               View Investment Plans
             </Link>
           </motion.div>
@@ -195,7 +238,7 @@ export default function InvestmentPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
-                className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group border border-gray-100"
+                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 group border border-gray-100"
               >
                 <div className="text-4xl text-ocean-600 mb-4 group-hover:scale-110 transition-transform duration-300">
                   {benefit.icon}
@@ -241,7 +284,7 @@ export default function InvestmentPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
+                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
               >
                 <div className="bg-gradient-to-r from-ocean-600 to-ocean-700 text-white p-6">
                   <h3 className="text-2xl font-serif font-bold mb-2">{plan.title}</h3>
@@ -274,7 +317,7 @@ export default function InvestmentPage() {
                       <span className="font-semibold text-gray-700">{plan.ideal}</span>
                     </div>
                   </div>
-                  <Link href="/#contact" className="btn-primary w-full text-center block">
+                  <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg w-full text-center block transition-colors duration-300">
                     Learn More
                   </Link>
                 </div>
@@ -284,9 +327,9 @@ export default function InvestmentPage() {
         </div>
       </section>
 
-      {/* ROI Calculator */}
-      <section id="calculator" className="section-padding bg-white">
-        <div className="max-w-4xl mx-auto container-fluid">
+      {/* CONFOTUR Tax Benefits */}
+      <section id="confotur" className="section-padding bg-white">
+        <div className="max-w-7xl mx-auto container-fluid">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -295,128 +338,96 @@ export default function InvestmentPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
-              ROI Calculator
+              CONFOTUR Tax Benefits
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Calculate your potential return on investment with our interactive tool
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Ocean Paradise may qualify for Dominican Republic Law 158-01 (CONFOTUR) tax incentives for tourism development projects. Consult with qualified legal and tax professionals for specific applicability and benefits.
             </p>
           </motion.div>
 
+          {/* CONFOTUR Benefits Overview */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            {confoturBenefits.map((benefit, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                className="bg-gradient-to-br from-blue-50 to-ocean-50 p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
+              >
+                <div className="text-4xl text-blue-600 mb-4 group-hover:scale-110 transition-transform duration-300">
+                  {benefit.icon}
+                </div>
+                <h3 className="text-xl font-serif font-bold text-ocean-800 mb-3">
+                  {benefit.title}
+                </h3>
+                <p className="text-gray-600 mb-4 text-sm">
+                  {benefit.description}
+                </p>
+                <ul className="space-y-2">
+                  {benefit.benefits.map((item, idx) => (
+                    <li key={idx} className="flex items-center text-sm text-gray-700">
+                      <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Tax Savings Breakdown */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-gradient-to-br from-ocean-50 to-silver-50 p-8 rounded-2xl shadow-lg"
+            className="bg-gradient-to-br from-ocean-50 to-silver-50 p-8 rounded-lg shadow-lg"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-xl font-serif font-bold text-ocean-800 mb-6">Investment Details</h3>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Property Value</label>
-                    <input
-                      type="number"
-                      value={inputs.propertyValue}
-                      onChange={(e) => updateInput('propertyValue', Number(e.target.value))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Down Payment %</label>
-                    <input
-                      type="number"
-                      value={inputs.downPaymentPercent}
-                      onChange={(e) => updateInput('downPaymentPercent', Number(e.target.value))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Monthly Rental Income</label>
-                    <input
-                      type="number"
-                      value={inputs.monthlyRent}
-                      onChange={(e) => updateInput('monthlyRent', Number(e.target.value))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Annual Appreciation %</label>
-                    <input
-                      type="number"
-                      value={inputs.annualAppreciation}
-                      onChange={(e) => updateInput('annualAppreciation', Number(e.target.value))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Occupancy Rate %</label>
-                    <input
-                      type="number"
-                      value={inputs.occupancyRate}
-                      onChange={(e) => updateInput('occupancyRate', Number(e.target.value))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500"
-                    />
-                  </div>
-                  <div className="bg-ocean-100 p-3 rounded-lg">
-                    <div className="flex items-center text-sm text-ocean-700">
-                      <FaInfoCircle className="mr-2" />
-                      <span>Initial Investment: {formatCurrency(results.initialInvestment)}</span>
+            <h3 className="text-2xl font-serif font-bold text-ocean-800 mb-6 text-center">
+              Potential Tax Benefits (Subject to Qualification)
+            </h3>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              {taxSavingsData.map((tax, index) => (
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md">
+                  <h4 className="font-semibold text-ocean-800 mb-3">{tax.category}</h4>
+                  <div className="space-y-2 mb-4">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Normal Rate:</span>
+                      <span className="text-red-600 font-medium">{tax.normalRate}</span>
                     </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">CONFOTUR Rate:</span>
+                      <span className="text-green-600 font-medium">{tax.confoturRate}</span>
+                    </div>
+                  </div>
+                  <div className="border-t pt-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-700 font-medium">Estimated Savings:</span>
+                      <span className="text-2xl font-bold text-blue-600">{tax.estimatedSavings}</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1">{tax.description}</p>
                   </div>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-xl font-serif font-bold text-ocean-800 mb-6">Projected Returns</h3>
-                <div className="space-y-4">
-                  <div className="bg-white p-4 rounded-lg shadow">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Annual Rental Income:</span>
-                      <span className="font-bold text-ocean-600">{formatCurrency(results.annualRentalIncome)}</span>
-                    </div>
-                  </div>
-                  <div className="bg-white p-4 rounded-lg shadow">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Net Annual Income:</span>
-                      <span className="font-bold text-ocean-600">{formatCurrency(results.netAnnualIncome)}</span>
-                    </div>
-                  </div>
-                  <div className="bg-white p-4 rounded-lg shadow">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Annual Appreciation:</span>
-                      <span className="font-bold text-ocean-600">{formatCurrency(results.annualAppreciationAmount)}</span>
-                    </div>
-                  </div>
-                  <div className="bg-white p-4 rounded-lg shadow">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Total Annual Return:</span>
-                      <span className="font-bold text-ocean-600">{formatCurrency(results.totalAnnualReturn)}</span>
-                    </div>
-                  </div>
-                  <div className="bg-ocean-100 p-4 rounded-lg">
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-ocean-800 font-semibold">Total ROI:</span>
-                        <span className="text-2xl font-bold text-ocean-600">{formatPercentage(results.roiPercentage)}</span>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-ocean-700">Cash-on-Cash Return:</span>
-                        <span className="font-semibold text-ocean-600">{formatPercentage(results.cashOnCashReturn)}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="bg-silver-100 p-4 rounded-lg">
-                    <div className="text-center">
-                      <div className="text-sm text-gray-600 mb-1">5-Year Total Return</div>
-                      <div className="text-xl font-bold text-silver-600">{formatCurrency(results.totalReturn5Years)}</div>
-                      <div className="text-xs text-gray-500">Property delivered in 2028</div>
-                    </div>
-                  </div>
-                </div>
-                <Link href="/#contact" className="btn-primary w-full mt-6 text-center block">
-                  Get Detailed Analysis
-                </Link>
-              </div>
+              ))}
+            </div>
+
+            <div className="bg-blue-100 p-6 rounded-lg text-center">
+              <h4 className="text-xl font-bold text-blue-800 mb-2">Potential Total Savings</h4>
+              <div className="text-4xl font-bold text-blue-600 mb-2">TBD*</div>
+              <p className="text-blue-700 text-sm">Subject to CONFOTUR qualification</p>
+              <p className="text-blue-600 text-xs mt-2">
+                *Savings dependent on project approval, property value, and individual tax situation
+              </p>
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center">
+                <FaInfoCircle className="mr-2" />
+                Get Detailed Tax Analysis
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -448,7 +459,7 @@ export default function InvestmentPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
-                className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <div className="flex items-center mb-4">
                   <div className="w-10 h-10 bg-ocean-600 text-white rounded-full flex items-center justify-center font-bold text-lg mr-4">
@@ -487,12 +498,12 @@ export default function InvestmentPage() {
               Join successful investors who have already discovered the potential of Ocean Paradise. Our expert team is ready to guide you through every step of the investment process.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/#contact" className="btn-primary-luxury-dark">
+              <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 inline-flex items-center">
                 <FaHandshake className="mr-2" />
                 Schedule Consultation
               </Link>
-              <Link href="/properties" className="btn-secondary-dark">
-                View Properties
+              <Link href="/contact" className="btn-secondary-dark">
+                Contact Us
               </Link>
             </div>
           </motion.div>

@@ -29,7 +29,7 @@ export default function MasterplanLegend() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
-      className="bg-white rounded-xl p-6 shadow-lg border border-gray-100"
+      className="bg-white rounded-md p-6 shadow-lg border border-gray-100"
     >
       <h3 className="font-semibold text-gray-800 mb-4 flex items-center">
         <span className="w-1 h-5 bg-ocean-500 rounded-full mr-3"></span>

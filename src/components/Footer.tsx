@@ -2,41 +2,43 @@
 
 import Link from 'next/link';
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Properties', href: '/properties' },
-    { name: 'Masterplan', href: '/masterplan' },
-    { name: 'Amenities', href: '/amenities' },
-    { name: 'Location', href: '/location' },
-    { name: 'Investment', href: '/investment' },
-    { name: 'Contact', href: '/contact' },
+    { name: t.nav.home, href: '/' },
+    { name: t.nav.about, href: '/about' },
+    { name: t.nav.properties, href: '/properties' },
+    { name: t.nav.masterplan, href: '/masterplan' },
+    { name: t.nav.amenities, href: '/amenities' },
+    { name: t.nav.location, href: '/location' },
+    { name: t.nav.investment, href: '/investment' },
+    { name: t.nav.contact, href: '/contact' },
   ];
 
   const legalDocuments = [
     {
-      name: 'Terms of Service',
+      name: t.footer.legalDocs.termsOfService,
       href: '/docs/legal/terms-of-service',
-      description: 'Terms and conditions for using our services'
+      description: t.footer.legalDocs.termsDescription
     },
     {
-      name: 'Privacy Policy',
+      name: t.footer.legalDocs.privacyPolicy,
       href: '/docs/legal/privacy-policy',
-      description: 'How we collect, use, and protect your information'
+      description: t.footer.legalDocs.privacyDescription
     },
     {
-      name: 'Legal Notice',
+      name: t.footer.legalDocs.legalNotice,
       href: '/docs/legal/legal-notice',
-      description: 'Copyright, trademarks, and legal information'
+      description: t.footer.legalDocs.legalDescription
     },
     {
-      name: 'Disclaimer',
+      name: t.footer.legalDocs.disclaimer,
       href: '/docs/legal/disclaimer',
-      description: 'Legal disclaimers and limitations of liability'
+      description: t.footer.legalDocs.disclaimerDescription
     }
   ];
 
@@ -50,14 +52,13 @@ export default function Footer() {
               Ocean Paradise
             </h3>
             <p className="text-ocean-200 dark:text-dark-ocean-500 leading-relaxed">
-              Luxury beachfront living in the heart of Punta Cana, Dominican Republic.
-              Experience unparalleled comfort and exclusive amenities.
+              {t.footer.description}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Quick Links</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">{t.footer.quickLinks}</h3>
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.name}>
@@ -74,7 +75,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Contact Us</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">{t.footer.contactUs}</h3>
             <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">Email: sales@oceanparadiserd.com</p>
             <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">DR: +1 (809) 860-0000</p>
             <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">US: +1 (786) 786-5352</p>
@@ -121,7 +122,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">Legal</h3>
+            <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">{t.footer.legal}</h3>
             <ul className="space-y-2">
               {legalDocuments.map((doc, index) => (
                 <li key={index}>
@@ -139,7 +140,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="text-center text-ocean-400 dark:text-dark-ocean-400 text-sm">
-          &copy; {currentYear} Ocean Paradise. All rights reserved.
+          &copy; {currentYear} Ocean Paradise. {t.footer.allRightsReserved}
         </div>
       </div>
     </footer>

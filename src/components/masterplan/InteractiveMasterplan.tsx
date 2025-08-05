@@ -191,7 +191,7 @@ export default function InteractiveMasterplan() {
 
   return (
     <div className="relative w-full">
-      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl">
+      <div className="relative aspect-[16/9] rounded-lg overflow-hidden shadow-2xl">
         <Image
           src="/Masterplan-marked.png"
           alt="Ocean Paradise Interactive Masterplan"

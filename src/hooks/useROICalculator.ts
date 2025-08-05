@@ -9,7 +9,7 @@ interface ROIInputs {
   annualAppreciation: number;
   occupancyRate: number;
   managementFeePercent: number;
-  maintenancePercent: number;
+  monthlyMaintenance: number;
 }
 
 interface ROIResults {
@@ -32,8 +32,8 @@ export const useROICalculator = () => {
     monthlyRent: 2500,
     annualAppreciation: 6,
     occupancyRate: 85,
-    managementFeePercent: 10,
-    maintenancePercent: 2
+    managementFeePercent: 30,
+    monthlyMaintenance: 250
   });
 
   const updateInput = useCallback((field: keyof ROIInputs, value: number) => {
@@ -52,7 +52,7 @@ export const useROICalculator = () => {
     
     // Annual expenses
     const managementFees = adjustedAnnualRent * (inputs.managementFeePercent / 100);
-    const maintenance = inputs.propertyValue * (inputs.maintenancePercent / 100);
+    const maintenance = inputs.monthlyMaintenance * 12; // Fixed monthly maintenance fee
     const annualExpenses = managementFees + maintenance;
     
     // Net annual income

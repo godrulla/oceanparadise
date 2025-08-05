@@ -53,7 +53,7 @@ body {
   /* Primary Glass Button - Luxury Gradient */
   .btn-glass-primary {
     @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply hover:shadow-xl hover:-translate-y-0.5;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -74,7 +74,7 @@ body {
   /* Secondary Glass Button - Ocean Tint */
   .btn-glass-secondary {
     @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply hover:shadow-lg hover:-translate-y-0.5;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -95,7 +95,7 @@ body {
   /* Accent Glass Button - Silver Tint (for light backgrounds) */
   .btn-glass-tertiary {
     @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply hover:shadow-lg hover:-translate-y-0.5;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -116,7 +116,7 @@ body {
   /* Accent Glass Button - Silver Tint (for dark backgrounds) */
   .btn-glass-tertiary-dark {
     @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply hover:shadow-lg hover:-translate-y-0.5;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -137,7 +137,7 @@ body {
   /* Ultra Premium Glass Button - Dark Luxury (for light backgrounds) */
   .btn-glass-luxury {
     @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
-    @apply backdrop-blur-lg border text-white rounded-2xl;
+    @apply backdrop-blur-lg border text-white rounded-lg;
     @apply hover:shadow-2xl hover:-translate-y-1;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -149,7 +149,7 @@ body {
   /* Ultra Premium Glass Button - Dark Luxury (for dark backgrounds) */
   .btn-glass-luxury-dark {
     @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
-    @apply backdrop-blur-lg border text-white rounded-2xl;
+    @apply backdrop-blur-lg border text-white rounded-lg;
     @apply hover:shadow-2xl hover:-translate-y-1;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -200,7 +200,7 @@ body {
   /* Navigation Glass Buttons */
   .btn-nav-glass {
     @apply inline-flex items-center px-4 py-2 text-sm font-normal;
-    @apply backdrop-blur-sm border rounded-lg;
+    @apply backdrop-blur-sm border rounded;
     @apply hover:text-white transition-all duration-200 ease-out;
     @apply focus:outline-none focus:ring-2;
     background-color: rgba(255, 255, 255, 0.05);
@@ -257,7 +257,7 @@ body {
   /* Enhanced Hero Button Styles - Crystal Glass */
   .btn-hero-primary {
     @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply transform hover:-translate-y-1 hover:shadow-2xl;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -277,7 +277,7 @@ body {
 
   .btn-hero-secondary {
     @apply inline-flex items-center justify-center px-8 py-4 text-sm font-medium;
-    @apply backdrop-blur-md border text-white rounded-xl;
+    @apply backdrop-blur-md border text-white rounded-md;
     @apply transform hover:-translate-y-1 hover:shadow-2xl;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
@@ -302,7 +302,7 @@ body {
   .luxury-input {
     @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
     @apply backdrop-blur-sm text-sophisticated-dark placeholder-warm-gray-400;
-    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-xl;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-md;
     @apply hover:border-mocha-400;
     background-color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -320,7 +320,7 @@ body {
   .luxury-select {
     @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
     @apply backdrop-blur-sm text-sophisticated-dark;
-    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-xl;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out rounded-md;
     @apply hover:border-mocha-400;
     background-color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -338,7 +338,7 @@ body {
   .luxury-textarea {
     @apply w-full px-4 py-3 text-sm border border-warm-gray-200;
     @apply backdrop-blur-sm text-sophisticated-dark placeholder-warm-gray-400;
-    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out resize-y rounded-xl;
+    @apply focus:ring-2 focus:border-mocha-500 transition-all duration-300 ease-out resize-y rounded-md;
     @apply hover:border-mocha-400;
     background-color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -552,7 +552,7 @@ body {
   =========================================== */
 
   .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6;
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-lg p-6;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
@@ -562,7 +562,7 @@ body {
   }
 
   .glass-card-dark {
-    @apply bg-sophisticated-dark/5 backdrop-blur-md border border-sophisticated-dark/10 rounded-2xl p-6;
+    @apply bg-sophisticated-dark/5 backdrop-blur-md border border-sophisticated-dark/10 rounded-lg p-6;
     box-shadow: 0 8px 32px rgba(55, 65, 81, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }

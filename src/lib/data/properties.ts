@@ -206,57 +206,76 @@ export const getFeaturedProperties = (): Property[] => {
     return explicitlyFeatured.slice(0, 6);
   }
   
-  // Auto-select featured properties: mix of types, buildings, and price points
+  // Auto-select featured properties: focus on value and diversity
   const available = allProperties.filter(property => property.available);
   const featured: Property[] = [];
   
-  // Priority 1: Get one penthouse if available
-  const penthouses = available.filter(p => p.type === 'penthouse');
-  if (penthouses.length > 0) {
-    featured.push(penthouses[0]);
+  // Priority 1: Affordable ground floor corner unit with garden (great value)
+  const gardenCornerUnit = available.find(p => 
+    p.id === 'd-101' || p.id === 'e-101' // Corner units with garden, ground floor, $171,600
+  );
+  if (gardenCornerUnit) {
+    featured.push(gardenCornerUnit);
   }
   
-  // Priority 2: Get premium properties from blocks A & B (beachfront)
-  const beachfront = available.filter(p => 
+  // Priority 2: Very affordable 1-bedroom with garden views
+  const affordableOneBed = available.find(p => 
+    p.id === 'd-102' // 1-bedroom with garden, ground floor, $147,100
+  );
+  if (affordableOneBed) {
+    featured.push(affordableOneBed);
+  }
+  
+  // Priority 3: Top floor 1-bedroom with great views (penthouse feel, lower price)
+  const topFloorOneBed = available.find(p => 
+    p.id === 'd-402' // 1-bedroom top floor, $243,200
+  );
+  if (topFloorOneBed) {
+    featured.push(topFloorOneBed);
+  }
+  
+  // Priority 4: Affordable penthouse (great value for penthouse)
+  const affordablePenthouse = available.find(p => 
+    p.id === 'a-411' // Penthouse with ocean view, $545,200
+  );
+  if (affordablePenthouse) {
+    featured.push(affordablePenthouse);
+  }
+  
+  // Priority 5: Mid-range ocean view property
+  const oceanViewMidRange = available.find(p => 
     (p.block === 'A' || p.block === 'B') && 
-    !featured.includes(p) &&
-    (p.view === 'ocean' || p.view === 'partial-ocean')
+    p.view === 'ocean' && 
+    p.price < 400000 &&
+    p.type === '1-bedroom' &&
+    !featured.includes(p)
   );
-  if (beachfront.length > 0) {
-    featured.push(...beachfront.slice(0, 2));
+  if (oceanViewMidRange) {
+    featured.push(oceanViewMidRange);
   }
   
-  // Priority 3: Get corner units with good views
-  const cornerUnits = available.filter(p => 
-    p.cornerUnit && 
-    !featured.includes(p) &&
-    p.price > 0
+  // Priority 6: 2-bedroom value option
+  const twoBedroom = available.find(p => 
+    p.type === '2-bedroom' && 
+    p.price < 500000 &&
+    !featured.includes(p)
   );
-  if (cornerUnits.length > 0) {
-    featured.push(cornerUnits[0]);
+  if (twoBedroom) {
+    featured.push(twoBedroom);
   }
   
-  // Priority 4: Fill remaining with diverse property types
-  const remaining = available.filter(p => !featured.includes(p) && p.price > 0);
-  const typesSeen = new Set(featured.map(p => p.type));
-  
-  for (const property of remaining) {
-    if (featured.length >= 6) break;
-    
-    // Prefer properties we haven't shown this type yet
-    if (!typesSeen.has(property.type)) {
-      featured.push(property);
-      typesSeen.add(property.type);
-    }
-  }
-  
-  // Fill any remaining slots with highest priced available properties
+  // Fill any remaining slots with diverse options prioritizing value
   if (featured.length < 6) {
-    const remaining2 = available
+    const remaining = available
       .filter(p => !featured.includes(p) && p.price > 0)
-      .sort((a, b) => b.price - a.price);
+      .sort((a, b) => {
+        // Sort by value ratio (features vs price)
+        const aValue = a.features.length / (a.price / 100000);
+        const bValue = b.features.length / (b.price / 100000);
+        return bValue - aValue;
+      });
     
-    featured.push(...remaining2.slice(0, 6 - featured.length));
+    featured.push(...remaining.slice(0, 6 - featured.length));
   }
   
   return featured.slice(0, 6);

@@ -20,6 +20,7 @@ import {
   FaBuilding
 } from 'react-icons/fa';
 import MapComponent from '@/components/ui/MapComponent';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ContactFormData {
   firstName: string;
@@ -54,18 +55,21 @@ const initialFormData: ContactFormData = {
   agreeToContact: false
 };
 
-const inquiryTypes = [
-  { value: 'tour', label: 'Schedule Private Tour', priority: 'high' },
-  { value: 'sales', label: 'Sales Inquiry', priority: 'high' },
-  { value: 'investment', label: 'Investment Information', priority: 'medium' },
-  { value: 'financing', label: 'Financing Options', priority: 'medium' },
-  { value: 'construction', label: 'Construction Updates', priority: 'low' },
-  { value: 'general', label: 'General Information', priority: 'low' }
-];
+// Move inquiry types inside component to access translations
 
 function ContactPageContent() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
+  
+  const inquiryTypes = [
+    { value: 'tour', label: t.contact.inquiryTypes.tour, priority: 'high' },
+    { value: 'sales', label: t.contact.inquiryTypes.sales, priority: 'high' },
+    { value: 'investment', label: t.contact.inquiryTypes.investment, priority: 'medium' },
+    { value: 'financing', label: t.contact.inquiryTypes.financing, priority: 'medium' },
+    { value: 'construction', label: t.contact.inquiryTypes.construction, priority: 'low' },
+    { value: 'general', label: t.contact.inquiryTypes.general, priority: 'low' }
+  ];
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
@@ -130,17 +134,17 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
-    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
-    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';
+    if (!formData.firstName.trim()) newErrors.firstName = t.forms.required;
+    if (!formData.lastName.trim()) newErrors.lastName = t.forms.required;
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = t.forms.required;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
+      newErrors.email = t.forms.invalidEmail;
     }
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
-    if (!formData.inquiryType) newErrors.inquiryType = 'Please select an inquiry type';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
-    if (!formData.agreeToContact) newErrors.agreeToContact = 'You must agree to be contacted';
+    if (!formData.phone.trim()) newErrors.phone = t.forms.required;
+    if (!formData.inquiryType) newErrors.inquiryType = t.contact.form.selectInquiry;
+    if (!formData.message.trim()) newErrors.message = t.forms.required;
+    if (!formData.agreeToContact) newErrors.agreeToContact = t.contact.form.agreeRequired;
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -206,12 +210,12 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
             <div className="w-16 h-1 bg-gradient-to-r from-ocean-500 to-ocean-700 rounded-full mx-auto"></div>
             
             <h1 className="text-4xl lg:text-6xl xl:text-7xl font-light leading-[1.1]">
-              Connect With
-              <span className="block font-serif italic text-ocean-300 mt-2">Paradise</span>
+              {t.contact.hero.title}
+              <span className="block font-serif italic text-ocean-300 mt-2">{t.contact.hero.subtitle}</span>
             </h1>
             
             <p className="text-xl lg:text-2xl text-white/90 font-light max-w-2xl mx-auto leading-relaxed">
-              Begin your journey to luxury Caribbean living with our expert team
+              {t.contact.hero.description}
             </p>
 
             {/* Floating Contact Preview */}
@@ -238,7 +242,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="bg-white rounded-3xl shadow-luxury p-8 lg:p-10 mb-16"
+            className="bg-white rounded-lg shadow-luxury p-8 lg:p-10 mb-16"
             id="contact-form"
           >
             {/* Success/Error Messages */}
@@ -246,15 +250,15 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-8 p-6 bg-gradient-to-r from-emerald-50 to-ocean-50 border border-emerald-200 rounded-2xl"
+                className="mb-8 p-6 bg-gradient-to-r from-emerald-50 to-ocean-50 border border-emerald-200 rounded-lg"
               >
                 <div className="flex items-start space-x-4">
                   <div className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center flex-shrink-0">
                     <FaCheckCircle className="text-sm" />
                   </div>
                   <div>
-                    <h3 className="font-medium text-emerald-800 mb-1">Message Sent Successfully!</h3>
-                    <p className="text-emerald-600 text-sm">Our team will contact you within 24 hours to discuss your inquiry.</p>
+                    <h3 className="font-medium text-emerald-800 mb-1">{t.forms.messageSent}</h3>
+                    <p className="text-emerald-600 text-sm">{t.contact.form.successMessage}</p>
                   </div>
                 </div>
               </motion.div>
@@ -264,15 +268,15 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-8 p-6 bg-red-50 border border-red-200 rounded-2xl"
+                className="mb-8 p-6 bg-red-50 border border-red-200 rounded-lg"
               >
                 <div className="flex items-start space-x-4">
                   <div className="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center flex-shrink-0">
                     <FaExclamationTriangle className="text-sm" />
                   </div>
                   <div>
-                    <h3 className="font-medium text-red-800 mb-1">Message Failed to Send</h3>
-                    <p className="text-red-600 text-sm">Please try again or contact us directly at +1 (809) 860-0000.</p>
+                    <h3 className="font-medium text-red-800 mb-1">{t.forms.messageError}</h3>
+                    <p className="text-red-600 text-sm">{t.contact.form.errorMessage}</p>
                   </div>
                 </div>
               </motion.div>
@@ -283,7 +287,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="group">
                       <label htmlFor="firstName" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                        First Name *
+                        {t.contact.form.firstName} *
                       </label>
                       <input
                         type="text"
@@ -291,7 +295,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                         value={formData.firstName}
                         onChange={(e) => handleInputChange('firstName', e.target.value)}
                         className={`luxury-input ${errors.firstName ? 'border-red-400 focus:ring-red-500' : ''}`}
-                        placeholder="Enter your first name"
+                        placeholder={t.contact.form.firstNamePlaceholder}
                       />
                       {errors.firstName && (
                         <p className="mt-2 text-sm text-red-600">{errors.firstName}</p>
@@ -300,7 +304,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     
                     <div className="group">
                       <label htmlFor="lastName" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                        Last Name *
+                        {t.contact.form.lastName} *
                       </label>
                       <input
                         type="text"
@@ -308,7 +312,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                         value={formData.lastName}
                         onChange={(e) => handleInputChange('lastName', e.target.value)}
                         className={`luxury-input ${errors.lastName ? 'border-red-400 focus:ring-red-500' : ''}`}
-                        placeholder="Enter your last name"
+                        placeholder={t.contact.form.lastNamePlaceholder}
                       />
                       {errors.lastName && (
                         <p className="mt-2 text-sm text-red-600">{errors.lastName}</p>
@@ -320,7 +324,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="group">
                       <label htmlFor="email" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                        Email Address *
+                        {t.contact.form.email} *
                       </label>
                       <input
                         type="email"
@@ -328,7 +332,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                         value={formData.email}
                         onChange={(e) => handleInputChange('email', e.target.value)}
                         className={`luxury-input ${errors.email ? 'border-red-400 focus:ring-red-500' : ''}`}
-                        placeholder="your@email.com"
+                        placeholder={t.contact.form.emailPlaceholder}
                       />
                       {errors.email && (
                         <p className="mt-2 text-sm text-red-600">{errors.email}</p>
@@ -337,7 +341,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     
                     <div className="group">
                       <label htmlFor="phone" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                        Phone Number *
+                        {t.contact.form.phone} *
                       </label>
                       <input
                         type="tel"
@@ -345,7 +349,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                         value={formData.phone}
                         onChange={(e) => handleInputChange('phone', e.target.value)}
                         className={`luxury-input ${errors.phone ? 'border-red-400 focus:ring-red-500' : ''}`}
-                        placeholder="+1 (809) 555-0123"
+                        placeholder={t.contact.form.phonePlaceholder}
                       />
                       {errors.phone && (
                         <p className="mt-2 text-sm text-red-600">{errors.phone}</p>
@@ -356,7 +360,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                   {/* Inquiry Type */}
                   <div>
                     <label htmlFor="inquiryType" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                      How Can We Help You? *
+                      {t.contact.form.inquiryType} *
                     </label>
                     <select
                       id="inquiryType"
@@ -364,7 +368,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       onChange={(e) => handleInputChange('inquiryType', e.target.value)}
                       className={`luxury-select ${errors.inquiryType ? 'border-red-400 focus:ring-red-500' : ''}`}
                     >
-                      <option value="">Select your inquiry type</option>
+                      <option value="">{t.contact.form.selectInquiry}</option>
                       {inquiryTypes.map((type) => (
                         <option key={type.value} value={type.value}>
                           {type.label}
@@ -384,7 +388,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       transition={{ duration: 0.3 }}
                     >
                       <label className="block text-sm font-medium text-sophisticated-dark mb-3">
-                        Preferred Contact Method
+                        {t.contact.form.preferredContact}
                       </label>
                       <div className="grid grid-cols-3 gap-4">
                         {['email', 'phone', 'whatsapp'].map((method) => (
@@ -407,7 +411,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                   {/* Message */}
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-sophisticated-dark mb-2">
-                      Your Message *
+                      {t.contact.form.message} *
                     </label>
                     <textarea
                       id="message"
@@ -415,7 +419,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       value={formData.message}
                       onChange={(e) => handleInputChange('message', e.target.value)}
                       className={`luxury-textarea ${errors.message ? 'border-red-400 focus:ring-red-500' : ''}`}
-                      placeholder="Tell us about your interest in Ocean Paradise..."
+                      placeholder={t.contact.form.messagePlaceholder}
                     />
                     {errors.message && (
                       <p className="mt-2 text-sm text-red-600">{errors.message}</p>
@@ -434,7 +438,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                         }`}
                       />
                       <span className="text-sm text-warm-gray-600 leading-relaxed">
-                        I agree to be contacted by Ocean Paradise regarding my inquiry. I understand that I may receive communications via email, phone, or WhatsApp. *
+                        {t.contact.form.agreeText}
                       </span>
                     </label>
                     {errors.agreeToContact && (
@@ -451,10 +455,10 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     {isSubmitting ? (
                       <div className="flex items-center justify-center space-x-2">
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                        <span>Sending Message...</span>
+                        <span>{t.forms.processing}</span>
                       </div>
                     ) : (
-                      'Send Message'
+                      t.contact.form.submit
                     )}
                   </button>
             </form>
@@ -469,11 +473,11 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white rounded-2xl shadow-lg p-6 space-y-6"
+              className="bg-white rounded-lg shadow-lg p-6 space-y-6"
             >
               <div>
                 <h3 className="text-lg font-medium text-sophisticated-dark mb-4">
-                  Contact Information
+                  {t.contact.info.title}
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
@@ -482,7 +486,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     </div>
                     <div>
                       <p className="font-medium text-sophisticated-dark">DR: +1 (809) 860-0000</p>
-                      <p className="text-xs text-warm-gray-600">Direct line</p>
+                      <p className="text-xs text-warm-gray-600">{t.contact.info.directLine}</p>
                     </div>
                   </div>
                   
@@ -491,8 +495,8 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                       <FaWhatsapp className="text-xs" />
                     </div>
                     <div>
-                      <p className="font-medium text-sophisticated-dark">WhatsApp</p>
-                      <p className="text-xs text-warm-gray-600">Instant messaging</p>
+                      <p className="font-medium text-sophisticated-dark">{t.contact.methods.whatsapp}</p>
+                      <p className="text-xs text-warm-gray-600">{t.contact.info.instantMessaging}</p>
                     </div>
                   </div>
                   
@@ -502,7 +506,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     </div>
                     <div>
                       <p className="font-medium text-sophisticated-dark">sales@oceanparadiserd.com</p>
-                      <p className="text-xs text-warm-gray-600">Email us</p>
+                      <p className="text-xs text-warm-gray-600">{t.contact.info.emailUs}</p>
                     </div>
                   </div>
                 </div>
@@ -514,9 +518,9 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     <FaClock className="text-xs" />
                   </div>
                   <div>
-                    <p className="font-medium text-sophisticated-dark text-sm">Sales Center Hours</p>
-                    <p className="text-xs text-warm-gray-600 mt-1">Mon-Fri: 9AM-6PM</p>
-                    <p className="text-xs text-warm-gray-600">Sat-Sun: 10AM-4PM</p>
+                    <p className="font-medium text-sophisticated-dark text-sm">{t.contact.info.hours.title}</p>
+                    <p className="text-xs text-warm-gray-600 mt-1">{t.contact.info.hours.weekdays}</p>
+                    <p className="text-xs text-warm-gray-600">{t.contact.info.hours.weekends}</p>
                   </div>
                 </div>
               </div>
@@ -527,9 +531,9 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                     <FaMapMarkerAlt className="text-xs" />
                   </div>
                   <div>
-                    <p className="font-medium text-sophisticated-dark text-sm">Visit Our Location</p>
-                    <p className="text-xs text-warm-gray-600 mt-1">Uvero Alto, Punta Cana</p>
-                    <p className="text-xs text-warm-gray-600">Dominican Republic</p>
+                    <p className="font-medium text-sophisticated-dark text-sm">{t.contact.info.location.title}</p>
+                    <p className="text-xs text-warm-gray-600 mt-1">{t.contact.info.location.address}</p>
+                    <p className="text-xs text-warm-gray-600">{t.contact.info.location.country}</p>
                   </div>
                 </div>
               </div>
@@ -541,11 +545,11 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden"
+              className="bg-white rounded-lg shadow-lg overflow-hidden"
             >
               <div className="p-4 border-b border-warm-gray-200">
-                <h3 className="text-lg font-medium text-sophisticated-dark">Our Location</h3>
-                <p className="text-xs text-warm-gray-600 mt-1">Uvero Alto, Punta Cana</p>
+                <h3 className="text-lg font-medium text-sophisticated-dark">{t.contact.info.location.mapTitle}</h3>
+                <p className="text-xs text-warm-gray-600 mt-1">{t.contact.info.location.address}</p>
               </div>
               <div className="h-64">
                 <MapComponent height="h-full" interactive={true} />

@@ -10,6 +10,9 @@ export const siteConfig = {
   localeAlternate: 'es_DO',
   defaultKeywords: {
     en: [
+      'Punta Cana Real Estate',
+      'Uvero Alto Real Estate', 
+      'Dominican Republic Real Estate',
       'Uvero Alto condos',
       'Punta Cana beachfront property',
       'luxury beach condos Dominican Republic',
@@ -19,9 +22,15 @@ export const siteConfig = {
       'Punta Cana luxury condos',
       'Caribbean beachfront condos',
       'Dominican Republic property investment',
-      'beach condos for sale Punta Cana'
+      'beach condos for sale Punta Cana',
+      'Best Punta Cana Real Estate 2025',
+      'Uvero Alto Real Estate Investment',
+      'Luxury Dominican Republic Real Estate'
     ],
     es: [
+      'Bienes Raíces Punta Cana',
+      'Bienes Raíces Uvero Alto',
+      'Bienes Raíces República Dominicana',
       'condominios Uvero Alto',
       'propiedad frente al mar Punta Cana',
       'condominios de playa República Dominicana',
@@ -31,7 +40,10 @@ export const siteConfig = {
       'condominios de lujo Punta Cana',
       'condominios frente al mar Caribe',
       'inversión inmobiliaria República Dominicana',
-      'condominios en venta playa Punta Cana'
+      'condominios en venta playa Punta Cana',
+      'Mejores Bienes Raíces Punta Cana 2025',
+      'Inversión Bienes Raíces Uvero Alto',
+      'Bienes Raíces de Lujo República Dominicana'
     ]
   }
 };
@@ -111,19 +123,49 @@ export function generateMetadata(
 
 export const pageMetadata = {
   home: {
-    title: 'Ocean Paradise - Luxury Beachfront Condos in Uvero Alto, Punta Cana',
-    titleSpanish: 'Ocean Paradise - Condominios de Lujo Frente al Mar en Uvero Alto, Punta Cana',
-    description: 'Discover Ocean Paradise: 468 luxury beachfront condos in Uvero Alto, Punta Cana. Pre-construction investment opportunity with private beach, world-class amenities, and guaranteed ROI.',
-    descriptionSpanish: 'Descubre Ocean Paradise: 468 condominios de lujo frente al mar en Uvero Alto, Punta Cana. Oportunidad de inversión en pre-construcción con playa privada, amenidades de clase mundial y ROI garantizado.',
+    title: 'Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana',
+    titleSpanish: 'Ocean Paradise Beach Condos – Condominios de lujo frente al mar en Punta Cana',
+    description: 'Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$137,500',
+    descriptionSpanish: 'Condominios en preventa en Uvero Alto con acceso privado a la playa y spa. Invierte en bienes raíces de República Dominicana desde US$137,500',
     keywords: [
-      'Ocean Paradise Punta Cana',
-      'Uvero Alto beachfront condos',
-      'luxury condos Dominican Republic',
-      'pre-construction investment Punta Cana',
-      'beachfront property Caribbean',
-      'playa Uvero Alto',
-      'condominios frente al mar',
-      'inversión inmobiliaria Punta Cana'
+      // Primary target keywords
+      'Punta Cana Real Estate',
+      'Uvero Alto Real Estate',
+      'Dominican Republic Real Estate',
+      'Bienes Raíces Punta Cana',
+      'Bienes Raíces Uvero Alto', 
+      'Bienes Raíces República Dominicana',
+      // Primary keywords
+      'Beachfront condos in Punta Cana',
+      'Pre-construction condos in Uvero Alto',
+      'Luxury oceanfront condos Dominican Republic',
+      // Investment keywords
+      'Invest in Punta Cana real estate',
+      'Vacation rental condos near Punta Cana',
+      'Best Punta Cana Real Estate Investment 2025',
+      'Uvero Alto Real Estate Development',
+      // Amenities keywords
+      'Private beach access condos',
+      'Resort-style amenities Uvero Alto',
+      'Oceanview condos with spa and gym',
+      // Long-tail keywords
+      'How to buy a condo in Punta Cana',
+      'Is investing in Punta Cana safe?',
+      'Best condo investment in Uvero Alto 2025',
+      'Top Dominican Republic Real Estate Projects',
+      // Spanish keywords
+      'Condominios frente al mar en Punta Cana',
+      'Condominios en preventa Uvero Alto',
+      'Apartamentos de lujo República Dominicana',
+      'Invertir en bienes raíces Punta Cana',
+      'Propiedades vacacionales en Uvero Alto',
+      'Acceso privado a la playa',
+      'Amenities estilo resort Uvero Alto',
+      'Spa, gimnasio, piscina infinita',
+      'Cómo comprar un condominio en Punta Cana',
+      '¿Es seguro invertir en República Dominicana?',
+      'Mejores proyectos en Uvero Alto 2025',
+      'Mejores Bienes Raíces República Dominicana 2025'
     ]
   },
   properties: {
@@ -147,6 +189,11 @@ export const pageMetadata = {
     description: 'Premium investment opportunity in Punta Cana. Pre-construction pricing, flexible payment plans, guaranteed ROI, and property management services.',
     descriptionSpanish: 'Oportunidad de inversión premium en Punta Cana. Precios de pre-construcción, planes de pago flexibles, ROI garantizado y servicios de administración de propiedades.',
     keywords: [
+      'Punta Cana Real Estate Investment',
+      'Uvero Alto Real Estate ROI',
+      'Dominican Republic Real Estate Investment',
+      'Bienes Raíces Punta Cana Inversión',
+      'Bienes Raíces Uvero Alto ROI',
       'real estate investment Punta Cana',
       'ROI beachfront property',
       'pre-construction investment',
@@ -162,6 +209,11 @@ export const pageMetadata = {
     description: 'Ocean Paradise is located in Uvero Alto, Punta Cana - pristine beaches, 15 minutes from airport, surrounded by luxury resorts and world-class golf courses.',
     descriptionSpanish: 'Ocean Paradise está ubicado en Uvero Alto, Punta Cana - playas vírgenes, a 15 minutos del aeropuerto, rodeado de resorts de lujo y campos de golf de clase mundial.',
     keywords: [
+      'Uvero Alto Real Estate Location',
+      'Punta Cana Real Estate Beachfront',
+      'Dominican Republic Real Estate Beach Property',
+      'Bienes Raíces Ubicación Uvero Alto',
+      'Bienes Raíces Punta Cana Frente de Playa',
       'Uvero Alto location',
       'Punta Cana beachfront',
       'Dominican Republic beach property',
@@ -208,15 +260,19 @@ export const pageMetadata = {
     keywords: [
       'contact Ocean Paradise',
       'schedule property tour',
-      'Punta Cana real estate agent',
+      'Punta Cana Real Estate Agent',
+      'Uvero Alto Real Estate Contact',
+      'Dominican Republic Real Estate Sales',
       'contactar Ocean Paradise',
       'agendar tour propiedad',
-      'agente inmobiliario Punta Cana'
+      'agente inmobiliario Punta Cana',
+      'Agente Bienes Raíces Punta Cana',
+      'Contacto Bienes Raíces Uvero Alto'
     ]
   }
 };
 
-export function generateStructuredData(type: 'RealEstateListing' | 'Organization' | 'Place') {
+export function generateStructuredData(type: 'RealEstateListing' | 'Organization' | 'Place' | 'FAQPage') {
   const baseData = {
     '@context': 'https://schema.org',
   };
@@ -286,6 +342,62 @@ export function generateStructuredData(type: 'RealEstateListing' | 'Organization
           latitude: 18.6956,
           longitude: -68.5742
         }
+      };
+    
+    case 'FAQPage':
+      return {
+        ...baseData,
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How to buy a condo in Punta Cana',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Purchasing a condo in Punta Cana is straightforward for international buyers. Ocean Paradise offers developer financing with flexible payment plans. Contact our sales team to schedule a viewing and discuss financing options.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Is investing in Punta Cana safe?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes, the Dominican Republic welcomes foreign investment in real estate. Punta Cana has a stable tourism economy, growing property values, and strong rental demand. Ocean Paradise offers title insurance and legal support throughout the purchase process.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Best condo investment in Uvero Alto 2025',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Ocean Paradise represents the premier investment opportunity in Uvero Alto for 2025. With pre-construction pricing, guaranteed rental returns, and professional property management, it offers the best combination of location, amenities, and ROI potential.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Cómo comprar un condominio en Punta Cana',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Comprar un condominio en Punta Cana es sencillo para compradores internacionales. Ocean Paradise ofrece financiamiento del desarrollador con planes de pago flexibles. Contacta a nuestro equipo de ventas para programar una visita y discutir opciones de financiamiento.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: '¿Es seguro invertir en República Dominicana?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Sí, la República Dominicana da la bienvenida a la inversión extranjera en bienes raíces. Punta Cana tiene una economía turística estable, valores de propiedades en crecimiento y fuerte demanda de alquiler. Ocean Paradise ofrece seguro de título y apoyo legal durante todo el proceso de compra.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Mejores proyectos en Uvero Alto 2025',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Ocean Paradise representa la principal oportunidad de inversión en Uvero Alto para 2025. Con precios de pre-construcción, retornos de alquiler garantizados y administración profesional de propiedades, ofrece la mejor combinación de ubicación, amenidades y potencial de ROI.'
+            }
+          }
+        ]
       };
   }
 }

@@ -124,7 +124,7 @@ export default function PropertyGallery() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="group cursor-pointer relative overflow-hidden rounded-xl bg-gray-100 aspect-[4/3]"
+                className="group cursor-pointer relative overflow-hidden rounded-md bg-gray-100 aspect-[4/3]"
                 onClick={() => setSelectedImage(image)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -160,7 +160,7 @@ export default function PropertyGallery() {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
-                className="relative max-w-4xl max-h-[90vh] bg-white rounded-xl overflow-hidden"
+                className="relative max-w-4xl max-h-[90vh] bg-white rounded-md overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button

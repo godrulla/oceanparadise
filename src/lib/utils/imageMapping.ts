@@ -60,7 +60,7 @@ const BUILDING_IMAGES: Record<string, string[]> = {
   'e': [
     '/images/buildings/building-e/building-e.png',
     '/images/buildings/building-e/v_1-sunny-day-copy.jpg',
-    '/images/buildings/building-e/4_27-imagen.bmp'
+    '/images/buildings/building-e/4_27-imagen.jpg'
   ],
   'f': ['/images/buildings/building-f/building-f.png'],
   'g': ['/images/buildings/building-g/building-g.png'],
@@ -271,8 +271,8 @@ export const getAdditionalGalleryImages = (property: Property, count: number): s
     '/images/pool-aerial.jpg',
     '/images/aerial-views/buildnobg.png',
     '/images/aerial-views/ocean_24-imagen.png',
-    '/images/beach-views/17.bmp',
-    '/images/beach-views/4_35-imagen.bmp'
+    '/images/beach-views/17.jpg',
+    '/images/beach-views/4_35-imagen.jpg'
   ];
   
   return additionalImages.slice(0, count);
@@ -384,9 +384,23 @@ export const getPropertyGalleryImages = (property: Property): Array<{
       title = `${property.name} - Resort Amenities`;
     }
     
+    // Create SEO-optimized alt text with location-based real estate keywords
+    let seoAlt = '';
+    if (category === 'building') {
+      seoAlt = `${property.name} - Luxury Uvero Alto Real Estate Building View in Punta Cana`;
+    } else if (category === 'interior') {
+      seoAlt = `${property.name} - Premium Dominican Republic Real Estate Interior Design`;
+    } else if (category === 'view') {
+      seoAlt = `${property.name} - ${property.view.replace('-', ' ')} View Punta Cana Real Estate`;
+    } else if (category === 'amenity') {
+      seoAlt = `${property.name} - Luxury Resort Amenities Uvero Alto Real Estate`;
+    } else {
+      seoAlt = `${property.name} - Luxury Beachfront Condo Punta Cana Real Estate`;
+    }
+    
     return {
       src,
-      alt: `${property.name} - ${category} view`,
+      alt: seoAlt,
       title,
       category
     };

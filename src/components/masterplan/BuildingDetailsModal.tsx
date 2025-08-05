@@ -36,7 +36,7 @@ export default function BuildingDetailsModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl"
+            className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -62,7 +62,7 @@ export default function BuildingDetailsModal({
 
             <div className="space-y-5">
               {/* Availability Overview */}
-              <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-5">
+              <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-md p-5">
                 <h4 className="font-semibold text-gray-700 mb-4 flex items-center">
                   <span className="w-1 h-4 bg-ocean-500 rounded-full mr-2"></span>
                   Availability Overview
@@ -107,7 +107,7 @@ export default function BuildingDetailsModal({
               </div>
 
               {/* Price Range */}
-              <div className="bg-gradient-to-br from-ocean-50 to-ocean-100 rounded-xl p-5">
+              <div className="bg-gradient-to-br from-ocean-50 to-ocean-100 rounded-md p-5">
                 <h4 className="font-semibold text-gray-700 mb-3 flex items-center">
                   <span className="w-1 h-4 bg-ocean-500 rounded-full mr-2"></span>
                   Price Range

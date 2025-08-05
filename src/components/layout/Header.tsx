@@ -4,20 +4,24 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
+import { useLanguage } from '@/contexts/LanguageContext';
 
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Properties', href: '/properties' },
-  { name: 'Masterplan', href: '/masterplan' },
-  { name: 'Amenities', href: '/amenities' },
-  { name: 'Location', href: '/location' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
+const getNavigation = (t: any) => [
+  { name: t.nav.home, href: '/' },
+  { name: t.nav.properties, href: '/properties' },
+  { name: t.nav.masterplan, href: '/masterplan' },
+  { name: t.nav.amenities, href: '/amenities' },
+  { name: t.nav.location, href: '/location' },
+  { name: t.nav.about, href: '/about' },
+  { name: t.nav.contact, href: '/contact' },
 ];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
+  const navigation = getNavigation(t);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,15 +94,16 @@ export default function Header() {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden lg:flex items-center">
+          {/* CTA Button and Language Switcher */}
+          <div className="hidden lg:flex items-center gap-4">
+            <LanguageSwitcher />
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3 }}
             >
               <Link href="/contact" className="btn-header-glass">
-                Book Visit
+                {t.header.bookVisit}
               </Link>
             </motion.div>
           </div>
@@ -145,9 +150,12 @@ export default function Header() {
                     {item.name}
                   </Link>
                 ))}
-                <div className="px-4 pt-4 space-y-2">
+                <div className="px-4 pt-4 space-y-4">
+                  <div className="flex justify-center">
+                    <LanguageSwitcher />
+                  </div>
                   <Link href="/contact" className="w-full btn-primary block text-center">
-                    Book Visit
+                    {t.header.bookVisit}
                   </Link>
                 </div>
               </div>

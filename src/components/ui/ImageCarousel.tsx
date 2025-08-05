@@ -116,7 +116,7 @@ export default function ImageCarousel({
 
   if (images.length === 0) {
     return (
-      <div className={`bg-gray-100 rounded-2xl flex items-center justify-center h-96 ${className}`}>
+      <div className={`bg-gray-100 rounded-lg flex items-center justify-center h-96 ${className}`}>
         <p className="text-gray-500">No images to display</p>
       </div>
     );
@@ -126,7 +126,7 @@ export default function ImageCarousel({
     <>
       {/* Main Carousel with Floating Effect - No White Overflow */}
       <div 
-        className={`relative group cursor-pointer overflow-hidden rounded-2xl shadow-2xl ${className}`}
+        className={`relative group cursor-pointer overflow-hidden rounded-lg shadow-2xl ${className}`}
         style={{
           filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.15))',
           transform: 'translateY(-4px)'
@@ -219,12 +219,12 @@ export default function ImageCarousel({
         {/* Floating Thumbnails at Bottom Center */}
         {showThumbnails && images.length > 1 && (
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-            <div className="flex space-x-4 bg-black/30 backdrop-blur-lg rounded-3xl p-4 shadow-2xl border border-white/10">
+            <div className="flex space-x-4 bg-black/30 backdrop-blur-lg rounded-lg p-4 shadow-2xl border border-white/10">
               {images.map((image, index) => (
                 <button
                   key={index}
                   onClick={() => goToImage(index)}
-                  className={`relative flex-shrink-0 w-16 h-12 md:w-20 md:h-14 rounded-2xl overflow-hidden transition-all duration-500 ease-out transform ${
+                  className={`relative flex-shrink-0 w-16 h-12 md:w-20 md:h-14 rounded-lg overflow-hidden transition-all duration-500 ease-out transform ${
                     index === currentIndex
                       ? 'ring-2 ring-white/80 shadow-2xl scale-110 -translate-y-1'
                       : 'opacity-60 hover:opacity-100 hover:scale-105 hover:shadow-xl'
@@ -245,8 +245,8 @@ export default function ImageCarousel({
                   {/* Elegant glow effect for active thumbnail */}
                   {index === currentIndex && (
                     <>
-                      <div className="absolute inset-0 bg-gradient-to-t from-white/5 via-transparent to-white/10 rounded-2xl"></div>
-                      <div className="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-2xl"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-white/5 via-transparent to-white/10 rounded-lg"></div>
+                      <div className="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-lg"></div>
                     </>
                   )}
                 </button>

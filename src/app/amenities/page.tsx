@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import ImageCarousel from '@/components/ui/ImageCarousel';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { 
   FaDumbbell, 
   FaUtensils, 
@@ -13,251 +14,147 @@ import {
   FaChild
 } from 'react-icons/fa';
 
-// Organized amenity categories with actual images from public folder
-const amenityCategories = [
-  {
-    id: 'gym',
-    name: 'Fitness Center',
-    description: 'State-of-the-art fitness facility featuring premium equipment, panoramic ocean views, and dedicated spaces for cardio, strength training, and wellness activities',
-    icon: <FaDumbbell className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/gym/10_56-imagen.jpg',
-        alt: 'Modern gym equipment',
-        title: 'Cardio Zone',
-        description: 'Latest cardio equipment with panoramic ocean views'
-      },
-      {
-        src: '/images/amenities/gym/15_57-imagen.jpg',
-        alt: 'Weight training area',
-        title: 'Strength Training',
-        description: 'Professional-grade free weights and machines'
-      },
-      {
-        src: '/images/amenities/gym/15_58-imagen.jpg',
-        alt: 'Functional training space',
-        title: 'Functional Training',
-        description: 'Open space for functional fitness and group classes'
-      },
-      {
-        src: '/images/amenities/gym/15_59-imagen.jpg',
-        alt: 'Yoga and stretching area',
-        title: 'Wellness Zone',
-        description: 'Dedicated space for yoga, stretching and mindfulness'
-      },
-      {
-        src: '/images/amenities/gym/15_60-imagen.jpg',
-        alt: 'Premium gym facilities',
-        title: 'Premium Facilities',
-        description: 'Complete fitness center with changing rooms and amenities'
-      }
-    ]
-  },
-  {
-    id: 'restaurant',
-    name: 'Dining Experiences',
-    description: 'World-class culinary experiences featuring gourmet restaurants, elegant bars, and al fresco dining terraces with breathtaking ocean views and international cuisine',
-    icon: <FaUtensils className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/restaurant/interior/restdining.jpg',
-        alt: 'Fine dining restaurant interior',
-        title: 'Gourmet Restaurant',
-        description: 'Elegant fine dining with international cuisine'
-      },
-      {
-        src: '/images/amenities/restaurant/interior/rest-bar.jpg',
-        alt: 'Restaurant bar area',
-        title: 'Premium Bar',
-        description: 'Sophisticated bar with craft cocktails and wine selection'
-      },
-      {
-        src: '/images/amenities/restaurant/exterior/restaurant-outdoor.jpg',
-        alt: 'Outdoor restaurant terrace',
-        title: 'Al Fresco Dining',
-        description: 'Beautiful outdoor terrace dining with ocean breeze'
-      },
-      {
-        src: '/images/amenities/restaurant/exterior/corner-restaurtant.jpg',
-        alt: 'Restaurant exterior view',
-        title: 'Architectural Design',
-        description: 'Stunning restaurant architecture blending with landscape'
-      },
-      {
-        src: '/images/amenities/restaurant/exterior/frontview-restaurant.png',
-        alt: 'Restaurant front entrance',
-        title: 'Grand Entrance',
-        description: 'Impressive entrance welcoming guests to culinary excellence'
-      },
-      {
-        src: '/images/amenities/restaurant/exterior/restaurant-outside-corner.jpg',
-        alt: 'Restaurant corner view',
-        title: 'Corner Terrace',
-        description: 'Prime corner location with panoramic views'
-      }
-    ]
-  },
-  {
-    id: 'pool',
-    name: 'Pool Paradise',
-    description: 'Spectacular aquatic complex featuring infinity pools, leisure pools, and expansive deck areas designed for ultimate relaxation with stunning Caribbean Sea views',
-    icon: <FaSwimmingPool className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/pool/ocean_23-imagen.png',
-        alt: 'Main infinity pool',
-        title: 'Infinity Pool',
-        description: 'Stunning infinity pool overlooking the Caribbean Sea'
-      },
-      {
-        src: '/images/amenities/pool/oc_23-imagen.png',
-        alt: 'Pool deck area',
-        title: 'Pool Deck',
-        description: 'Spacious pool deck with comfortable lounging areas'
-      },
-      {
-        src: '/images/amenities/pool/oc_24-imagen.png',
-        alt: 'Secondary pool area',
-        title: 'Leisure Pool',
-        description: 'Additional pool area for relaxation and family fun'
-      },
-      {
-        src: '/images/amenities/pool/oc_35-imagen.png',
-        alt: 'Pool with ocean view',
-        title: 'Ocean View Pool',
-        description: 'Pool area with direct ocean views and tropical landscaping'
-      },
-      {
-        src: '/images/amenities/pool/ocean-2.2_35-imagen.png',
-        alt: 'Pool complex overview',
-        title: 'Pool Complex',
-        description: 'Complete pool complex with multiple areas and amenities'
-      },
-      {
-        src: '/images/amenities/pool/ocean_1-sunny-day-copy-copy-copy-copy.png',
-        alt: 'Pool on sunny day',
-        title: 'Perfect Weather',
-        description: 'Enjoy the pools year-round in perfect tropical weather'
-      }
-    ]
-  },
-  {
-    id: 'sports',
-    name: 'Sports Facilities',
-    description: 'Professional sports facilities including tennis courts, padel courts, and children\'s playground areas, all set within beautifully landscaped tropical surroundings',
-    icon: <FaGamepad className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/sports/teniscourt.png',
-        alt: 'Professional tennis court',
-        title: 'Tennis Court',
-        description: 'Professional-grade tennis court with lighting for evening play'
-      },
-      {
-        src: '/images/amenities/sports/padelcourt.png',
-        alt: 'Padel tennis court',
-        title: 'Padel Court',
-        description: 'Modern padel court for the increasingly popular racquet sport'
-      },
-      {
-        src: '/images/amenities/sports/tenis-outdoor.png',
-        alt: 'Outdoor tennis facilities',
-        title: 'Outdoor Courts',
-        description: 'Multiple outdoor courts surrounded by tropical landscaping'
-      },
-      {
-        src: '/images/amenities/sports/tenis-restaurant-view.png',
-        alt: 'Tennis court with restaurant view',
-        title: 'Court Views',
-        description: 'Sports facilities integrated beautifully with dining areas'
-      },
-      {
-        src: '/images/amenities/sports/playground.png',
-        alt: 'Children playground',
-        title: 'Playground',
-        description: 'Safe and fun playground equipment for children'
-      }
-    ]
-  },
-  {
-    id: 'reception',
-    name: 'Reception & Services',
-    description: 'Elegant reception facilities with 24/7 concierge services, guest assistance, and comprehensive resident services in a stunning architectural setting',
-    icon: <FaConciergeBell className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/reception/interior/10_31-imagen.jpg',
-        alt: 'Reception lobby interior',
-        title: 'Grand Lobby',
-        description: 'Elegant reception lobby with 24/7 concierge service'
-      },
-      {
-        src: '/images/amenities/reception/interior/1_33-imagen.png',
-        alt: 'Concierge desk area',
-        title: 'Concierge Services',
-        description: 'Professional concierge team ready to assist with any request'
-      },
-      {
-        src: '/images/amenities/reception/interior/ocean-2.2_32-imagen.png',
-        alt: 'Reception waiting area',
-        title: 'Comfortable Lounge',
-        description: 'Comfortable seating areas for guests and residents'
-      },
-      {
-        src: '/images/amenities/reception/exterior/oc_46-imagen.png',
-        alt: 'Reception building exterior',
-        title: 'Reception Building',
-        description: 'Impressive reception building serving as the community hub'
-      },
-      {
-        src: '/images/amenities/reception/exterior/oc_47-imagen.png',
-        alt: 'Reception entrance',
-        title: 'Main Entrance',
-        description: 'Grand entrance creating a lasting first impression'
-      },
-      {
-        src: '/images/amenities/reception/exterior/oc_48-imagen.png',
-        alt: 'Reception area view',
-        title: 'Exterior Views',
-        description: 'Beautiful architectural design blending with the landscape'
-      },
-      {
-        src: '/images/amenities/reception/exterior/oc_49-imagen.png',
-        alt: 'Reception surroundings',
-        title: 'Tropical Setting',
-        description: 'Reception area surrounded by lush tropical landscaping'
-      },
-      {
-        src: '/images/amenities/reception/exterior/interior_50-imagen.jpg',
-        alt: 'Service area',
-        title: 'Service Areas',
-        description: 'Comprehensive service areas for all resident needs'
-      }
-    ]
-  },
-  {
-    id: 'kids',
-    name: 'Kids Activities',
-    description: 'Dedicated children\'s areas featuring safe playground equipment, colorful play zones, and family-friendly recreational spaces designed for all ages to enjoy together',
-    icon: <FaChild className="text-2xl" />,
-    images: [
-      {
-        src: '/images/amenities/kids/tres_31-imagen.jpg',
-        alt: 'Children play area',
-        title: 'Kids Play Zone',
-        description: 'Colorful and safe play area designed specifically for children'
-      },
-      {
-        src: '/images/amenities/kids/tres_32-imagen.jpg',
-        alt: 'Kids recreational space',
-        title: 'Family Recreation',
-        description: 'Family-friendly recreational space for all ages to enjoy'
-      }
-    ]
-  }
-];
+// Amenity categories now defined inside component with translations
 
 export default function AmenitiesPage() {
+  const { t } = useLanguage();
+  
+  // Define amenity categories with translations
+  const amenityCategories = [
+    {
+      id: 'gym',
+      name: t.amenitiesPage.categories.gym.name,
+      description: t.amenitiesPage.categories.gym.description,
+      icon: <FaDumbbell className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/gym/10_56-imagen.jpg',
+          alt: t.amenitiesPage.categories.gym.images.cardioZone.alt,
+          title: t.amenitiesPage.categories.gym.images.cardioZone.title,
+          description: t.amenitiesPage.categories.gym.images.cardioZone.description
+        },
+        {
+          src: '/images/amenities/gym/15_57-imagen.jpg',
+          alt: t.amenitiesPage.categories.gym.images.strengthTraining.alt,
+          title: t.amenitiesPage.categories.gym.images.strengthTraining.title,
+          description: t.amenitiesPage.categories.gym.images.strengthTraining.description
+        },
+        {
+          src: '/images/amenities/gym/15_58-imagen.jpg',
+          alt: t.amenitiesPage.categories.gym.images.functionalTraining.alt,
+          title: t.amenitiesPage.categories.gym.images.functionalTraining.title,
+          description: t.amenitiesPage.categories.gym.images.functionalTraining.description
+        },
+        {
+          src: '/images/amenities/gym/15_59-imagen.jpg',
+          alt: t.amenitiesPage.categories.gym.images.wellnessZone.alt,
+          title: t.amenitiesPage.categories.gym.images.wellnessZone.title,
+          description: t.amenitiesPage.categories.gym.images.wellnessZone.description
+        },
+        {
+          src: '/images/amenities/gym/15_60-imagen.jpg',
+          alt: t.amenitiesPage.categories.gym.images.premiumFacilities.alt,
+          title: t.amenitiesPage.categories.gym.images.premiumFacilities.title,
+          description: t.amenitiesPage.categories.gym.images.premiumFacilities.description
+        }
+      ]
+    },
+    {
+      id: 'restaurant',
+      name: t.amenitiesPage.categories.restaurant.name,
+      description: t.amenitiesPage.categories.restaurant.description,
+      icon: <FaUtensils className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/restaurant/interior/restdining.jpg',
+          alt: t.amenitiesPage.categories.restaurant.images.gourmetRestaurant.alt,
+          title: t.amenitiesPage.categories.restaurant.images.gourmetRestaurant.title,
+          description: t.amenitiesPage.categories.restaurant.images.gourmetRestaurant.description
+        },
+        {
+          src: '/images/amenities/restaurant/interior/rest-bar.jpg',
+          alt: t.amenitiesPage.categories.restaurant.images.premiumBar.alt,
+          title: t.amenitiesPage.categories.restaurant.images.premiumBar.title,
+          description: t.amenitiesPage.categories.restaurant.images.premiumBar.description
+        },
+        {
+          src: '/images/amenities/restaurant/exterior/restaurant-outdoor.jpg',
+          alt: t.amenitiesPage.categories.restaurant.images.alFrescoDining.alt,
+          title: t.amenitiesPage.categories.restaurant.images.alFrescoDining.title,
+          description: t.amenitiesPage.categories.restaurant.images.alFrescoDining.description
+        }
+      ]
+    },
+    {
+      id: 'pool',
+      name: t.amenitiesPage.categories.pool.name,
+      description: t.amenitiesPage.categories.pool.description,
+      icon: <FaSwimmingPool className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/pool/ocean_23-imagen.png',
+          alt: t.amenitiesPage.categories.pool.images.infinityPool.alt,
+          title: t.amenitiesPage.categories.pool.images.infinityPool.title,
+          description: t.amenitiesPage.categories.pool.images.infinityPool.description
+        },
+        {
+          src: '/images/amenities/pool/oc_23-imagen.png',
+          alt: t.amenitiesPage.categories.pool.images.poolDeck.alt,
+          title: t.amenitiesPage.categories.pool.images.poolDeck.title,
+          description: t.amenitiesPage.categories.pool.images.poolDeck.description
+        }
+      ]
+    },
+    {
+      id: 'sports',
+      name: t.amenitiesPage.categories.sports.name,
+      description: t.amenitiesPage.categories.sports.description,
+      icon: <FaGamepad className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/sports/teniscourt.png',
+          alt: t.amenitiesPage.categories.sports.images.tennisCourt.alt,
+          title: t.amenitiesPage.categories.sports.images.tennisCourt.title,
+          description: t.amenitiesPage.categories.sports.images.tennisCourt.description
+        },
+        {
+          src: '/images/amenities/sports/padelcourt.png',
+          alt: t.amenitiesPage.categories.sports.images.padelCourt.alt,
+          title: t.amenitiesPage.categories.sports.images.padelCourt.title,
+          description: t.amenitiesPage.categories.sports.images.padelCourt.description
+        }
+      ]
+    },
+    {
+      id: 'reception',
+      name: t.amenitiesPage.categories.reception.name,
+      description: t.amenitiesPage.categories.reception.description,
+      icon: <FaConciergeBell className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/reception/interior/10_31-imagen.jpg',
+          alt: t.amenitiesPage.categories.reception.images.grandLobby.alt,
+          title: t.amenitiesPage.categories.reception.images.grandLobby.title,
+          description: t.amenitiesPage.categories.reception.images.grandLobby.description
+        }
+      ]
+    },
+    {
+      id: 'kids',
+      name: t.amenitiesPage.categories.kids.name,
+      description: t.amenitiesPage.categories.kids.description,
+      icon: <FaChild className="text-2xl" />,
+      images: [
+        {
+          src: '/images/amenities/kids/tres_31-imagen.jpg',
+          alt: t.amenitiesPage.categories.kids.images.playZone.alt,
+          title: t.amenitiesPage.categories.kids.images.playZone.title,
+          description: t.amenitiesPage.categories.kids.images.playZone.description
+        }
+      ]
+    }
+  ];
+  
   const [selectedCategory, setSelectedCategory] = useState(amenityCategories[0]);
 
   return (
@@ -271,7 +168,7 @@ export default function AmenitiesPage() {
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-5xl font-light mb-6"
           >
-            World-Class Amenities
+            {t.amenitiesPage.hero.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -279,9 +176,7 @@ export default function AmenitiesPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-lg md:text-xl text-white/90 font-light max-w-4xl mx-auto leading-relaxed"
           >
-            Experience the pinnacle of luxury living with our comprehensive collection of world-class amenities. 
-            From pristine infinity pools overlooking the Caribbean Sea to state-of-the-art fitness facilities, 
-            every detail has been carefully crafted to exceed your expectations and enhance your lifestyle.
+            {t.amenitiesPage.hero.description}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -289,7 +184,7 @@ export default function AmenitiesPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-white/70 text-sm md:text-base font-light"
           >
-            Resort-style living • 24/7 concierge service • Private beach access
+            {t.amenitiesPage.hero.features}
           </motion.div>
         </div>
       </section>
@@ -310,7 +205,7 @@ export default function AmenitiesPage() {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category)}
-                  className={`p-4 rounded-2xl transition-all duration-300 text-center group ${
+                  className={`p-4 rounded-lg transition-all duration-300 text-center group ${
                     selectedCategory.id === category.id
                       ? 'bg-ocean-500 text-white shadow-lg'
                       : 'bg-white hover:bg-ocean-50 text-gray-700 hover:text-ocean-600 shadow-sm hover:shadow-md'
@@ -356,15 +251,15 @@ export default function AmenitiesPage() {
               autoPlay
               autoPlayDelay={6000}
               showThumbnails
-              className="h-[60vh] md:h-[70vh] rounded-2xl overflow-hidden shadow-2xl"
+              className="h-[60vh] md:h-[70vh] rounded-lg overflow-hidden shadow-2xl"
             />
           </motion.div>
 
           {/* Floating Image Count Info */}
           <div className="text-center text-white/80 text-sm mb-16 -mt-12">
             <div className="inline-block bg-black/30 backdrop-blur-md rounded-full px-4 py-2">
-              Viewing {selectedCategory.images.length} {selectedCategory.images.length === 1 ? 'image' : 'images'} • 
-              Tap any image for fullscreen view
+              {t.amenitiesPage.imageCount.replace('{count}', selectedCategory.images.length.toString()).replace('{type}', selectedCategory.images.length === 1 ? t.amenitiesPage.imageCountSingle : t.amenitiesPage.imageCountPlural)} • 
+              {t.amenitiesPage.tapForFullscreen}
             </div>
           </div>
 
@@ -382,28 +277,26 @@ export default function AmenitiesPage() {
             className="max-w-4xl mx-auto"
           >
             <h2 className="text-2xl md:text-3xl font-light text-gray-800 mb-6">
-              Elevate Your Living Experience
+              {t.amenitiesPage.elevation.title}
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
-              Ocean Paradise offers an unparalleled collection of amenities designed to create a truly exceptional living experience. 
-              Whether you're seeking active recreation, culinary excellence, or peaceful relaxation, our resort-style facilities 
-              provide everything you need for the ultimate luxury lifestyle in the heart of Punta Cana.
+              {t.amenitiesPage.elevation.description}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
               <div className="p-4">
                 <div className="text-ocean-500 text-2xl mb-2">🏊‍♀️</div>
-                <h3 className="font-medium text-gray-800 mb-2">Aquatic Paradise</h3>
-                <p className="text-sm text-gray-600">Multiple pools, infinity edges, and direct beach access</p>
+                <h3 className="font-medium text-gray-800 mb-2">{t.amenitiesPage.highlights.aquatic.title}</h3>
+                <p className="text-sm text-gray-600">{t.amenitiesPage.highlights.aquatic.description}</p>
               </div>
               <div className="p-4">
                 <div className="text-ocean-500 text-2xl mb-2">🍽️</div>
-                <h3 className="font-medium text-gray-800 mb-2">Culinary Excellence</h3>
-                <p className="text-sm text-gray-600">Gourmet dining, al fresco terraces, and premium bar service</p>
+                <h3 className="font-medium text-gray-800 mb-2">{t.amenitiesPage.highlights.culinary.title}</h3>
+                <p className="text-sm text-gray-600">{t.amenitiesPage.highlights.culinary.description}</p>
               </div>
               <div className="p-4">
                 <div className="text-ocean-500 text-2xl mb-2">💪</div>
-                <h3 className="font-medium text-gray-800 mb-2">Wellness & Fitness</h3>
-                <p className="text-sm text-gray-600">State-of-the-art gym, sports courts, and wellness facilities</p>
+                <h3 className="font-medium text-gray-800 mb-2">{t.amenitiesPage.highlights.wellness.title}</h3>
+                <p className="text-sm text-gray-600">{t.amenitiesPage.highlights.wellness.description}</p>
               </div>
             </div>
           </motion.div>

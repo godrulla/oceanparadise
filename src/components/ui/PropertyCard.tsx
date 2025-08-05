@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Property, formatPrice } from '@/lib/data/properties';
 import { getPropertyThumbnail } from '@/lib/utils/imageMapping';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface PropertyCardProps {
   property: Property;
@@ -15,6 +16,8 @@ interface PropertyCardProps {
 export default function PropertyCard({ property, index = 0 }: PropertyCardProps) {
   // Router for future navigation functionality
   useRouter();
+  const { t } = useLanguage();
+  
   const getViewIcon = (view: Property['view']) => {
     switch (view) {
       case 'ocean': return '🌊';
@@ -26,13 +29,15 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
   };
 
   const getViewLabel = (view: Property['view']) => {
-    switch (view) {
-      case 'ocean': return 'Ocean View';
-      case 'garden': return 'Garden View';
-      case 'pool': return 'Pool View';
-      case 'partial-ocean': return 'Partial Ocean';
-      default: return 'View';
-    }
+    return t.properties.viewTypes[view] || view;
+  };
+
+  const getPropertyTypeLabel = (type: Property['type']) => {
+    return t.properties.propertyTypes[type] || type;
+  };
+
+  const getStatusLabel = (available: boolean) => {
+    return available ? t.properties.card.available : t.properties.card.sold;
   };
 
   return (
@@ -46,13 +51,13 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
     >
       <Link
         href={`/properties/detail/${property.id}`}
-        className="block bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer"
+        className="block bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer"
       >
       {/* Image Section */}
       <div className="relative aspect-[4/3] overflow-hidden">
         <LazyImage
           src={getPropertyThumbnail(property)}
-          alt={`${property.name} - ${property.type.replace('-', ' ')} in Block ${property.block}`}
+          alt={`${property.name} - ${getPropertyTypeLabel(property.type)} Punta Cana Real Estate ${t.properties.card.block} ${property.block} Uvero Alto`}
           width={400}
           height={300}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -67,14 +72,14 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
               ? 'bg-green-500 text-white' 
               : 'bg-red-500 text-white'
           }`}>
-            {property.available ? 'Available' : 'SOLD'}
+            {property.available ? t.properties.card.available : t.properties.card.sold}
           </span>
         </div>
 
         {/* Property Type Badge */}
         <div className="absolute top-4 right-4 z-10">
           <span className="px-3 py-1 bg-ocean-600 text-white rounded-full text-sm font-medium capitalize">
-            {property.type.replace('-', ' ')}
+            {getPropertyTypeLabel(property.type)}
           </span>
         </div>
 
@@ -82,7 +87,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
         {property.featured && (
           <div className="absolute top-14 right-4 z-10">
             <span className="px-3 py-1 bg-gold-500 text-white rounded-full text-xs font-medium">
-              Featured
+              {t.properties.card.featured}
             </span>
           </div>
         )}
@@ -93,7 +98,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
         {/* Click to View Overlay */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold rounded-lg shadow-2xl transform hover:scale-105 pointer-events-none">
-            View Details
+            {t.properties.card.viewDetails}
           </div>
         </div>
       </div>
@@ -111,7 +116,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
               </div>
             ) : (
               <div className="px-4 py-2 bg-red-500 text-white font-bold text-lg rounded-lg">
-                SOLD
+                {t.properties.card.sold}
               </div>
             )}
           </div>
@@ -120,11 +125,11 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
         {/* Property Details */}
         <div className="flex items-center justify-between text-sm text-silver-600 mb-4">
           <div className="flex items-center space-x-4">
-            <span>{property.size}m²</span>
+            <span>{property.size}{t.properties.card.sqm}</span>
             <span>•</span>
-            <span>{property.bathrooms} Bath{property.bathrooms > 1 ? 's' : ''}</span>
+            <span>{property.bathrooms} {t.properties.card.bathrooms}</span>
             <span>•</span>
-            <span>Floor {property.floor}</span>
+            <span>{t.properties.card.floor} {property.floor}</span>
           </div>
           <div className="flex items-center text-ocean-600">
             <span className="mr-1">{getViewIcon(property.view)}</span>
@@ -134,18 +139,18 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
 
         {/* Block and View Info */}
         <div className="flex items-center justify-between text-sm text-silver-500 mb-4">
-          <span>Block {property.block}</span>
+          <span>{t.properties.card.block} {property.block}</span>
           <div className="flex items-center space-x-3">
             {property.balcony && (
               <span className="flex items-center">
                 <span className="w-2 h-2 bg-green-500 rounded-full mr-1"></span>
-                Balcony
+                {t.propertyDetail.amenities.balcony}
               </span>
             )}
             {property.parking && (
               <span className="flex items-center">
                 <span className="w-2 h-2 bg-ocean-500 rounded-full mr-1"></span>
-                Parking
+                {t.propertyDetail.amenities.parking}
               </span>
             )}
           </div>
@@ -156,12 +161,12 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
           {property.features.slice(0, 3).map((feature, idx) => (
             <div key={idx} className="flex items-center text-sm text-gray-600">
               <span className="w-2 h-2 bg-ocean-500 rounded-full mr-3" />
-              {feature}
+              {t.propertyDetail.propertyFeatures[feature as keyof typeof t.propertyDetail.propertyFeatures] || feature}
             </div>
           ))}
           {property.features.length > 3 && (
             <div className="text-sm text-ocean-600 font-medium">
-              +{property.features.length - 3} more features
+              +{property.features.length - 3} {t.properties.card.moreFeatures || 'more features'}
             </div>
           )}
         </div>
@@ -169,7 +174,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
         {/* Action Buttons */}
         <div className="flex items-center justify-between">
           <div className="text-sm text-ocean-600 font-medium group-hover:text-ocean-700 transition-colors">
-            Click to view details →
+            {t.properties.card.viewDetails} →
           </div>
           <div className="flex items-center space-x-2">
             <button
@@ -182,7 +187,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
               }}
               title="Contact about this property"
             >
-              Contact
+              {t.contact.form.title}
             </button>
             <button 
               className="px-3 py-2 border border-ocean-300 text-ocean-600 rounded-lg hover:bg-ocean-50 transition-colors"
