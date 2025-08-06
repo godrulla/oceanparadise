@@ -39,6 +39,11 @@ export default function Footer() {
       name: t.footer.legalDocs.disclaimer,
       href: '/docs/legal/disclaimer',
       description: t.footer.legalDocs.disclaimerDescription
+    },
+    {
+      name: t.footer.legalDocs.faq,
+      href: '/faq',
+      description: t.footer.legalDocs.faqDescription
     }
   ];
 

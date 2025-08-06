@@ -4,9 +4,11 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import PropertyCard from '@/components/ui/PropertyCard';
 import { getFeaturedProperties } from '@/lib/data/properties';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function PropertyPreview() {
   const featuredProperties = getFeaturedProperties();
+  const { t } = useLanguage();
 
   return (
     <section id="properties-preview" className="section-padding bg-gradient-to-br from-silver-50 to-ocean-50">
@@ -19,7 +21,7 @@ export default function PropertyPreview() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800"
           >
-            Featured Properties
+            {t.properties.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: -20 }}
@@ -28,8 +30,7 @@ export default function PropertyPreview() {
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="text-lg text-gray-600 max-w-3xl mx-auto"
           >
-            Discover our carefully curated selection of luxury beachfront residences, 
-            each offering exceptional value and breathtaking views in the heart of Punta Cana.
+            {t.properties.subtitle}
           </motion.p>
         </div>
         
@@ -56,7 +57,7 @@ export default function PropertyPreview() {
             href="/properties"
             className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-600 to-ocean-500 text-white font-semibold text-lg rounded-lg hover:from-ocean-700 hover:to-ocean-600 transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
           >
-            View All Properties
+            {t.properties.viewAll}
             <svg 
               className="ml-2 w-5 h-5" 
               fill="none" 

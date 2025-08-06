@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaChartBar, FaCalculator, FaChartLine, FaShieldAlt, FaDollarSign, FaHome, FaGlobe, FaHandshake, FaClock, FaInfoCircle, FaGavel, FaPercent, FaCalendarAlt } from 'react-icons/fa';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const investmentBenefits = [
   {
@@ -173,6 +174,8 @@ const taxSavingsData = [
 ];
 
 export default function InvestmentPage() {
+  const { t } = useLanguage();
+  
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -185,7 +188,7 @@ export default function InvestmentPage() {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-5xl font-serif font-bold mb-6"
           >
-            Investment Opportunities
+            {t.investment.hero.title}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -193,7 +196,7 @@ export default function InvestmentPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8"
           >
-            Discover lucrative investment opportunities in one of the Caribbean&apos;s most desirable destinations
+            {t.investment.hero.subtitle}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -203,10 +206,10 @@ export default function InvestmentPage() {
           >
             <Link href="/contact" className="btn-primary-luxury-dark">
               <FaGavel className="mr-2" />
-              Tax Benefits
+              {t.investment.hero.ctaTaxBenefits}
             </Link>
             <Link href="/contact" className="btn-secondary-dark">
-              View Investment Plans
+              {t.investment.hero.ctaInvestmentPlans}
             </Link>
           </motion.div>
         </div>
@@ -223,10 +226,10 @@ export default function InvestmentPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
-              Why Invest in Ocean Paradise?
+              {t.investment.benefits.title}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Our luxury beachfront development offers exceptional investment potential with multiple income streams and strong capital appreciation
+              {t.investment.benefits.subtitle}
             </p>
           </motion.div>
 
@@ -269,10 +272,10 @@ export default function InvestmentPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
-              Investment Plans
+              {t.investment.plans.title}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Choose the investment plan that best fits your portfolio and financial goals
+              {t.investment.plans.subtitle}
             </p>
           </motion.div>
 
@@ -293,7 +296,7 @@ export default function InvestmentPage() {
                 </div>
                 <div className="p-6">
                   <div className="mb-6">
-                    <h4 className="font-semibold text-ocean-800 mb-3">Features Include:</h4>
+                    <h4 className="font-semibold text-ocean-800 mb-3">{t.investment.plans.featuresInclude}</h4>
                     <ul className="space-y-2">
                       {plan.features.map((feature, idx) => (
                         <li key={idx} className="flex items-center text-sm text-gray-600">
@@ -305,20 +308,20 @@ export default function InvestmentPage() {
                   </div>
                   <div className="space-y-3 mb-6">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Expected ROI:</span>
+                      <span className="text-gray-600">{t.investment.plans.expectedROILabel}</span>
                       <span className="font-semibold text-ocean-600">{plan.expectedROI}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Rental Income:</span>
+                      <span className="text-gray-600">{t.investment.plans.rentalIncomeLabel}</span>
                       <span className="font-semibold text-ocean-600">{plan.rentRange}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Ideal for:</span>
+                      <span className="text-gray-600">{t.investment.plans.idealForLabel}</span>
                       <span className="font-semibold text-gray-700">{plan.ideal}</span>
                     </div>
                   </div>
                   <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg w-full text-center block transition-colors duration-300">
-                    Learn More
+                    {t.investment.plans.learnMore}
                   </Link>
                 </div>
               </motion.div>
@@ -338,10 +341,10 @@ export default function InvestmentPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
-              CONFOTUR Tax Benefits
+              {t.investment.confotur.title}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Ocean Paradise may qualify for Dominican Republic Law 158-01 (CONFOTUR) tax incentives for tourism development projects. Consult with qualified legal and tax professionals for specific applicability and benefits.
+              {t.investment.confotur.subtitle}
             </p>
           </motion.div>
 
@@ -386,7 +389,7 @@ export default function InvestmentPage() {
             className="bg-gradient-to-br from-ocean-50 to-silver-50 p-8 rounded-lg shadow-lg"
           >
             <h3 className="text-2xl font-serif font-bold text-ocean-800 mb-6 text-center">
-              Potential Tax Benefits (Subject to Qualification)
+              {t.investment.confotur.taxSavings.title}
             </h3>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
@@ -395,17 +398,17 @@ export default function InvestmentPage() {
                   <h4 className="font-semibold text-ocean-800 mb-3">{tax.category}</h4>
                   <div className="space-y-2 mb-4">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Normal Rate:</span>
+                      <span className="text-gray-600">{t.investment.confotur.taxSavings.labels.normalRate}</span>
                       <span className="text-red-600 font-medium">{tax.normalRate}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">CONFOTUR Rate:</span>
+                      <span className="text-gray-600">{t.investment.confotur.taxSavings.labels.confoturRate}</span>
                       <span className="text-green-600 font-medium">{tax.confoturRate}</span>
                     </div>
                   </div>
                   <div className="border-t pt-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-700 font-medium">Estimated Savings:</span>
+                      <span className="text-gray-700 font-medium">{t.investment.confotur.taxSavings.labels.estimatedSavings}</span>
                       <span className="text-2xl font-bold text-blue-600">{tax.estimatedSavings}</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">{tax.description}</p>
@@ -415,18 +418,18 @@ export default function InvestmentPage() {
             </div>
 
             <div className="bg-blue-100 p-6 rounded-lg text-center">
-              <h4 className="text-xl font-bold text-blue-800 mb-2">Potential Total Savings</h4>
-              <div className="text-4xl font-bold text-blue-600 mb-2">TBD*</div>
-              <p className="text-blue-700 text-sm">Subject to CONFOTUR qualification</p>
+              <h4 className="text-xl font-bold text-blue-800 mb-2">{t.investment.confotur.taxSavings.totalSavings.title}</h4>
+              <div className="text-4xl font-bold text-blue-600 mb-2">{t.investment.confotur.taxSavings.totalSavings.amount}</div>
+              <p className="text-blue-700 text-sm">{t.investment.confotur.taxSavings.totalSavings.subtitle}</p>
               <p className="text-blue-600 text-xs mt-2">
-                *Savings dependent on project approval, property value, and individual tax situation
+                {t.investment.confotur.taxSavings.totalSavings.disclaimer}
               </p>
             </div>
 
             <div className="mt-8 text-center">
               <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center">
                 <FaInfoCircle className="mr-2" />
-                Get Detailed Tax Analysis
+                {t.investment.confotur.taxSavings.cta}
               </Link>
             </div>
           </motion.div>
@@ -444,10 +447,10 @@ export default function InvestmentPage() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-ocean-800">
-              Investment Process
+              {t.investment.process.title}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Our streamlined process makes investing in Ocean Paradise simple and secure
+              {t.investment.process.subtitle}
             </p>
           </motion.div>
 
@@ -492,18 +495,18 @@ export default function InvestmentPage() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6">
-              Start Your Investment Journey Today
+              {t.investment.cta.title}
             </h2>
             <p className="text-lg text-white/90 mb-8">
-              Join successful investors who have already discovered the potential of Ocean Paradise. Our expert team is ready to guide you through every step of the investment process.
+              {t.investment.cta.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 inline-flex items-center">
                 <FaHandshake className="mr-2" />
-                Schedule Consultation
+                {t.investment.cta.scheduleConsultation}
               </Link>
               <Link href="/contact" className="btn-secondary-dark">
-                Contact Us
+                {t.investment.cta.contactUs}
               </Link>
             </div>
           </motion.div>

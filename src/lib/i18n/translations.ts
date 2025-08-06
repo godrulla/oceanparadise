@@ -37,48 +37,48 @@ export const translations = {
     
     // About Section
     about: {
-      title: 'Where the Best Memories Begin',
-      intro: 'Ocean Paradise Beach Condos is a gated, resort-style beachfront development in Uvero Alto, Punta Cana - the premier Punta Cana Real Estate investment opportunity',
-      subtitle1: 'Welcome to Ocean Paradise, a visionary community in Uvero Alto, Punta Cana, where luxury Dominican Republic Real Estate, nature, and innovation intertwine to offer you a life experience like no other.',
-      subtitle2: 'Ocean Paradise is not just a residence - it\'s a daily invitation to live immersed in natural beauty.',
+      title: 'Where Families Create Memories for Generations',
+      intro: 'Ocean Paradise Beach Condos is a gated, resort-style beachfront community in Uvero Alto, Punta Cana - where families from around the world come to experience the best island in the world',
+      subtitle1: 'Welcome to Ocean Paradise, a visionary family community in Uvero Alto, Punta Cana, where Dominican hospitality, endless beaches, and luxury living create memories that last for generations.',
+      subtitle2: 'Ocean Paradise is more than a residence - it\'s where your family\'s island story begins, surrounded by miles of pristine beaches that stretch endlessly in both directions.',
       features: {
-        design: 'intelligent design meets fluidity and aesthetics',
-        views: 'spectacular ocean, pool, and tropical garden views',
-        paths: 'shaded pedestrian paths and recreation areas',
-        lifestyle: 'secure, comfortable, and modern lifestyle',
+        design: 'thoughtful design that brings families together in comfort and style',
+        views: 'breathtaking ocean views where endless beaches meet crystal-clear Caribbean waters',
+        paths: 'safe, welcoming pathways perfect for evening family strolls and morning adventures',
+        lifestyle: 'secure island lifestyle where children play freely and families bond naturally',
       },
-      pricing: 'Pre-construction starting from $147,500 • Golf cart reception service • Premium arrival experience',
+      pricing: 'Family legacy starting from $147,500 • Warm Dominican welcome with golf cart service • Where your island story begins',
       cta: {
-        properties: 'Explore Properties',
-        investment: 'Investment Guide',
+        properties: 'Discover Your Family\'s Paradise',
+        investment: 'Family Legacy Guide',
       },
     },
     
     // Location Section
     location: {
-      title: 'Prime Location in Uvero Alto Beach',
-      subtitle: 'Discover the perfect beachfront location in Punta Cana. Ocean Paradise is strategically positioned in Uvero Alto, offering pristine beaches, crystal-clear waters, and easy access to world-class amenities.',
+      title: 'Paradise Location in the Best Island in the World',
+      subtitle: 'Experience the magic of Dominican beaches that stretch endlessly in both directions. Ocean Paradise sits on Uvero Alto\'s pristine coastline, where families discover why the Dominican Republic is truly the best island in the world.',
       distance: 'Just 15 minutes from Punta Cana International Airport',
-      whyUvero: 'Why Uvero Alto?',
+      whyUvero: 'Why Choose Dominican Paradise?',
       benefits: {
         beaches: {
-          title: 'Pristine Beaches',
-          desc: 'Miles of untouched white sand beaches, perfect for private beach experiences',
+          title: 'Endless Beach Paradise',
+          desc: 'Miles of pristine white sand beaches extending infinitely - your family\'s private slice of the best island on Earth',
         },
         location: {
-          title: 'Exclusive Location',
-          desc: 'Away from crowds, surrounded by luxury resorts and championship golf courses',
+          title: 'Dominican Pride & Beauty',
+          desc: 'Surrounded by the natural splendor that makes our island home to the world\'s most beautiful beaches',
         },
         growth: {
-          title: 'Investment Growth',
-          desc: 'Rapidly developing area with strong appreciation potential for Uvero Alto Real Estate',
+          title: 'Island Investment Legacy',
+          desc: 'Prime location in the Caribbean\'s most stable and welcoming country, perfect for family investments',
         },
         access: {
-          title: 'Accessibility',
-          desc: '15 minutes to airport, 30 minutes to downtown Punta Cana',
+          title: 'Easy Island Access',
+          desc: 'Quick airport access means more time with family on your own piece of paradise',
         },
       },
-      cta: 'Explore the Area',
+      cta: 'Discover Your Island Home',
     },
     
     // Amenities Section
@@ -122,37 +122,254 @@ export const translations = {
       cta: 'Discover All Amenities',
     },
     
-    // Investment Section
-    investment: {
-      title: 'Invest in Dominican Republic Real Estate',
-      subtitle: 'Ocean Paradise offers a high-ROI vacation rental property investment opportunity in one of the Caribbean\'s fastest-growing markets',
-      benefits: {
-        roi: {
-          title: 'Guaranteed ROI',
-          desc: 'Up to 0.8% monthly returns on vacation rentals',
+    
+    // Legal Pages
+    legal: {
+      backToHome: 'Back to Home',
+      disclaimer: {
+        title: 'Disclaimer',
+        subtitle: 'Important information about Ocean Paradise Beach Condos',
+        content: {
+          section1: {
+            title: 'General Information',
+            text: 'The information provided on this website is for general informational purposes only. All property details, prices, specifications, and renderings are subject to change without notice and should be verified with our sales team.',
+          },
+          section2: {
+            title: 'Property Availability', 
+            text: 'Property availability and pricing are subject to change. All sales are subject to final contract terms and conditions. Ocean Paradise Beach Condos reserves the right to modify specifications, pricing, and availability at any time.',
+          },
+          section3: {
+            title: 'Investment Information',
+            text: 'Any investment returns, rental yields, or ROI projections mentioned are estimates based on current market conditions and are not guaranteed. Past performance does not guarantee future results.',
+          },
+          section4: {
+            title: 'Legal Compliance',
+            text: 'All sales and transactions are subject to Dominican Republic real estate laws and regulations. Buyers are encouraged to seek independent legal and financial advice.',
+          },
+          section5: {
+            title: 'INVESTMENT RISK WARNING',
+            text: 'All investment opportunities presented on this website involve risk and potential for loss. Past performance does not guarantee future results. Property values may go down as well as up.',
+            list: {
+              item1: 'Real estate investments are subject to market fluctuations',
+              item2: 'Rental income projections are estimates and not guaranteed',
+              item3: 'Construction completion dates are subject to change',
+              item4: 'Currency exchange rates may affect international investments',
+            },
+          },
+          section6: {
+            title: 'Construction and Development Disclaimer',
+            text1: 'Ocean Paradise is a pre-construction development project. All renderings, plans, specifications, and amenities are subject to change without notice. Actual construction may vary from promotional materials.',
+            text2: 'Completion dates are estimates and may be subject to delays due to weather, permitting, construction challenges, or other unforeseen circumstances.',
+          },
+          section7: {
+            title: 'Professional Disclaimer',
+            text1: 'The Site cannot and does not contain real estate advice. The real estate information is provided for general informational and educational purposes only and is not a substitute for professional advice.',
+            text2: 'We do not provide any kind of real estate advice. THE USE OR RELIANCE OF ANY INFORMATION CONTAINED ON THIS SITE IS SOLELY AT YOUR OWN RISK.',
+          },
+          section8: {
+            title: 'External Links Disclaimer',
+            text1: 'The Site may contain links to other websites or content belonging to third parties. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability, or completeness by us.',
+            text2: 'We do not warrant, endorse, guarantee, or assume responsibility for the accuracy or reliability of any information offered by third-party websites linked through the Site.',
+          },
         },
-        appreciation: {
-          title: 'Capital Appreciation',
-          desc: 'Uvero Alto property values growing 8-12% annually',
-        },
-        management: {
-          title: 'Property Management',
-          desc: 'Full-service rental management available',
-        },
-        financing: {
-          title: 'Flexible Financing',
-          desc: 'Developer financing with competitive terms',
+        contact: {
+          title: 'Contact Information',
+          text: 'If you have any questions about this Disclaimer, please contact us:',
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Phone: +1 (829) 552-0123',
+          address: 'Address: Uvero Alto, Punta Cana, Dominican Republic',
         },
       },
-      calculator: {
-        title: 'ROI Calculator',
-        investment: 'Investment Amount',
-        monthly: 'Monthly Return',
-        annual: 'Annual Return',
-        calculate: 'Calculate Returns',
+      privacy: {
+        title: 'Privacy Policy',
+        subtitle: 'How we collect, use, and protect your personal information',
+        lastUpdated: 'Last updated: August 2025',
+        content: {
+          intro: {
+            text1: 'Ocean Paradise ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, including any other media form, media channel, mobile website, or mobile application related or connected thereto (collectively, the "Site").',
+            text2: 'Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.',
+          },
+          section1: {
+            title: '1. Information We Collect',
+            text: 'We may collect information about you in a variety of ways. The information we may collect on the Site includes:',
+            personalData: {
+              title: 'Personal Data',
+              text: 'Personally identifiable information, such as your name, shipping address, email address, and telephone number, and demographic information, such as your age, gender, hometown, and interests, that you voluntarily give to us when you register with the Site or when you choose to participate in various activities related to the Site, such as online chat and message boards.',
+            },
+            derivativeData: {
+              title: 'Derivative Data',
+              text: 'Information our servers automatically collect when you access the Site, such as your IP address, your browser type, your operating system, your access times, and the pages you have viewed directly before and after accessing the Site.',
+            },
+            financialData: {
+              title: 'Financial Data',
+              text: 'Financial information, such as data related to your payment method (e.g., valid credit card number, card brand, expiration date) that we may collect when you purchase, order, return, exchange, or request information about our services from the Site.',
+            },
+          },
+          section2: {
+            title: '2. How We Use Your Information',
+            text: 'Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the Site to:',
+            list: [
+              'Create and manage your account',
+              'Process your transactions and send information about your transactions',
+              'Email you regarding your account or order',
+              'Fulfill and manage purchases, orders, payments, and other transactions related to the Site',
+              'Generate a personal profile about you to make your visit to the Site more personalized',
+              'Increase the efficiency and operation of the Site',
+              'Monitor and analyze usage and trends to improve your experience with the Site',
+              'Notify you of updates to the Site',
+              'Offer new products, services, mobile applications, and/or recommendations to you',
+              'Perform other business activities as needed',
+            ],
+          },
+          section3: {
+            title: '3. Disclosure of Your Information',
+            text: 'We may share information we have collected about you in certain situations. Your information may be disclosed as follows:',
+            byLaw: {
+              title: 'By Law or to Protect Rights',
+              text: 'If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, or safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.',
+            },
+            thirdParty: {
+              title: 'Third-Party Service Providers',
+              text: 'We may share your information with third parties that perform services for us or on our behalf, including payment processing, data analysis, email delivery, hosting services, customer service, and marketing assistance.',
+            },
+          },
+          section4: {
+            title: '4. Security of Your Information',
+            text: 'We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.',
+          },
+          section5: {
+            title: '5. Policy for Children',
+            text: 'We do not knowingly solicit information from or market to children under the age of 13. If you become aware of any data we have collected from children under age 13, please contact us using the contact information provided below.',
+          },
+          section6: {
+            title: '6. Changes to This Privacy Policy',
+            text: 'We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.',
+          },
+          section7: {
+            title: '7. Contact Us',
+            text: 'If you have questions or comments about this Privacy Policy, please contact us at:',
+          },
+        },
+        contact: {
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Phone: +1 (829) 552-0123',
+          address: 'Address: Uvero Alto, Punta Cana, Dominican Republic',
+        },
+      },
+      terms: {
+        title: 'Terms of Service',
+        subtitle: 'Terms and conditions for using our website and services',
+        lastUpdated: 'Last updated: August 2025',
+        content: {
+          intro: {
+            text1: 'Please read these Terms of Service ("Terms", "Terms of Service") carefully before using the Ocean Paradise website (the "Service") operated by Ocean Paradise ("us", "we", or "our").',
+            text2: 'Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.',
+            text3: 'By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.',
+          },
+          section1: {
+            title: 'Accounts',
+            text1: 'When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.',
+            text2: 'You are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.',
+            text3: 'You agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.',
+          },
+          section2: {
+            title: 'Intellectual Property',
+            text: 'The Service and its original content, features and functionality are and will remain the exclusive property of Ocean Paradise and its licensors.',
+          },
+          section3: {
+            title: 'Links To Other Web Sites',
+            text1: 'Our Service may contain links to third-party web sites or services that are not owned or controlled by Ocean Paradise.',
+            text2: 'Ocean Paradise has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Ocean Paradise shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.',
+            text3: 'We strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.',
+          },
+          section4: {
+            title: 'Termination',
+            text1: 'We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.',
+            text2: 'Upon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.',
+          },
+          section5: {
+            title: 'Governing Law',
+            text1: 'These Terms shall be governed and construed in accordance with the laws of Dominican Republic, without regard to its conflict of law provisions.',
+            text2: 'Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.',
+          },
+          section6: {
+            title: 'Changes',
+            text1: 'We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.',
+            text2: 'By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.',
+          },
+          section7: {
+            title: 'Contact Us',
+            text: 'If you have any questions about these Terms, please contact us at:',
+          },
+        },
+        contact: {
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Phone: +1 (829) 552-0123',
+          address: 'Address: Uvero Alto, Punta Cana, Dominican Republic',
+        },
+      },
+      notice: {
+        title: 'Legal Notice',
+        subtitle: 'Legal information and compliance details',
+        lastUpdated: 'Last updated: August 2025',
+        content: {
+          section1: {
+            title: 'Copyright Notice',
+            text1: 'Copyright © 2025 Ocean Paradise. All rights reserved.',
+            text2: 'All content and materials available on this website (the "Site"), including but not limited to text, graphics, website name, code, images, and logos are the intellectual property of Ocean Paradise, and are protected by applicable copyright and trademark law. Any inappropriate use, including but not limited to the reproduction, distribution, display or transmission of any content on this site is strictly prohibited, unless specifically authorized by Ocean Paradise.',
+          },
+          section2: {
+            title: 'Trademarks',
+            text: 'Ocean Paradise and its logo are trademarks of Ocean Paradise. Other product and company names mentioned on the Site may be trademarks of their respective owners.',
+          },
+          section3: {
+            title: 'Use of Website',
+            text1: 'This Site is provided "as is" and "as available" without any representations or warranties, express or implied. Ocean Paradise makes no representations or warranties in relation to this website or the information and materials provided on this website.',
+            text2: 'Without prejudice to the generality of the foregoing paragraph, Ocean Paradise does not warrant that:',
+            list: {
+              item1: 'this website will be constantly available, or available at all; or',
+              item2: 'the information on this website is complete, true, accurate or non-misleading.',
+            },
+            text3: 'Nothing on this website constitutes, or is meant to constitute, advice of any kind. If you require advice in relation to any legal, financial or medical matter you should consult an appropriate professional.',
+          },
+          section4: {
+            title: 'Limitations of Liability',
+            text1: 'Ocean Paradise will not be liable to you (whether under the law of contact, the law of torts or otherwise) in relation to the contents of, or use of, or otherwise in connection with, this website:',
+            list: {
+              item1: 'to the extent that the website is provided free-of-charge, for any direct loss;',
+              item2: 'for any indirect, special or consequential loss; or',
+              item3: 'for any business losses, loss of revenue, income, profits or anticipated savings, loss of contracts or business relationships, loss of reputation or goodwill, or loss or corruption of information or data.',
+            },
+            text2: 'These limitations of liability apply even if Ocean Paradise has been expressly advised of the potential loss.',
+          },
+          section5: {
+            title: 'Reasonableness',
+            text: 'By using this website, you agree that the exclusions and limitations of liability set out in this website disclaimer are reasonable. If you do not think they are reasonable, you must not use this website.',
+          },
+          section6: {
+            title: 'Other Parties',
+            text1: 'You accept that, as a limited liability entity, Ocean Paradise has an interest in limiting the personal liability of its officers and employees. You agree that you will not bring any claim personally against Ocean Paradise\'s officers or employees in respect of any losses you suffer in connection with the website.',
+            text2: 'Without prejudice to the foregoing paragraph, you agree that the limitations of warranties and liability set out in this website disclaimer will protect Ocean Paradise\'s officers, employees, agents, subsidiaries, successors, assigns and sub-contractors as well as Ocean Paradise.',
+          },
+          section7: {
+            title: 'Severability',
+            text: 'If any provision of this website disclaimer is, or is found to be, unenforceable under applicable law, that will not affect the enforceability of the other provisions of this website disclaimer.',
+          },
+        },
+        contact: {
+          title: 'Contact Information',
+          text: 'For any questions regarding this Legal Notice, please contact us:',
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Phone: +1 (829) 552-0123',
+          address: 'Address: Uvero Alto, Punta Cana, Dominican Republic',
+        },
       },
     },
-    
+
     // Contact Section
     contact: {
       title: 'Reserve Your Paradise Now',
@@ -238,26 +455,103 @@ export const translations = {
     // FAQ Section
     faq: {
       title: 'Frequently Asked Questions',
-      questions: {
-        howToBuy: {
-          q: 'How to buy a condo in Punta Cana',
-          a: 'Purchasing a condo in Punta Cana is straightforward for international buyers. Ocean Paradise offers developer financing with flexible payment plans. Contact our sales team to schedule a viewing and discuss financing options.',
-        },
-        isSafe: {
-          q: 'Is investing in Punta Cana safe?',
-          a: 'Yes, the Dominican Republic welcomes foreign investment in real estate. Punta Cana has a stable tourism economy, growing property values, and strong rental demand. Ocean Paradise offers title insurance and legal support throughout the purchase process.',
-        },
-        bestInvestment: {
-          q: 'Best condo investment in Uvero Alto 2025',
-          a: 'Ocean Paradise represents the premier investment opportunity in Uvero Alto for 2025. With pre-construction pricing, guaranteed rental returns, and professional property management, it offers the best combination of location, amenities, and ROI potential.',
-        },
+      subtitle: 'Everything you need to know about Dominican Republic real estate investment',
+      guide: {
+        title: 'Dominican Republic Real Estate Guide',
+        description: 'comprehensive answers about investing in Punta Cana',
+        expandAll: 'Expand All',
+        collapseAll: 'Collapse All',
       },
+      cta: {
+        title: 'Still Have Questions?',
+        subtitle: 'Our real estate experts are ready to help you navigate your Dominican Republic investment journey. Contact us for personalized advice and property recommendations.',
+        contact: 'Contact Our Experts',
+        browse: 'Browse Properties',
+      },
+      questions: [
+        {
+          id: 'foreign-ownership',
+          q: 'Can foreigners buy property in the Dominican Republic?',
+          a: '¡Absolutely! We welcome families from around the world with open arms. The Dominican Republic has always embraced international families - our Constitution guarantees the same property rights to foreign investors as Dominican citizens. There are no restrictions, just warm Dominican hospitality welcoming you home to the best island in the world.',
+        },
+        {
+          id: 'property-taxes',
+          q: 'What are the property taxes and fees when buying in Punta Cana?',
+          a: 'Property transfer tax is 3% of the declared value, plus legal fees (1-2%) and registration fees (0.5%). Annual property taxes are very low, typically 1% of the first $7,141 of assessed value, then 0.8% thereafter.',
+        },
+        {
+          id: 'confotur-benefits',
+          q: 'What are CONFOTUR tax benefits for tourism properties?',
+          a: 'CONFOTUR provides significant tax incentives for tourism-designated properties, including 15-year exemption from property taxes, construction material import duty exemptions, and income tax reductions for rental properties.',
+        },
+        {
+          id: 'buying-process',
+          q: 'What is the property buying process timeline in Dominican Republic?',
+          a: 'The typical process takes 30-60 days: 1) Property selection and offer, 2) Due diligence and title search (7-14 days), 3) Contract signing with deposit (10%), 4) Financing approval if needed, 5) Final closing and title transfer.',
+        },
+        {
+          id: 'financing-options',
+          q: 'Are mortgages available for foreign buyers in Punta Cana?',
+          a: 'Yes, several Dominican banks offer mortgages to foreigners with up to 70% financing. Developer financing is also available with flexible terms. Ocean Paradise offers in-house financing with competitive rates and payment plans.',
+        },
+        {
+          id: 'due-diligence',
+          q: 'What due diligence should I perform before buying Dominican real estate?',
+          a: 'Essential checks include: title verification, property tax status, construction permits, environmental clearances, HOA dues, and property boundaries. We recommend hiring a local attorney familiar with Dominican real estate law.',
+        },
+        {
+          id: 'rental-income',
+          q: 'What rental yields can I expect from Punta Cana properties?',
+          a: 'Punta Cana vacation rentals typically generate 8-12% annual returns. Ocean Paradise properties benefit from professional management, prime beachfront location, and year-round tourism demand, targeting 10-12% net yields.',
+        },
+        {
+          id: 'property-management',
+          q: 'How does property management work for foreign owners?',
+          a: 'Think of us as your extended Dominican family! Our property management team treats your home and your guests with the same care and warmth we show our own families. We handle everything - from welcoming your guests with genuine Dominican hospitality to maintaining your beachfront paradise. You can relax knowing your island home is in caring, trustworthy hands.',
+        },
+        {
+          id: 'construction-timeline',
+          q: 'What are the construction timelines for Ocean Paradise?',
+          a: 'Ocean Paradise construction follows a phased delivery schedule with completion expected in 24-30 months. Regular construction updates are provided, and buyers can monitor progress through our development portal.',
+        },
+        {
+          id: 'resale-market',
+          q: 'How strong is the resale market in Uvero Alto?',
+          a: 'Uvero Alto has excellent resale potential due to limited beachfront inventory, growing tourism infrastructure, and proximity to Punta Cana Airport. Properties typically appreciate 5-8% annually in this prime location.',
+        },
+        {
+          id: 'legal-requirements',
+          q: 'What legal documents are required for property purchase?',
+          a: 'Required documents include: passport, proof of income, bank statements, property title search, purchase agreement, power of attorney (if not present), and property insurance. All documents must be notarized.',
+        },
+        {
+          id: 'hoa-fees',
+          q: 'What are typical HOA fees and what do they cover?',
+          a: 'Ocean Paradise HOA fees cover beachfront maintenance, security, common areas, pools, landscaping, and property management. Fees are competitive and designed to preserve property values and owner experience.',
+        },
+        {
+          id: 'investment-safety',
+          q: 'How safe is real estate investment in Dominican Republic?',
+          a: 'The Dominican Republic is not just safe - it\'s a place where families from around the world have built lasting legacies for generations. Our stable democracy, growing economy, and welcoming culture create the perfect environment for your family\'s investment. With strong legal protections and a thriving tourism industry, your investment is protected by both law and the natural beauty that makes our island a permanent destination for families worldwide.',
+        },
+        {
+          id: 'currency-considerations',
+          q: 'Should I invest in USD or Dominican Pesos?',
+          a: 'Most luxury properties in Punta Cana are priced in USD, protecting against peso devaluation. Ocean Paradise contracts are in USD, and rental income is typically collected in USD from international tourists.',
+        },
+        {
+          id: 'exit-strategy',
+          q: 'What are my exit strategy options for Dominican real estate?',
+          a: 'Exit options include: resale to individual buyers, sale to developers for expansion, rental property management, or conversion to personal vacation home. The strong tourism market provides multiple exit pathways.',
+        },
+      ],
     },
     
     // Properties Page
     properties: {
       title: 'Luxury Beachfront Properties',
       subtitle: 'Discover our collection of 468 luxury beachfront condos in Uvero Alto. From studios to penthouses with ocean views, private beach access, and premium finishes.',
+      viewAll: 'View All Properties',
       search: {
         placeholder: 'Search properties by ID, block, type, or view...',
         noResults: 'No properties found matching your criteria',
@@ -1043,6 +1337,58 @@ export const translations = {
       followUs: 'Follow Us',
     },
     
+    // Investment Page
+    investment: {
+      hero: {
+        title: 'Investment Opportunities',
+        subtitle: 'Discover lucrative investment opportunities in one of the Caribbean\'s most desirable destinations',
+        ctaTaxBenefits: 'Tax Benefits',
+        ctaInvestmentPlans: 'View Investment Plans',
+      },
+      benefits: {
+        title: 'Why Invest in Ocean Paradise?',
+        subtitle: 'Our luxury beachfront development offers exceptional investment potential with multiple income streams and strong capital appreciation',
+      },
+      plans: {
+        title: 'Investment Plans',
+        subtitle: 'Choose the investment plan that best fits your portfolio and financial goals',
+        featuresInclude: 'Features Include:',
+        expectedROILabel: 'Expected ROI:',
+        rentalIncomeLabel: 'Rental Income:',
+        idealForLabel: 'Ideal for:',
+        learnMore: 'Learn More',
+      },
+      confotur: {
+        title: 'CONFOTUR Tax Benefits',
+        subtitle: 'Ocean Paradise may qualify for Dominican Republic Law 158-01 (CONFOTUR) tax incentives for tourism development projects. Consult with qualified legal and tax professionals for specific applicability and benefits.',
+        taxSavings: {
+          title: 'Potential Tax Benefits (Subject to Qualification)',
+          labels: {
+            normalRate: 'Normal Rate:',
+            confoturRate: 'CONFOTUR Rate:',
+            estimatedSavings: 'Estimated Savings:',
+          },
+          totalSavings: {
+            title: 'Potential Total Savings',
+            amount: 'TBD*',
+            subtitle: 'Subject to CONFOTUR qualification',
+            disclaimer: '*Savings dependent on project approval, property value, and individual tax situation',
+          },
+          cta: 'Get Detailed Tax Analysis',
+        },
+      },
+      process: {
+        title: 'Investment Process',
+        subtitle: 'Our streamlined process makes investing in Ocean Paradise simple and secure',
+      },
+      cta: {
+        title: 'Start Your Investment Journey Today',
+        subtitle: 'Join successful investors who have already discovered the potential of Ocean Paradise. Our expert team is ready to guide you through every step of the investment process.',
+        scheduleConsultation: 'Schedule Consultation',
+        contactUs: 'Contact Us',
+      },
+    },
+    
     footer: {
       description: 'Luxury beachfront living in the heart of Punta Cana, Dominican Republic. Experience unparalleled comfort and exclusive amenities.',
       quickLinks: 'Quick Links',
@@ -1058,6 +1404,8 @@ export const translations = {
         legalDescription: 'Copyright, trademarks, and legal information',
         disclaimer: 'Disclaimer',
         disclaimerDescription: 'Legal disclaimers and limitations of liability',
+        faq: 'FAQ',
+        faqDescription: 'Frequently asked questions about Ocean Paradise',
       },
     },
   },
@@ -1098,50 +1446,297 @@ export const translations = {
       scroll: 'Descubre Más',
     },
     
+    // Páginas Legales
+    legal: {
+      backToHome: 'Volver al Inicio',
+      disclaimer: {
+        title: 'Exención de Responsabilidad',
+        subtitle: 'Información importante sobre Ocean Paradise Beach Condos',
+        content: {
+          section1: {
+            title: 'Información General',
+            text: 'La información proporcionada en este sitio web es solo para fines informativos generales. Todos los detalles de propiedades, precios, especificaciones y renderizados están sujetos a cambios sin previo aviso y deben ser verificados con nuestro equipo de ventas.',
+          },
+          section2: {
+            title: 'Disponibilidad de Propiedades',
+            text: 'La disponibilidad y precios de propiedades están sujetos a cambios. Todas las ventas están sujetas a términos y condiciones finales del contrato. Ocean Paradise Beach Condos se reserva el derecho de modificar especificaciones, precios y disponibilidad en cualquier momento.',
+          },
+          section3: {
+            title: 'Información de Inversión',
+            text: 'Cualquier retorno de inversión, rendimiento de alquiler o proyecciones de ROI mencionadas son estimaciones basadas en condiciones actuales del mercado y no están garantizadas. El rendimiento pasado no garantiza resultados futuros.',
+          },
+          section4: {
+            title: 'Cumplimiento Legal',
+            text: 'Todas las ventas y transacciones están sujetas a las leyes y regulaciones de bienes raíces de República Dominicana. Se alienta a los compradores a buscar asesoramiento legal y financiero independiente.',
+          },
+          section5: {
+            title: 'ADVERTENCIA DE RIESGO DE INVERSIÓN',
+            text: 'Todas las oportunidades de inversión presentadas en este sitio web involucran riesgo y potencial de pérdida. El rendimiento pasado no garantiza resultados futuros. Los valores de las propiedades pueden bajar así como subir.',
+            list: {
+              item1: 'Las inversiones inmobiliarias están sujetas a fluctuaciones del mercado',
+              item2: 'Las proyecciones de ingresos por alquiler son estimaciones y no están garantizadas',
+              item3: 'Las fechas de finalización de construcción están sujetas a cambios',
+              item4: 'Los tipos de cambio de moneda pueden afectar las inversiones internacionales',
+            },
+          },
+          section6: {
+            title: 'Descargo de Responsabilidad de Construcción y Desarrollo',
+            text1: 'Ocean Paradise es un proyecto de desarrollo en pre-construcción. Todos los renders, planos, especificaciones y amenidades están sujetos a cambios sin previo aviso. La construcción real puede variar de los materiales promocionales.',
+            text2: 'Las fechas de finalización son estimaciones y pueden estar sujetas a retrasos debido al clima, permisos, desafíos de construcción u otras circunstancias imprevistas.',
+          },
+          section7: {
+            title: 'Descargo de Responsabilidad Profesional',
+            text1: 'El Sitio no puede y no contiene consejos inmobiliarios. La información inmobiliaria se proporciona solo con fines informativos y educativos generales y no es un sustituto del consejo profesional.',
+            text2: 'No proporcionamos ningún tipo de consejo inmobiliario. EL USO O LA DEPENDENCIA DE CUALQUIER INFORMACIÓN CONTENIDA EN ESTE SITIO ES ÚNICAMENTE BAJO SU PROPIO RIESGO.',
+          },
+          section8: {
+            title: 'Descargo de Responsabilidad de Enlaces Externos',
+            text1: 'El Sitio puede contener enlaces a otros sitios web o contenido perteneciente a terceros. Dichos enlaces externos no son investigados, monitoreados o verificados por nosotros en cuanto a precisión, adecuación, validez, confiabilidad, disponibilidad o integridad.',
+            text2: 'No garantizamos, respaldamos, garantizamos o asumimos responsabilidad por la precisión o confiabilidad de cualquier información ofrecida por sitios web de terceros vinculados a través del Sitio.',
+          },
+        },
+        contact: {
+          title: 'Información de Contacto',
+          text: 'Si tienes alguna pregunta sobre este Descargo de Responsabilidad, por favor contáctanos:',
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Teléfono: +1 (829) 552-0123',
+          address: 'Dirección: Uvero Alto, Punta Cana, República Dominicana',
+        },
+      },
+      privacy: {
+        title: 'Política de Privacidad',
+        subtitle: 'Cómo recopilamos, usamos y protegemos tu información personal',
+        lastUpdated: 'Última actualización: Agosto 2025',
+        content: {
+          intro: {
+            text1: 'Ocean Paradise ("nosotros," "nuestro," o "nos") está comprometido a proteger tu privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos tu información cuando visitas nuestro sitio web, incluyendo cualquier otra forma de medios, canal de medios, sitio web móvil o aplicación móvil relacionada o conectada (colectivamente, el "Sitio").',
+            text2: 'Por favor lee esta política de privacidad cuidadosamente. Si no estás de acuerdo con los términos de esta política de privacidad, por favor no accedas al sitio.',
+          },
+          section1: {
+            title: '1. Información que Recopilamos',
+            text: 'Podemos recopilar información sobre ti de varias maneras. La información que podemos recopilar en el Sitio incluye:',
+            personalData: {
+              title: 'Datos Personales',
+              text: 'Información de identificación personal, como tu nombre, dirección de envío, dirección de correo electrónico y número de teléfono, e información demográfica, como tu edad, género, ciudad natal e intereses, que nos proporcionas voluntariamente cuando te registras en el Sitio o cuando eliges participar en varias actividades relacionadas con el Sitio, como chat en línea y foros de mensajes.',
+            },
+            derivativeData: {
+              title: 'Datos Derivados',
+              text: 'Información que nuestros servidores recopilan automáticamente cuando accedes al Sitio, como tu dirección IP, tu tipo de navegador, tu sistema operativo, tus horarios de acceso y las páginas que has visto directamente antes y después de acceder al Sitio.',
+            },
+            financialData: {
+              title: 'Datos Financieros',
+              text: 'Información financiera, como datos relacionados con tu método de pago (ej., número de tarjeta de crédito válido, marca de tarjeta, fecha de vencimiento) que podemos recopilar cuando compras, ordenas, devuelves, intercambias o solicitas información sobre nuestros servicios desde el Sitio.',
+            },
+          },
+          section2: {
+            title: '2. Cómo Usamos Tu Información',
+            text: 'Tener información precisa sobre ti nos permite proporcionarte una experiencia fluida, eficiente y personalizada. Específicamente, podemos usar la información recopilada sobre ti a través del Sitio para:',
+            list: [
+              'Crear y administrar tu cuenta',
+              'Procesar tus transacciones y enviar información sobre tus transacciones',
+              'Enviarte correos electrónicos sobre tu cuenta o pedido',
+              'Cumplir y administrar compras, pedidos, pagos y otras transacciones relacionadas con el Sitio',
+              'Generar un perfil personal sobre ti para hacer tu visita al Sitio más personalizada',
+              'Aumentar la eficiencia y operación del Sitio',
+              'Monitorear y analizar el uso y tendencias para mejorar tu experiencia con el Sitio',
+              'Notificarte sobre actualizaciones del Sitio',
+              'Ofrecerte nuevos productos, servicios, aplicaciones móviles y/o recomendaciones',
+              'Realizar otras actividades comerciales según sea necesario',
+            ],
+          },
+          section3: {
+            title: '3. Divulgación de Tu Información',
+            text: 'Podemos compartir información que hemos recopilado sobre ti en ciertas situaciones. Tu información puede ser divulgada de la siguiente manera:',
+            byLaw: {
+              title: 'Por Ley o para Proteger Derechos',
+              text: 'Si creemos que la divulgación de información sobre ti es necesaria para responder a un proceso legal, para investigar o remediar posibles violaciones de nuestras políticas, o para proteger los derechos, propiedad o seguridad de otros, podemos compartir tu información según lo permitido o requerido por cualquier ley, regla o regulación aplicable.',
+            },
+            thirdParty: {
+              title: 'Proveedores de Servicios de Terceros',
+              text: 'Podemos compartir tu información con terceros que realizan servicios para nosotros o en nuestro nombre, incluyendo procesamiento de pagos, análisis de datos, entrega de correo electrónico, servicios de alojamiento, servicio al cliente y asistencia de marketing.',
+            },
+          },
+          section4: {
+            title: '4. Seguridad de Tu Información',
+            text: 'Utilizamos medidas de seguridad administrativas, técnicas y físicas para ayudar a proteger tu información personal. Aunque hemos tomado medidas razonables para asegurar la información personal que nos proporcionas, ten en cuenta que a pesar de nuestros esfuerzos, ninguna medida de seguridad es perfecta o impenetrable, y ningún método de transmisión de datos puede garantizarse contra cualquier intercepción u otro tipo de mal uso.',
+          },
+          section5: {
+            title: '5. Política para Niños',
+            text: 'No solicitamos información conscientemente de niños menores de 13 años ni comercializamos para ellos. Si te enteras de que hemos recopilado datos de niños menores de 13 años, por favor contáctanos usando la información de contacto proporcionada a continuación.',
+          },
+          section6: {
+            title: '6. Cambios a Esta Política de Privacidad',
+            text: 'Podemos actualizar nuestra Política de Privacidad de vez en cuando. Te notificaremos de cualquier cambio publicando la nueva Política de Privacidad en esta página. Se te aconseja revisar esta Política de Privacidad periódicamente para cualquier cambio. Los cambios a esta Política de Privacidad son efectivos cuando se publican en esta página.',
+          },
+          section7: {
+            title: '7. Contáctanos',
+            text: 'Si tienes preguntas o comentarios sobre esta Política de Privacidad, por favor contáctanos en:',
+          },
+        },
+        contact: {
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Teléfono: +1 (829) 552-0123',
+          address: 'Dirección: Uvero Alto, Punta Cana, República Dominicana',
+        },
+      },
+      terms: {
+        title: 'Términos de Servicio',
+        subtitle: 'Términos y condiciones para usar nuestro sitio web y servicios',
+        lastUpdated: 'Última actualización: Agosto 2025',
+        content: {
+          intro: {
+            text1: 'Por favor lee estos Términos de Servicio ("Términos", "Términos de Servicio") cuidadosamente antes de usar el sitio web de Ocean Paradise (el "Servicio") operado por Ocean Paradise ("nosotros", "nuestro", o "nos").',
+            text2: 'Tu acceso y uso del Servicio está condicionado a tu aceptación y cumplimiento de estos Términos. Estos Términos se aplican a todos los visitantes, usuarios y otros que accedan o usen el Servicio.',
+            text3: 'Al acceder o usar el Servicio aceptas estar sujeto a estos Términos. Si no estás de acuerdo con alguna parte de los términos, entonces no puedes acceder al Servicio.',
+          },
+          section1: {
+            title: 'Cuentas',
+            text1: 'Cuando crees una cuenta con nosotros, debes proporcionarnos información que sea precisa, completa y actual en todo momento. No hacerlo constituye una violación de los Términos, lo que puede resultar en la terminación inmediata de tu cuenta en nuestro Servicio.',
+            text2: 'Eres responsable de proteger la contraseña que usas para acceder al Servicio y de cualquier actividad o acción bajo tu contraseña, ya sea que tu contraseña esté con nuestro Servicio o un servicio de terceros.',
+            text3: 'Aceptas no divulgar tu contraseña a terceros. Debes notificarnos inmediatamente al tomar conocimiento de cualquier violación de seguridad o uso no autorizado de tu cuenta.',
+          },
+          section2: {
+            title: 'Propiedad Intelectual',
+            text: 'El Servicio y su contenido original, características y funcionalidad son y seguirán siendo propiedad exclusiva de Ocean Paradise y sus licenciantes.',
+          },
+          section3: {
+            title: 'Enlaces a Otros Sitios Web',
+            text1: 'Nuestro Servicio puede contener enlaces a sitios web o servicios de terceros que no son propiedad o están controlados por Ocean Paradise.',
+            text2: 'Ocean Paradise no tiene control sobre, y no asume responsabilidad por, el contenido, políticas de privacidad o prácticas de sitios web o servicios de terceros. Además, reconoces y aceptas que Ocean Paradise no será responsable, directa o indirectamente, por cualquier daño o pérdida causada o alegada de ser causada por o en conexión con el uso o dependencia de cualquier contenido, bienes o servicios disponibles en o a través de dichos sitios web o servicios.',
+            text3: 'Te recomendamos encarecidamente que leas los términos y condiciones y políticas de privacidad de cualquier sitio web o servicio de terceros que visites.',
+          },
+          section4: {
+            title: 'Terminación',
+            text1: 'Podemos terminar o suspender tu cuenta inmediatamente, sin previo aviso o responsabilidad, por cualquier razón, incluyendo sin limitación si violas los Términos.',
+            text2: 'Al terminar, tu derecho a usar el Servicio cesará inmediatamente. Si deseas terminar tu cuenta, puedes simplemente dejar de usar el Servicio.',
+          },
+          section5: {
+            title: 'Ley Aplicable',
+            text1: 'Estos Términos serán regidos e interpretados de acuerdo con las leyes de República Dominicana, sin tener en cuenta sus disposiciones de conflicto de leyes.',
+            text2: 'Nuestro fracaso en hacer cumplir cualquier derecho o disposición de estos Términos no se considerará una renuncia a esos derechos. Si alguna disposición de estos Términos es declarada inválida o inaplicable por un tribunal, las disposiciones restantes de estos Términos permanecerán en efecto. Estos Términos constituyen el acuerdo completo entre nosotros con respecto a nuestro Servicio, y reemplazan cualquier acuerdo previo que podríamos haber tenido entre nosotros con respecto al Servicio.',
+          },
+          section6: {
+            title: 'Cambios',
+            text1: 'Nos reservamos el derecho, a nuestra sola discreción, de modificar o reemplazar estos Términos en cualquier momento. Si una revisión es material trataremos de proporcionar al menos 30 días de aviso previo a que cualquier término nuevo entre en vigencia. Lo que constituye un cambio material será determinado a nuestra sola discreción.',
+            text2: 'Al continuar accediendo o usando nuestro Servicio después de que esas revisiones entren en vigencia, aceptas estar sujeto a los términos revisados. Si no aceptas los nuevos términos, por favor deja de usar el Servicio.',
+          },
+          section7: {
+            title: 'Contáctanos',
+            text: 'Si tienes alguna pregunta sobre estos Términos, por favor contáctanos en:',
+          },
+        },
+        contact: {
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Teléfono: +1 (829) 552-0123',
+          address: 'Dirección: Uvero Alto, Punta Cana, República Dominicana',
+        },
+      },
+      notice: {
+        title: 'Aviso Legal',
+        subtitle: 'Información legal y detalles de cumplimiento',
+        lastUpdated: 'Última actualización: Agosto 2025',
+        content: {
+          section1: {
+            title: 'Aviso de Derechos de Autor',
+            text1: 'Copyright © 2025 Ocean Paradise. Todos los derechos reservados.',
+            text2: 'Todo el contenido y materiales disponibles en este sitio web (el "Sitio"), incluyendo pero no limitado a texto, gráficos, nombre del sitio web, código, imágenes y logotipos son propiedad intelectual de Ocean Paradise, y están protegidos por la ley de derechos de autor y marcas registradas aplicable. Cualquier uso inapropiado, incluyendo pero no limitado a la reproducción, distribución, exhibición o transmisión de cualquier contenido en este sitio está estrictamente prohibido, a menos que esté específicamente autorizado por Ocean Paradise.',
+          },
+          section2: {
+            title: 'Marcas Registradas',
+            text: 'Ocean Paradise y su logotipo son marcas registradas de Ocean Paradise. Otros nombres de productos y empresas mencionados en el Sitio pueden ser marcas registradas de sus respectivos propietarios.',
+          },
+          section3: {
+            title: 'Uso del Sitio Web',
+            text1: 'Este Sitio se proporciona "tal como está" y "según disponibilidad" sin ninguna representación o garantía, expresa o implícita. Ocean Paradise no hace representaciones o garantías en relación con este sitio web o la información y materiales proporcionados en este sitio web.',
+            text2: 'Sin perjuicio de la generalidad del párrafo anterior, Ocean Paradise no garantiza que:',
+            list: {
+              item1: 'este sitio web estará constantemente disponible, o disponible en absoluto; o',
+              item2: 'la información en este sitio web es completa, verdadera, precisa o no engañosa.',
+            },
+            text3: 'Nada en este sitio web constituye, o pretende constituir, consejo de ningún tipo. Si requieres consejo en relación con cualquier asunto legal, financiero o médico, debes consultar a un profesional apropiado.',
+          },
+          section4: {
+            title: 'Limitaciones de Responsabilidad',
+            text1: 'Ocean Paradise no será responsable ante ti (ya sea bajo la ley de contacto, la ley de agravios o de otra manera) en relación con el contenido de, o uso de, o de otra manera en conexión con, este sitio web:',
+            list: {
+              item1: 'en la medida en que el sitio web se proporcione de forma gratuita, por cualquier pérdida directa;',
+              item2: 'por cualquier pérdida indirecta, especial o consecuente; o',
+              item3: 'por cualquier pérdida comercial, pérdida de ingresos, ingresos, ganancias o ahorros anticipados, pérdida de contratos o relaciones comerciales, pérdida de reputación o buena voluntad, o pérdida o corrupción de información o datos.',
+            },
+            text2: 'Estas limitaciones de responsabilidad se aplican incluso si Ocean Paradise ha sido expresamente informado de la pérdida potencial.',
+          },
+          section5: {
+            title: 'Razonabilidad',
+            text: 'Al usar este sitio web, aceptas que las exclusiones y limitaciones de responsabilidad establecidas en este descargo de responsabilidad del sitio web son razonables. Si no crees que son razonables, no debes usar este sitio web.',
+          },
+          section6: {
+            title: 'Otras Partes',
+            text1: 'Aceptas que, como entidad de responsabilidad limitada, Ocean Paradise tiene interés en limitar la responsabilidad personal de sus funcionarios y empleados. Aceptas que no presentarás ninguna reclamación personalmente contra los funcionarios o empleados de Ocean Paradise con respecto a cualquier pérdida que sufras en conexión con el sitio web.',
+            text2: 'Sin perjuicio del párrafo anterior, aceptas que las limitaciones de garantías y responsabilidad establecidas en este descargo de responsabilidad del sitio web protegerán a los funcionarios, empleados, agentes, subsidiarias, sucesores, cesionarios y subcontratistas de Ocean Paradise, así como a Ocean Paradise.',
+          },
+          section7: {
+            title: 'Divisibilidad',
+            text: 'Si alguna disposición de este descargo de responsabilidad del sitio web es, o se encuentra que es, inaplicable bajo la ley aplicable, eso no afectará la aplicabilidad de las otras disposiciones de este descargo de responsabilidad del sitio web.',
+          },
+        },
+        contact: {
+          title: 'Información de Contacto',
+          text: 'Para cualquier pregunta sobre este Aviso Legal, por favor contáctanos:',
+          company: 'Ocean Paradise',
+          email: 'Email: info@oceanparadiserd.com',
+          phone: 'Teléfono: +1 (829) 552-0123',
+          address: 'Dirección: Uvero Alto, Punta Cana, República Dominicana',
+        },
+      },
+    },
+    
     // Sección Acerca de
     about: {
-      title: 'Donde Comienzan los Mejores Recuerdos',
-      intro: 'Ocean Paradise Beach Condos es un desarrollo cerrado estilo resort frente al mar en Uvero Alto, Punta Cana - la principal oportunidad de inversión en Bienes Raíces Punta Cana',
-      subtitle1: 'Bienvenido a Ocean Paradise, una comunidad visionaria en Uvero Alto, Punta Cana, donde los Bienes Raíces República Dominicana de lujo, la naturaleza y la innovación se entrelazan para ofrecerte una experiencia de vida sin igual.',
-      subtitle2: 'Ocean Paradise no es solo una residencia - es una invitación diaria a vivir inmerso en la belleza natural.',
+      title: 'Donde las Familias Crean Recuerdos para Toda la Vida',
+      intro: 'Ocean Paradise Beach Condos es una comunidad familiar frente al mar en Uvero Alto, Punta Cana - donde familias de todo el mundo vienen a vivir en la mejor isla del mundo',
+      subtitle1: 'Bienvenido a Ocean Paradise, una comunidad familiar visionaria en Uvero Alto, Punta Cana, donde la hospitalidad dominicana, playas infinitas, y vida de lujo crean recuerdos que duran generaciones.',
+      subtitle2: 'Ocean Paradise es más que una residencia - es donde comienza la historia de tu familia en la isla, rodeada de kilómetros de playas vírgenes que se extienden infinitamente en ambas direcciones.',
       features: {
-        design: 'diseño inteligente se encuentra con fluidez y estética',
-        views: 'espectaculares vistas al océano, piscina y jardines tropicales',
-        paths: 'senderos peatonales sombreados y áreas de recreación',
-        lifestyle: 'estilo de vida seguro, cómodo y moderno',
+        design: 'diseño pensado para unir familias en comodidad y estilo',
+        views: 'vistas impresionantes al océano donde playas infinitas se encuentran con aguas cristalinas del Caribe',
+        paths: 'senderos seguros y acogedores perfectos para paseos familiares vespertinos y aventuras matutinas',
+        lifestyle: 'estilo de vida isleño seguro donde los niños juegan libremente y las familias se conectan naturalmente',
       },
-      pricing: 'Pre-construcción desde $147,500 • Servicio de recepción en carrito de golf • Experiencia de llegada premium',
+      pricing: 'Legado familiar desde $147,500 • Cálida bienvenida dominicana con servicio en carrito de golf • Donde comienza tu historia en la isla',
       cta: {
-        properties: 'Explorar Propiedades',
-        investment: 'Guía de Inversión',
+        properties: 'Descubre el Paraíso de tu Familia',
+        investment: 'Guía de Legado Familiar',
       },
     },
     
     // Sección Ubicación
     location: {
-      title: 'Ubicación Premium en Playa Uvero Alto',
-      subtitle: 'Descubre la perfecta ubicación frente al mar en Punta Cana. Ocean Paradise está estratégicamente posicionado en Uvero Alto, ofreciendo playas vírgenes, aguas cristalinas y fácil acceso a amenidades de clase mundial.',
+      title: 'Ubicación Paradisíaca en la Mejor Isla del Mundo',
+      subtitle: 'Vive la magia de las playas dominicanas que se extienden infinitamente en ambas direcciones. Ocean Paradise está ubicado en la costa prístina de Uvero Alto, donde las familias descubren por qué República Dominicana es verdaderamente la mejor isla del mundo.',
       distance: 'A solo 15 minutos del Aeropuerto Internacional de Punta Cana',
-      whyUvero: '¿Por qué Uvero Alto?',
+      whyUvero: '¿Por qué Elegir el Paraíso Dominicano?',
       benefits: {
         beaches: {
-          title: 'Playas Vírgenes',
-          desc: 'Kilómetros de playas de arena blanca intactas, perfectas para experiencias de playa privada',
+          title: 'Paraíso de Playas Infinitas',
+          desc: 'Kilómetros de playas vírgenes de arena blanca que se extienden infinitamente - el pedacito privado de la mejor isla de la Tierra para tu familia',
         },
         location: {
-          title: 'Ubicación Exclusiva',
-          desc: 'Lejos de las multitudes, rodeado de resorts de lujo y campos de golf de campeonato',
+          title: 'Orgullo y Belleza Dominicana',
+          desc: 'Rodeado del esplendor natural que hace de nuestra isla el hogar de las playas más hermosas del mundo',
         },
         growth: {
-          title: 'Crecimiento de Inversión',
-          desc: 'Área en rápido desarrollo con fuerte potencial de apreciación para Bienes Raíces Uvero Alto',
+          title: 'Legado de Inversión Isleña',
+          desc: 'Ubicación privilegiada en el país más estable y acogedor del Caribe, perfecto para inversiones familiares',
         },
         access: {
-          title: 'Accesibilidad',
-          desc: '15 minutos al aeropuerto, 30 minutos al centro de Punta Cana',
+          title: 'Fácil Acceso a la Isla',
+          desc: 'Acceso rápido al aeropuerto significa más tiempo en familia en tu propio pedacito de paraíso',
         },
       },
-      cta: 'Explorar el Área',
+      cta: 'Descubre tu Hogar Isleño',
     },
     
     // Sección Amenidades
@@ -1185,36 +1780,6 @@ export const translations = {
       cta: 'Descubrir Todas las Amenidades',
     },
     
-    // Sección Inversión
-    investment: {
-      title: 'Invierte en Bienes Raíces de República Dominicana',
-      subtitle: 'Ocean Paradise ofrece una oportunidad de inversión en propiedades vacacionales de alto ROI en uno de los mercados de más rápido crecimiento del Caribe',
-      benefits: {
-        roi: {
-          title: 'ROI Garantizado',
-          desc: 'Hasta 0.8% de retornos mensuales en alquileres vacacionales',
-        },
-        appreciation: {
-          title: 'Apreciación de Capital',
-          desc: 'Los valores de propiedades en Uvero Alto crecen 8-12% anualmente',
-        },
-        management: {
-          title: 'Administración de Propiedades',
-          desc: 'Servicio completo de administración de alquileres disponible',
-        },
-        financing: {
-          title: 'Financiamiento Flexible',
-          desc: 'Financiamiento del desarrollador con términos competitivos',
-        },
-      },
-      calculator: {
-        title: 'Calculadora de ROI',
-        investment: 'Monto de Inversión',
-        monthly: 'Retorno Mensual',
-        annual: 'Retorno Anual',
-        calculate: 'Calcular Retornos',
-      },
-    },
     
     // Sección Contacto
     contact: {
@@ -1288,7 +1853,7 @@ export const translations = {
         dr: 'RD',
         us: 'EEUU',
         whatsapp: 'WhatsApp',
-        email: 'ventas@oceanparadiserd.com',
+        email: 'sales@oceanparadiserd.com',
       },
       hours: {
         title: 'Horario',
@@ -1301,26 +1866,103 @@ export const translations = {
     // Sección FAQ
     faq: {
       title: 'Preguntas Frecuentes',
-      questions: {
-        howToBuy: {
-          q: 'Cómo comprar un condominio en Punta Cana',
-          a: 'Comprar un condominio en Punta Cana es sencillo para compradores internacionales. Ocean Paradise ofrece financiamiento del desarrollador con planes de pago flexibles. Contacta a nuestro equipo de ventas para programar una visita y discutir opciones de financiamiento.',
-        },
-        isSafe: {
-          q: '¿Es seguro invertir en República Dominicana?',
-          a: 'Sí, la República Dominicana da la bienvenida a la inversión extranjera en bienes raíces. Punta Cana tiene una economía turística estable, valores de propiedades en crecimiento y fuerte demanda de alquiler. Ocean Paradise ofrece seguro de título y apoyo legal durante todo el proceso de compra.',
-        },
-        bestInvestment: {
-          q: 'Mejores proyectos en Uvero Alto 2025',
-          a: 'Ocean Paradise representa la principal oportunidad de inversión en Uvero Alto para 2025. Con precios de pre-construcción, retornos de alquiler garantizados y administración profesional de propiedades, ofrece la mejor combinación de ubicación, amenidades y potencial de ROI.',
-        },
+      subtitle: 'Todo lo que necesitas saber sobre inversión inmobiliaria en República Dominicana',
+      guide: {
+        title: 'Guía de Propiedades en República Dominicana',
+        description: 'respuestas completas sobre invertir en Punta Cana',
+        expandAll: 'Expandir Todo',
+        collapseAll: 'Contraer Todo',
       },
+      cta: {
+        title: '¿Todavía Tienes Preguntas?',
+        subtitle: 'Nuestros expertos en bienes raíces están listos para ayudarte a navegar tu jornada de inversión en República Dominicana. Contáctanos para consejos personalizados y recomendaciones de propiedades.',
+        contact: 'Contacta Nuestros Expertos',
+        browse: 'Explorar Propiedades',
+      },
+      questions: [
+        {
+          id: 'foreign-ownership',
+          q: '¿Pueden los extranjeros comprar propiedades en República Dominicana?',
+          a: '¡Por supuesto! Recibimos a familias de todo el mundo con los brazos abiertos. República Dominicana siempre ha abrazado a las familias internacionales - nuestra Constitución garantiza los mismos derechos de propiedad a inversionistas extranjeros que a los ciudadanos dominicanos. No hay restricciones, solo la cálida hospitalidad dominicana dándote la bienvenida a casa en la mejor isla del mundo.',
+        },
+        {
+          id: 'property-taxes',
+          q: '¿Cuáles son los impuestos y tarifas al comprar en Punta Cana?',
+          a: 'El impuesto de transferencia es 3% del valor declarado, más honorarios legales (1-2%) y tarifas de registro (0.5%). Los impuestos anuales son muy bajos, típicamente 1% de los primeros $7,141 del valor tasado, luego 0.8%.',
+        },
+        {
+          id: 'confotur-benefits',
+          q: '¿Qué beneficios fiscales ofrece CONFOTUR para propiedades turísticas?',
+          a: 'CONFOTUR proporciona incentivos fiscales significativos para propiedades turísticas, incluyendo exención de 15 años del impuesto sobre la propiedad, exenciones de aranceles de importación de materiales de construcción, y reducciones del impuesto sobre la renta para propiedades de alquiler.',
+        },
+        {
+          id: 'buying-process',
+          q: '¿Cuál es el cronograma del proceso de compra en República Dominicana?',
+          a: 'El proceso típico toma 30-60 días: 1) Selección de propiedad y oferta, 2) Diligencia debida y búsqueda de título (7-14 días), 3) Firma de contrato con depósito (10%), 4) Aprobación de financiamiento si es necesario, 5) Cierre final y transferencia de título.',
+        },
+        {
+          id: 'financing-options',
+          q: '¿Hay hipotecas disponibles para compradores extranjeros en Punta Cana?',
+          a: 'Sí, varios bancos dominicanos ofrecen hipotecas a extranjeros con hasta 70% de financiamiento. También está disponible el financiamiento del desarrollador con términos flexibles. Ocean Paradise ofrece financiamiento interno con tasas competitivas y planes de pago.',
+        },
+        {
+          id: 'due-diligence',
+          q: '¿Qué diligencia debida debo realizar antes de comprar bienes raíces dominicanos?',
+          a: 'Verificaciones esenciales incluyen: verificación de título, estado de impuestos sobre la propiedad, permisos de construcción, autorizaciones ambientales, cuotas de HOA, y límites de propiedad. Recomendamos contratar un abogado local familiarizado con la ley inmobiliaria dominicana.',
+        },
+        {
+          id: 'rental-income',
+          q: '¿Qué rendimientos de alquiler puedo esperar de propiedades en Punta Cana?',
+          a: 'Los alquileres vacacionales en Punta Cana típicamente generan retornos anuales del 8-12%. Las propiedades de Ocean Paradise se benefician de administración profesional, ubicación privilegiada frente al mar, y demanda turística durante todo el año, apuntando a rendimientos netos del 10-12%.',
+        },
+        {
+          id: 'property-management',
+          q: '¿Cómo funciona la administración de propiedades para propietarios extranjeros?',
+          a: '¡Piensa en nosotros como tu familia dominicana extendida! Nuestro equipo de administración trata tu hogar y tus huéspedes con el mismo cariño y calidez que mostramos a nuestras propias familias. Nos encargamos de todo - desde recibir a tus huéspedes con genuina hospitalidad dominicana hasta mantener tu paraíso frente al mar. Puedes relajarte sabiendo que tu hogar isleño está en manos cariñosas y confiables.',
+        },
+        {
+          id: 'construction-timeline',
+          q: '¿Cuáles son los cronogramas de construcción para Ocean Paradise?',
+          a: 'La construcción de Ocean Paradise sigue un cronograma de entrega por fases con finalización esperada en 24-30 meses. Se proporcionan actualizaciones regulares de construcción, y los compradores pueden monitorear el progreso a través de nuestro portal de desarrollo.',
+        },
+        {
+          id: 'resale-market',
+          q: '¿Qué tan fuerte es el mercado de reventa en Uvero Alto?',
+          a: 'Uvero Alto tiene excelente potencial de reventa debido al inventario limitado frente al mar, creciente infraestructura turística, y proximidad al Aeropuerto de Punta Cana. Las propiedades típicamente se aprecian 5-8% anualmente en esta ubicación privilegiada.',
+        },
+        {
+          id: 'legal-requirements',
+          q: '¿Qué documentos legales se requieren para la compra de propiedad?',
+          a: 'Documentos requeridos incluyen: pasaporte, comprobante de ingresos, estados de cuenta bancarios, búsqueda de título de propiedad, contrato de compra, poder notarial (si no está presente), y seguro de propiedad. Todos los documentos deben estar notarizados.',
+        },
+        {
+          id: 'hoa-fees',
+          q: '¿Cuáles son las tarifas típicas de HOA y qué cubren?',
+          a: 'Las tarifas de HOA de Ocean Paradise cubren mantenimiento de playa, seguridad, áreas comunes, piscinas, paisajismo, y administración de propiedades. Las tarifas son competitivas y están diseñadas para preservar los valores de propiedad y la experiencia del propietario.',
+        },
+        {
+          id: 'investment-safety',
+          q: '¿Qué tan segura es la inversión inmobiliaria en República Dominicana?',
+          a: 'República Dominicana no es solo segura - es un lugar donde familias de todo el mundo han construido legados duraderos por generaciones. Nuestra democracia estable, economía creciente, y cultura acogedora crean el ambiente perfecto para la inversión de tu familia. Con sólidas protecciones legales y una industria turística próspera, tu inversión está protegida tanto por la ley como por la belleza natural que hace de nuestra isla un destino permanente para familias de todo el mundo.',
+        },
+        {
+          id: 'currency-considerations',
+          q: '¿Debo invertir en USD o Pesos Dominicanos?',
+          a: 'La mayoría de las propiedades de lujo en Punta Cana tienen precios en USD, protegiendo contra la devaluación del peso. Los contratos de Ocean Paradise están en USD, y los ingresos por alquiler típicamente se cobran en USD de turistas internacionales.',
+        },
+        {
+          id: 'exit-strategy',
+          q: '¿Cuáles son mis opciones de estrategia de salida para bienes raíces dominicanos?',
+          a: 'Las opciones de salida incluyen: reventa a compradores individuales, venta a desarrolladores para expansión, administración de propiedades de alquiler, o conversión a casa de vacaciones personal. El fuerte mercado turístico proporciona múltiples vías de salida.',
+        },
+      ],
     },
     
     // Página de Propiedades
     properties: {
       title: 'Propiedades de Lujo Frente al Mar',
       subtitle: 'Descubre nuestra colección de 468 condominios de lujo frente al mar en Uvero Alto. Desde estudios hasta penthouses con vista al océano, acceso privado a la playa y acabados premium.',
+      viewAll: 'Ver Todas las Propiedades',
       search: {
         placeholder: 'Buscar propiedades por ID, edificio, tipo o vista...',
         noResults: 'No se encontraron propiedades que coincidan con tus criterios',
@@ -2106,6 +2748,58 @@ export const translations = {
       followUs: 'Síguenos',
     },
     
+    // Página de Inversión
+    investment: {
+      hero: {
+        title: 'Oportunidades de Inversión',
+        subtitle: 'Descubre oportunidades de inversión lucrativas en uno de los destinos más deseables del Caribe',
+        ctaTaxBenefits: 'Beneficios Fiscales',
+        ctaInvestmentPlans: 'Ver Planes de Inversión',
+      },
+      benefits: {
+        title: '¿Por qué Invertir en Ocean Paradise?',
+        subtitle: 'Nuestro desarrollo de lujo frente al mar ofrece un potencial de inversión excepcional con múltiples fuentes de ingresos y una fuerte apreciación del capital',
+      },
+      plans: {
+        title: 'Planes de Inversión',
+        subtitle: 'Elige el plan de inversión que mejor se adapte a tu portafolio y objetivos financieros',
+        featuresInclude: 'Características Incluidas:',
+        expectedROILabel: 'ROI Esperado:',
+        rentalIncomeLabel: 'Ingresos de Alquiler:',
+        idealForLabel: 'Ideal para:',
+        learnMore: 'Saber Más',
+      },
+      confotur: {
+        title: 'Beneficios Fiscales CONFOTUR',
+        subtitle: 'Ocean Paradise puede calificar para los incentivos fiscales de la Ley 158-01 (CONFOTUR) de República Dominicana para proyectos de desarrollo turístico. Consulte con profesionales legales y fiscales calificados para conocer la aplicabilidad específica y los beneficios.',
+        taxSavings: {
+          title: 'Beneficios Fiscales Potenciales (Sujeto a Calificación)',
+          labels: {
+            normalRate: 'Tasa Normal:',
+            confoturRate: 'Tasa CONFOTUR:',
+            estimatedSavings: 'Ahorro Estimado:',
+          },
+          totalSavings: {
+            title: 'Ahorro Total Potencial',
+            amount: 'Por Determinar*',
+            subtitle: 'Sujeto a calificación CONFOTUR',
+            disclaimer: '*Ahorros dependientes de aprobación del proyecto, valor de la propiedad y situación fiscal individual',
+          },
+          cta: 'Obtener Análisis Fiscal Detallado',
+        },
+      },
+      process: {
+        title: 'Proceso de Inversión',
+        subtitle: 'Nuestro proceso simplificado hace que invertir en Ocean Paradise sea simple y seguro',
+      },
+      cta: {
+        title: 'Comienza tu Viaje de Inversión Hoy',
+        subtitle: 'Únete a inversionistas exitosos que ya han descubierto el potencial de Ocean Paradise. Nuestro equipo de expertos está listo para guiarte a través de cada paso del proceso de inversión.',
+        scheduleConsultation: 'Programar Consulta',
+        contactUs: 'Contáctanos',
+      },
+    },
+    
     footer: {
       description: 'Vida de lujo frente al mar en el corazón de Punta Cana, República Dominicana. Experimenta comodidad sin igual y amenidades exclusivas.',
       quickLinks: 'Enlaces Rápidos',
@@ -2121,6 +2815,8 @@ export const translations = {
         legalDescription: 'Derechos de autor, marcas registradas e información legal',
         disclaimer: 'Descargo de Responsabilidad',
         disclaimerDescription: 'Descargos legales y limitaciones de responsabilidad',
+        faq: 'Preguntas Frecuentes',
+        faqDescription: 'Preguntas frecuentes sobre Ocean Paradise',
       },
     },
   },
