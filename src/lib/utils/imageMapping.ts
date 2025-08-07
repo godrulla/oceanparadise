@@ -43,17 +43,17 @@ const BUILDING_IMAGES: Record<string, string[]> = {
     '/images/buildings/building-a/1_1-sunny-day-copy-copy-copy-copy.jpg',
     '/images/buildings/building-a/1_3-morning-on-vacation.jpg',
     '/images/buildings/building-a/a-1_1-sunny-day-copy-2.jpg',
-    '/images/buildings/building-a/oc_1-sunny-day-copy-2.png',
-    '/images/buildings/building-a/oc_36-imagen.png',
-    '/images/buildings/building-a/ocean_1-sunny-day-copy-2.png'
+    '/images/buildings/building-a/oc_1-sunny-day-copy-2.jpg',
+    '/images/buildings/building-a/oc_36-imagen.jpg',
+    '/images/buildings/building-a/ocean_1-sunny-day-copy-2.jpg'
   ],
   'b': [
     '/images/buildings/building-b/building-b.png', // Main building reference
     '/images/buildings/building-b/1_2-cloudy-day.jpg',
     '/images/buildings/building-b/1_3-morning-on-vacation-copy.jpg',
     '/images/buildings/building-b/15_37-imagen.jpg',
-    '/images/buildings/building-b/oc_37-imagen.png',
-    '/images/buildings/building-b/oc_38-imagen.png'
+    '/images/buildings/building-b/oc_37-imagen.jpg',
+    '/images/buildings/building-b/oc_38-imagen.jpg'
   ],
   'c': ['/images/buildings/building-c/building-c.png'],
   'd': ['/images/buildings/building-d/building-d.png'],
@@ -206,15 +206,15 @@ export const getViewSpecificImages = (view: Property['view']): string[] => {
       images.push(
         '/images/beach-views/9.jpg',
         '/images/beach-views/9-copia.jpg',
-        '/images/beach-views/ocean_1-sunny-day-copy.png'
+        '/images/beach-views/ocean_1-sunny-day-copy.jpg'
       );
       break;
     case 'pool':
       images.push(
-        '/images/amenities/pool/ocean_23-imagen.png',
-        '/images/amenities/pool/oc_23-imagen.png',
-        '/images/amenities/pool/oc_24-imagen.png',
-        '/images/amenities/pool/oc_35-imagen.png'
+        '/images/amenities/pool/ocean_23-imagen.jpg',
+        '/images/amenities/pool/oc_23-imagen.jpg',
+        '/images/amenities/pool/oc_24-imagen.jpg',
+        '/images/amenities/pool/oc_35-imagen.jpg'
       );
       break;
     case 'garden':
@@ -239,7 +239,7 @@ export const getContextualImages = (property: Property): string[] => {
   images.push(
     '/images/aerial-views/a-1_1-sunny-day-copy-copy-copy-copy.jpg',
     '/images/aerial-views/v_1-sunny-day-copy-copy.jpg',
-    '/images/aerial-views/ocean_10-photo.png'
+    '/images/aerial-views/ocean_10-photo.jpg'
   );
   
   // Add beachfront context images
@@ -257,8 +257,8 @@ export const getAmenityPreviewImages = (): string[] => {
   return [
     '/images/amenities/restaurant/exterior/restaurant-outdoor.jpg',
     '/images/amenities/gym/10_56-imagen.jpg',
-    '/images/amenities/pool/ocean_23-imagen.png',
-    '/images/amenities/sports/teniscourt.png'
+    '/images/amenities/pool/ocean_23-imagen.jpg',
+    '/images/amenities/sports/teniscourt.jpg'
   ];
 };
 
@@ -270,7 +270,7 @@ export const getAdditionalGalleryImages = (property: Property, count: number): s
     '/images/hero-render.jpg',
     '/images/pool-aerial.jpg',
     '/images/aerial-views/buildnobg.png',
-    '/images/aerial-views/ocean_24-imagen.png',
+    '/images/aerial-views/ocean_24-imagen.jpg',
     '/images/beach-views/17.jpg',
     '/images/beach-views/4_35-imagen.jpg'
   ];

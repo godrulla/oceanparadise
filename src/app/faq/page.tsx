@@ -1,6 +1,6 @@
 'use client';
 
-import { Metadata } from 'next';
+import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaArrowLeft, FaChevronDown, FaChevronUp } from 'react-icons/fa';

@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     siteName: "Ocean Paradise Beach Condos",
     images: [
       {
-        url: "/hero-poster.jpg",
+        url: "/newhero-poster.jpg",
         width: 1200,
         height: 630,
         alt: "Ocean Paradise Uvero Alto Condominios frente al mar",
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
     description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$137,500",
-    images: ["/hero-poster.jpg"],
+    images: ["/newhero-poster.jpg"],
     creator: "@oceanparadise",
     site: "@oceanparadise",
   },

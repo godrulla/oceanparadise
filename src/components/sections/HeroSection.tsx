@@ -1,31 +1,19 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
+import LazyVideo from '@/components/ui/LazyVideo';
 
 interface HeroSectionProps {
   posterSrc?: string;
 }
 
 export default function HeroSection({ 
-  posterSrc = '/hero-poster.jpg'
+  posterSrc = '/newhero-poster.jpg'
 }: HeroSectionProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const { t } = useLanguage();
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   return (
     <section 
@@ -34,21 +22,21 @@ export default function HeroSection({
       role="banner"
       aria-label="Ocean Paradise Hero Section"
     >
-      {/* Hero Video Background - Always visible */}
+      {/* Hero Video Background - Optimized with Lazy Loading */}
       <div className="absolute inset-0 z-0">
-        <video
-          ref={videoRef}
+        <LazyVideo
+          src="/newhero-hq.mp4"
+          mobileSrc="/newhero-mobile.mp4"
+          poster={posterSrc}
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          poster={posterSrc}
           className="absolute inset-0 w-full h-full object-cover"
-          src={isMobile ? "/hero-optimized-720p.mp4" : "/hero-optimized-1080p.mp4"}
         >
           Your browser does not support the video tag.
-        </video>
+        </LazyVideo>
         
         {/* Gradient Overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
