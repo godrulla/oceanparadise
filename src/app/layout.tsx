@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
     template: "%s | Ocean Paradise Beach Condos"
   },
-  description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$137,500",
+  description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
   metadataBase: new URL('https://oceanparadise.do'),
   keywords: [
     // Critical target keywords
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
-    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$137,500",
+    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
     url: "https://oceanparadise.do",
     siteName: "Ocean Paradise Beach Condos",
     images: [
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
-    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$137,500",
+    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
     images: ["/newhero-poster.jpg"],
     creator: "@oceanparadise",
     site: "@oceanparadise",

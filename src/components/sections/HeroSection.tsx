@@ -25,14 +25,14 @@ export default function HeroSection({
       {/* Hero Video Background - Optimized with Lazy Loading */}
       <div className="absolute inset-0 z-0">
         <LazyVideo
-          src="/newhero-hq.mp4"
+          src="/newhero-optimized.mp4"
           mobileSrc="/newhero-mobile.mp4"
           poster={posterSrc}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover"
         >
           Your browser does not support the video tag.

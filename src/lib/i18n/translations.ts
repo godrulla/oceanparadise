@@ -21,7 +21,7 @@ export const translations = {
     hero: {
       title: 'Ocean Paradise Beach Condos',
       subtitle: 'Luxury Beachfront Condos in Punta Cana - Pre-Construction',
-      tagline: 'Invest in Dominican Republic real estate starting at US$137,500',
+      tagline: 'Invest in Dominican Republic real estate starting at US$147,000',
       badge: 'Pre-Construction Investment Opportunity',
       cta: {
         exploreProperties: 'Explore Properties',
@@ -1432,7 +1432,7 @@ export const translations = {
     hero: {
       title: 'Ocean Paradise Beach Condos',
       subtitle: 'Condominios de Lujo Frente al Mar en Punta Cana - Pre-construcción',
-      tagline: 'Invierte en bienes raíces de República Dominicana desde US$137,500',
+      tagline: 'Invierte en bienes raíces de República Dominicana desde US$147,000',
       badge: 'Oportunidad de Inversión en Pre-construcción',
       cta: {
         exploreProperties: 'Explorar Propiedades',

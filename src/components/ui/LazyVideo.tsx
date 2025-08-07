@@ -26,20 +26,23 @@ export default function LazyVideo({
   muted = true,
   loop = false,
   playsInline = true,
-  preload: _preload = 'none',
+  preload = 'none',
   onLoadStart,
   onCanPlay,
   children
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isIntersecting, setIsIntersecting] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
 
   // Detect mobile device
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
+      const mobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      setIsMobile(mobile);
     };
     
     checkMobile();
@@ -81,38 +84,110 @@ export default function LazyVideo({
 
   const handleCanPlay = useCallback(() => {
     setIsLoaded(true);
+    setVideoError(false);
     onCanPlay?.();
     
     // Auto-play when video is ready and should autoplay
     if (autoPlay && videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay blocked, that's fine
-      });
+      // Force play with more aggressive retry for mobile
+      const playVideo = async () => {
+        try {
+          await videoRef.current?.play();
+        } catch {
+          // Autoplay blocked - try again after a short delay for mobile
+          setTimeout(() => {
+            videoRef.current?.play().catch(() => {
+              // Still blocked, user interaction required
+            });
+          }, 100);
+        }
+      };
+      playVideo();
     }
   }, [autoPlay, onCanPlay]);
+
+  // Handle video errors
+  const handleError = useCallback(() => {
+    setVideoError(true);
+    setIsLoaded(true); // Show poster on error
+  }, []);
 
   // Determine video source
   const videoSrc = isMobile && mobileSrc ? mobileSrc : src;
 
+  // Handle video source changes and force autoplay
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isIntersecting || !autoPlay) return;
+
+    // When video source is set and we want autoplay
+    const handleLoadedData = () => {
+      if (autoPlay) {
+        video.play().catch(() => {
+          // Autoplay blocked, that's fine
+        });
+      }
+    };
+
+    // Mobile fallback: try to play on first user interaction
+    const handleTouchStart = () => {
+      if (autoPlay && video.paused) {
+        video.play().catch(() => {
+          // Still blocked
+        });
+      }
+    };
+
+    video.addEventListener('loadeddata', handleLoadedData);
+    if (isMobile) {
+      document.addEventListener('touchstart', handleTouchStart, { once: true });
+    }
+    
+    return () => {
+      video.removeEventListener('loadeddata', handleLoadedData);
+      if (isMobile) {
+        document.removeEventListener('touchstart', handleTouchStart);
+      }
+    };
+  }, [videoSrc, isIntersecting, autoPlay, isMobile]);
+
   return (
-    <video
-      ref={videoRef}
-      className={className}
-      autoPlay={false} // We handle autoplay manually
-      muted={muted}
-      loop={loop}
-      playsInline={playsInline}
-      preload={isIntersecting ? 'metadata' : 'none'}
-      poster={poster}
-      src={isIntersecting ? videoSrc : undefined}
-      onLoadStart={handleLoadStart}
-      onCanPlay={handleCanPlay}
-      style={{
-        opacity: isLoaded ? 1 : 0,
-        transition: 'opacity 0.3s ease-in-out',
-      }}
-    >
-      {children}
-    </video>
+    <div ref={containerRef} className="relative w-full h-full">
+      {/* Poster Image - Always visible as fallback */}
+      <img
+        src={poster}
+        alt="Video poster"
+        className={`${className} absolute inset-0 w-full h-full object-cover`}
+        style={{
+          opacity: (!isLoaded || videoError) ? 1 : 0,
+          transition: 'opacity 0.5s ease-in-out',
+        }}
+      />
+      
+      {/* Video Element */}
+      {!videoError && (
+        <video
+          ref={videoRef}
+          className={className}
+          autoPlay={false} // We handle autoplay manually
+          muted={muted}
+          loop={loop}
+          playsInline={playsInline}
+          preload={isIntersecting ? 'auto' : 'none'} // Changed to 'auto' for better loading
+          poster={poster}
+          src={isIntersecting ? videoSrc : undefined}
+          onLoadStart={handleLoadStart}
+          onCanPlay={handleCanPlay}
+          onError={handleError}
+          {...(isMobile && { 'webkit-playsinline': 'true' })} // iOS Safari compatibility
+          style={{
+            opacity: isLoaded && !videoError ? 1 : 0,
+            transition: 'opacity 0.5s ease-in-out',
+          }}
+        >
+          {children}
+        </video>
+      )}
+    </div>
   );
 }
