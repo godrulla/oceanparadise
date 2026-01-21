@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import ImageCarousel from '@/components/ui/ImageCarousel';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 

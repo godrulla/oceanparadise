@@ -36,10 +36,6 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
     return t.properties.propertyTypes[type] || type;
   };
 
-  const getStatusLabel = (available: boolean) => {
-    return available ? t.properties.card.available : t.properties.card.sold;
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}

@@ -7,7 +7,9 @@ import Image from 'next/image';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const getNavigation = (t: any) => [
+type TranslationObject = typeof import('@/lib/i18n/translations').translations.en;
+
+const getNavigation = (t: TranslationObject) => [
   { name: t.nav.home, href: '/' },
   { name: t.nav.properties, href: '/properties' },
   { name: t.nav.masterplan, href: '/masterplan' },

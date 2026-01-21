@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { FaBuilding, FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand, FaChevronLeft, FaChevronRight, FaAward, FaLeaf, FaSolarPanel } from 'react-icons/fa';
+import { FaSwimmingPool, FaUmbrellaBeach, FaTree, FaParking, FaShoppingBag, FaUtensils, FaTimes, FaExpand, FaChevronLeft, FaChevronRight, FaAward, FaLeaf, FaSolarPanel } from 'react-icons/fa';
 import InteractiveMasterplan from '../../components/masterplan/InteractiveMasterplan';
 import propertiesData from '@/lib/data/properties.json';
 
@@ -112,14 +112,6 @@ export default function MasterplanPage() {
     animate: { opacity: 1, y: 0 }
   };
 
-  const stagger = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -127,12 +119,6 @@ export default function MasterplanPage() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(price);
-  };
-
-  const getAvailabilityColor = (rate: number) => {
-    if (rate >= 70) return 'text-green-600 bg-green-100';
-    if (rate >= 40) return 'text-yellow-600 bg-yellow-100';
-    return 'text-red-600 bg-red-100';
   };
 
   // Carousel navigation functions

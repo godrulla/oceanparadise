@@ -1,12 +1,12 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Suspense, memo } from 'react';
+import { Suspense } from 'react';
 import Image from 'next/image';
 import HeroSection from "../components/sections/HeroSection";
 import PropertyPreview from "../components/sections/PropertyPreview";
 import Link from "next/link";
-import { FaUmbrellaBeach, FaWater, FaFutbol, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone } from 'react-icons/fa';
+import { FaUmbrellaBeach, FaWater, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useContactForm } from '../hooks/useContactForm';
 import { useLazySection } from '../hooks/useLazyLoad';

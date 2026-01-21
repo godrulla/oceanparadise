@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { allProperties } from '@/lib/data/properties';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -152,6 +152,13 @@ export default function PropertySearch({
     setSuggestions(filtered);
   }, [searchQuery, allSuggestions]);
 
+  // Define handleSuggestionClick before useEffect that uses it
+  const handleSuggestionClick = useCallback((suggestion: SearchSuggestion) => {
+    onSearchChange(suggestion.label);
+    setIsOpen(false);
+    setHighlightedIndex(-1);
+  }, [onSearchChange]);
+
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -160,7 +167,7 @@ export default function PropertySearch({
       switch (e.key) {
         case 'ArrowDown':
           e.preventDefault();
-          setHighlightedIndex(prev => 
+          setHighlightedIndex(prev =>
             prev < suggestions.length - 1 ? prev + 1 : prev
           );
           break;
@@ -183,7 +190,7 @@ export default function PropertySearch({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, suggestions, highlightedIndex]);
+  }, [isOpen, suggestions, highlightedIndex, handleSuggestionClick]);
 
   // Scroll highlighted suggestion into view
   useEffect(() => {
@@ -199,12 +206,6 @@ export default function PropertySearch({
     const value = e.target.value;
     onSearchChange(value);
     setIsOpen(value.length > 0);
-    setHighlightedIndex(-1);
-  };
-
-  const handleSuggestionClick = (suggestion: SearchSuggestion) => {
-    onSearchChange(suggestion.label);
-    setIsOpen(false);
     setHighlightedIndex(-1);
   };
 
@@ -280,7 +281,7 @@ export default function PropertySearch({
                   '3rd floor',
                   'Block A',
                   'Studio'
-                ].map((example, index) => (
+                ].map((example) => (
                   <div
                     key={example}
                     onClick={() => {

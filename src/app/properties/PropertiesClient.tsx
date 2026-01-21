@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaFilter, FaSearch, FaChevronLeft, FaChevronRight, FaSort } from 'react-icons/fa';
+import { FaFilter, FaChevronLeft, FaChevronRight, FaSort } from 'react-icons/fa';
 import { useState, useEffect, useMemo, Suspense, memo, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { allProperties } from '@/lib/data/properties';

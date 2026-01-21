@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaChartBar, FaCalculator, FaChartLine, FaShieldAlt, FaDollarSign, FaHome, FaGlobe, FaHandshake, FaClock, FaInfoCircle, FaGavel, FaPercent, FaCalendarAlt } from 'react-icons/fa';
+import { FaChartBar, FaChartLine, FaShieldAlt, FaDollarSign, FaHome, FaGlobe, FaHandshake, FaClock, FaInfoCircle, FaGavel, FaPercent, FaCalendarAlt } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const investmentBenefits = [

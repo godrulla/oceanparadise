@@ -4,20 +4,14 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
-import { 
-  FaPhone, 
-  FaEnvelope, 
-  FaMapMarkerAlt, 
+import {
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
   FaClock,
   FaWhatsapp,
   FaCheckCircle,
-  FaExclamationTriangle,
-  FaCalendarAlt,
-  FaArrowRight,
-  FaEye,
-  FaHome,
-  FaBuilding
+  FaExclamationTriangle
 } from 'react-icons/fa';
 import MapComponent from '@/components/ui/MapComponent';
 import { useLanguage } from '@/contexts/LanguageContext';

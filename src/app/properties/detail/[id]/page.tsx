@@ -16,7 +16,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 // View label utility function - now using translations in component
 
 // Enhanced property descriptions using translations
-const getEnhancedDescription = (property: Property, t: any): string => {
+type TranslationObject = typeof import('@/lib/i18n/translations').translations.en;
+
+const getEnhancedDescription = (property: Property, t: TranslationObject): string => {
   const viewDescription = (t.properties.viewTypes[property.view] || property.view).toLowerCase();
   const bathroomPlural = property.bathrooms > 1 ? 's' : '';
   const propertyTypeFormatted = property.type.replace('-', ' ');
