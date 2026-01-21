@@ -55,3 +55,10 @@ next-env.d.ts
 
 # OS
 Thumbs.db
+
+# Backup files
+public/property_inventory_backup_*.csv
+image-backup/
+
+# Test coverage
+.nyc_output/
