@@ -3,8 +3,9 @@ import { Inter, Poppins, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "../components/layout/Header";
 import Footer from "../components/Footer";
+import ErrorBoundary from "../components/ErrorBoundary";
 import Script from "next/script";
-import { siteConfig, generateStructuredData } from "@/lib/seo";
+import { generateStructuredData } from "@/lib/seo";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 const inter = Inter({
@@ -189,9 +190,11 @@ export default function RootLayout({
       <body className="min-h-screen overflow-x-hidden font-sans bg-luxury-white dark:bg-midnight-50 text-gray-900 dark:text-dark-ocean-800 transition-colors duration-300">
         <LanguageProvider>
           <Header />
-          <main>
-            {children}
-          </main>
+          <ErrorBoundary>
+            <main>
+              {children}
+            </main>
+          </ErrorBoundary>
           <Footer />
         </LanguageProvider>
       </body>
