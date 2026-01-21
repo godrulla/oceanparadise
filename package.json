@@ -7,6 +7,7 @@
     "build": "npm run build:properties && next build",
     "build:properties": "node scripts/buildPropertiesFromCSV.js",
     "build:properties:old": "node scripts/buildProperties.js",
+    "update:inventory": "python3 scripts/updateInventoryFromPDF.py",
     "optimize:video": "./scripts/optimizeVideo.sh",
     "optimize:video:advanced": "./scripts/optimizeVideoAdvanced.sh",
     "start": "next start",
