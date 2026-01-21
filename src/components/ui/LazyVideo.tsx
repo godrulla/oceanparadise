@@ -26,7 +26,7 @@ export default function LazyVideo({
   muted = true,
   loop = false,
   playsInline = true,
-  preload = 'none',
+  preload,
   onLoadStart,
   onCanPlay,
   children
@@ -173,7 +173,7 @@ export default function LazyVideo({
           muted={muted}
           loop={loop}
           playsInline={playsInline}
-          preload={isIntersecting ? 'auto' : 'none'} // Changed to 'auto' for better loading
+          preload={preload || (isIntersecting ? 'auto' : 'none')}
           poster={poster}
           src={isIntersecting ? videoSrc : undefined}
           onLoadStart={handleLoadStart}

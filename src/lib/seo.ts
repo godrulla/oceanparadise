@@ -312,7 +312,7 @@ export function generateStructuredData(type: 'RealEstateListing' | 'Organization
         logo: `${siteConfig.url}/logo.png`,
         contactPoint: {
           '@type': 'ContactPoint',
-          telephone: '+1-809-XXX-XXXX',
+          telephone: '+1-809-860-0000',
           contactType: 'sales',
           availableLanguage: ['English', 'Spanish']
         },
