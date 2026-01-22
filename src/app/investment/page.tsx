@@ -47,7 +47,7 @@ const investmentBenefits = [
 const investmentPlans = [
   {
     title: 'Starter Investment',
-    priceRange: '$147,000 - $220,000',
+    priceRange: '$162,000 - $220,000',
     type: '1-Bedroom Apartment',
     features: [
       'Ocean or Garden View',

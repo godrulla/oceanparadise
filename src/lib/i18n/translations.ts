@@ -21,7 +21,7 @@ export const translations = {
     hero: {
       title: 'Ocean Paradise Beach Condos',
       subtitle: 'Luxury Beachfront Condos in Punta Cana - Pre-Construction',
-      tagline: 'Invest in Dominican Republic real estate starting at US$147,000',
+      tagline: 'Invest in Dominican Republic real estate starting at US$162,000',
       badge: 'Pre-Construction Investment Opportunity',
       cta: {
         exploreProperties: 'Explore Properties',
@@ -47,7 +47,7 @@ export const translations = {
         paths: 'safe, welcoming pathways perfect for evening family strolls and morning adventures',
         lifestyle: 'secure island lifestyle where children play freely and families bond naturally',
       },
-      pricing: 'Family legacy starting from $147,500 • Warm Dominican welcome with golf cart service • Where your island story begins',
+      pricing: 'Family legacy starting from $162,000 • Warm Dominican welcome with golf cart service • Where your island story begins',
       cta: {
         properties: 'Discover Your Family\'s Paradise',
         investment: 'Family Legacy Guide',
@@ -789,7 +789,7 @@ export const translations = {
         },
         stats: {
           startingPrice: {
-            amount: '$147.5K',
+            amount: '$162K',
             label: 'Starting From',
           },
           airport: {
@@ -843,7 +843,7 @@ export const translations = {
       section4: {
         title: 'Your Caribbean Investment Legacy',
         subtitle: 'Investment Legacy',
-        description: 'Secure your piece of paradise with pre-construction pricing starting from $147,500. Ocean Paradise represents more than luxury real estate—it\'s a carefully curated lifestyle and investment opportunity in the heart of the Caribbean.',
+        description: 'Secure your piece of paradise with pre-construction pricing starting from $162,000. Ocean Paradise represents more than luxury real estate—it\'s a carefully curated lifestyle and investment opportunity in the heart of the Caribbean.',
         preConstruction: {
           title: 'Pre-Construction Advantages',
           roi: {
@@ -1432,7 +1432,7 @@ export const translations = {
     hero: {
       title: 'Ocean Paradise Beach Condos',
       subtitle: 'Condominios de Lujo Frente al Mar en Punta Cana - Pre-construcción',
-      tagline: 'Invierte en bienes raíces de República Dominicana desde US$147,000',
+      tagline: 'Invierte en bienes raíces de República Dominicana desde US$162,000',
       badge: 'Oportunidad de Inversión en Pre-construcción',
       cta: {
         exploreProperties: 'Explorar Propiedades',
@@ -1705,7 +1705,7 @@ export const translations = {
         paths: 'senderos seguros y acogedores perfectos para paseos familiares vespertinos y aventuras matutinas',
         lifestyle: 'estilo de vida isleño seguro donde los niños juegan libremente y las familias se conectan naturalmente',
       },
-      pricing: 'Legado familiar desde $147,500 • Cálida bienvenida dominicana con servicio en carrito de golf • Donde comienza tu historia en la isla',
+      pricing: 'Legado familiar desde $162,000 • Cálida bienvenida dominicana con servicio en carrito de golf • Donde comienza tu historia en la isla',
       cta: {
         properties: 'Descubre el Paraíso de tu Familia',
         investment: 'Guía de Legado Familiar',
@@ -2200,7 +2200,7 @@ export const translations = {
         },
         stats: {
           startingPrice: {
-            amount: '$147.5K',
+            amount: '$162K',
             label: 'Desde',
           },
           airport: {
@@ -2254,7 +2254,7 @@ export const translations = {
       section4: {
         title: 'Tu Legado de Inversión Caribeña',
         subtitle: 'Legado de Inversión',
-        description: 'Asegura tu pedazo de paraíso con precios de pre-construcción desde $147,500. Ocean Paradise representa más que Bienes Raíces República Dominicana de lujo—es un estilo de vida cuidadosamente curado y una oportunidad de inversión en el corazón del Caribe.',
+        description: 'Asegura tu pedazo de paraíso con precios de pre-construcción desde $162,000. Ocean Paradise representa más que Bienes Raíces República Dominicana de lujo—es un estilo de vida cuidadosamente curado y una oportunidad de inversión en el corazón del Caribe.',
         preConstruction: {
           title: 'Ventajas de Pre-Construcción',
           roi: {
