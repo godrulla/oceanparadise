@@ -13,6 +13,7 @@ const getNavigation = (t: TranslationObject) => [
   { name: t.nav.home, href: '/' },
   { name: t.nav.properties, href: '/properties' },
   { name: t.nav.masterplan, href: '/masterplan' },
+  { name: t.nav.virtualTours, href: '/virtual-tours' },
   { name: t.nav.amenities, href: '/amenities' },
   { name: t.nav.location, href: '/location' },
   { name: t.nav.about, href: '/about' },

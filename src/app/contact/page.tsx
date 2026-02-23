@@ -153,13 +153,41 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
     setSubmitStatus('idle');
 
     try {
-      // Simulate form submission delay
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Handle specific error cases
+        if (response.status === 429) {
+          throw new Error('Too many requests. Please try again in an hour.');
+        } else if (response.status === 400 && data.details) {
+          // Validation errors from server
+          const serverErrors: Partial<Record<keyof ContactFormData, string>> = {};
+          data.details.forEach((detail: { field: string; message: string }) => {
+            const field = detail.field as keyof ContactFormData;
+            serverErrors[field] = detail.message;
+          });
+          setErrors(serverErrors);
+          throw new Error('Please check the form for errors.');
+        } else {
+          throw new Error(data.error || 'Failed to send message. Please try again.');
+        }
+      }
+
       setSubmitStatus('success');
       setFormData(initialFormData);
       setShowAdditionalFields(false);
-    } catch {
+    } catch (error) {
       setSubmitStatus('error');
+      console.error('Form submission error:', error);
+      // Error message will be shown in the UI
     } finally {
       setIsSubmitting(false);
     }

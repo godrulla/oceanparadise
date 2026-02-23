@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaBed, FaBath, FaRuler, FaMapMarkerAlt, FaHeart, FaShare, FaEye, FaArrowLeft, FaPhone, FaWhatsapp, FaEnvelope, FaBuilding, FaParking } from 'react-icons/fa';
+import { FaBed, FaBath, FaRuler, FaMapMarkerAlt, FaHeart, FaShare, FaEye, FaArrowLeft, FaPhone, FaWhatsapp, FaEnvelope, FaBuilding, FaParking, FaTimes } from 'react-icons/fa';
 import { useParams } from 'next/navigation';
 import { getPropertyById, getRelatedProperties, formatPrice, Property, calculateMonthlyRent, calculateAnnualROI, formatROI } from '@/lib/data/properties';
 import PropertyCard from '@/components/ui/PropertyCard';

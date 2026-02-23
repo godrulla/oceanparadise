@@ -11,8 +11,9 @@ export const translations = {
       contact: 'Contact',
       language: 'Language',
       masterplan: 'Masterplan',
+      virtualTours: '3D Tours',
     },
-    
+
     header: {
       bookVisit: 'Book Visit',
     },
@@ -1422,8 +1423,9 @@ export const translations = {
       contact: 'Contacto',
       language: 'Idioma',
       masterplan: 'Plan Maestro',
+      virtualTours: 'Tours 3D',
     },
-    
+
     header: {
       bookVisit: 'Reservar Visita',
     },

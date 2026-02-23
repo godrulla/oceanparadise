@@ -5,123 +5,125 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaBed, FaBath, FaRuler, FaMapMarkerAlt, FaEye, FaHeart, FaArrowLeft, FaFilter } from 'react-icons/fa';
 import { useParams } from 'next/navigation';
+import { useMemo } from 'react';
+import allProperties from '@/lib/data/properties.json';
+import type { Property } from '@/lib/data/properties';
 
-// Mock data for different property categories
-const getCategoryData = (category: string) => {
-  const categories = {
-    apartments: {
-      title: 'Luxury Apartments',
-      description: 'Modern 1 & 2 bedroom apartments with stunning ocean and garden views',
-      hero: '/aerialview.jpg',
-      properties: [
-        {
-          id: 1,
-          title: 'Ocean View Apartment A-201',
-          price: '$245,000',
-          bedrooms: 2,
-          bathrooms: 2,
-          size: '850 sq ft',
-          floor: '2nd Floor',
-          view: 'Ocean View',
-          image: '/aerialview.jpg',
-          status: 'Available',
-          monthlyRent: '$2,200',
-          roi: '9.5%'
-        },
-        {
-          id: 2,
-          title: 'Garden View Apartment B-105',
-          price: '$195,000',
-          bedrooms: 1,
-          bathrooms: 1,
-          size: '650 sq ft',
-          floor: '1st Floor',
-          view: 'Garden View',
-          image: '/beachview.jpg',
-          status: 'Available',
-          monthlyRent: '$1,800',
-          roi: '8.2%'
-        },
-        {
-          id: 4,
-          title: 'Beachfront Apartment C-401',
-          price: '$320,000',
-          bedrooms: 2,
-          bathrooms: 2,
-          size: '1,100 sq ft',
-          floor: '4th Floor',
-          view: 'Direct Ocean',
-          image: '/Beachfront.jpg',
-          status: 'Available',
-          monthlyRent: '$2,800',
-          roi: '10.1%'
-        }
-      ]
-    },
-    penthouses: {
-      title: 'Exclusive Penthouses',
-      description: 'Luxurious penthouses with private terraces and panoramic views',
-      hero: '/images/pool-aerial.jpg',
-      properties: [
-        {
-          id: 3,
-          title: 'Luxury Penthouse P-301',
-          price: '$675,000',
-          bedrooms: 3,
-          bathrooms: 3,
-          size: '2,100 sq ft',
-          floor: 'Penthouse',
-          view: 'Ocean & Garden',
-          image: '/pooloceanview.jpg',
-          status: 'Pre-Sale',
-          monthlyRent: '$4,500',
-          roi: '12.8%'
-        },
-        {
-          id: 6,
-          title: 'Executive Penthouse P-501',
-          price: '$750,000',
-          bedrooms: 3,
-          bathrooms: 3,
-          size: '2,200 sq ft',
-          floor: 'Top Floor',
-          view: 'Panoramic Ocean',
-          image: '/poolpentbeachview.jpg',
-          status: 'Reserved',
-          monthlyRent: '$5,200',
-          roi: '13.5%'
-        }
-      ]
-    },
-    commercial: {
-      title: 'Commercial Spaces',
-      description: 'Prime retail and office spaces in high-traffic areas',
-      hero: '/images/beachfront-view.jpg',
-      properties: [
-        {
-          id: 5,
-          title: 'Commercial Space CS-12',
-          price: '$185,000',
-          bedrooms: 0,
-          bathrooms: 1,
-          size: '600 sq ft',
-          floor: 'Ground Floor',
-          view: 'Plaza View',
-          image: '/images/beachfront-view.jpg',
-          status: 'Available',
-          monthlyRent: '$1,200',
-          roi: '7.8%'
-        }
-      ]
-    }
+// Type definitions
+interface PropertyCardData {
+  id: string;
+  title: string;
+  price: string;
+  bedrooms: number;
+  bathrooms: number;
+  size: string;
+  floor: string;
+  view: string;
+  image: string;
+  status: string;
+  monthlyRent: string;
+  roi: string;
+}
+
+interface CategoryData {
+  title: string;
+  description: string;
+  hero: string;
+  properties: PropertyCardData[];
+  totalCount: number;
+}
+
+// Format price with proper currency
+const formatPrice = (price: number): string => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(price);
+};
+
+// Format view for display
+const formatView = (view: string): string => {
+  const viewMap: Record<string, string> = {
+    'ocean': 'Ocean View',
+    'partial-ocean': 'Partial Ocean View',
+    'pool': 'Pool View',
+    'garden': 'Garden View',
   };
+  return viewMap[view] || view;
+};
 
-  return categories[category as keyof typeof categories] || null;
+// Get real property data based on category
+const getCategoryData = (category: string): CategoryData | null => {
+  const properties = allProperties as Property[];
+
+  let filteredProperties: Property[] = [];
+  let title = '';
+  let description = '';
+  let hero = '/aerialview.jpg';
+
+  switch (category) {
+    case 'apartments':
+      filteredProperties = properties.filter(p =>
+        p.type === '1-bedroom' || p.type === '2-bedroom'
+      );
+      title = 'Luxury Apartments';
+      description = 'Modern 1 & 2 bedroom apartments with stunning ocean and garden views';
+      hero = '/aerialview.jpg';
+      break;
+
+    case 'penthouses':
+      filteredProperties = properties.filter(p => p.type === 'penthouse');
+      title = 'Exclusive Penthouses';
+      description = 'Luxurious penthouses with private terraces and panoramic views';
+      hero = '/poolpentbeachview.jpg';
+      break;
+
+    case 'commercial':
+      // No commercial properties in current inventory
+      title = 'Commercial Spaces';
+      description = 'Prime retail and office spaces - Coming Soon';
+      hero = '/Beachfront.jpg';
+      break;
+
+    default:
+      return null;
+  }
+
+  // Convert to card format and limit to first 50 for performance
+  const cardProperties: PropertyCardData[] = filteredProperties
+    .slice(0, 50)
+    .map(p => ({
+      id: p.id,
+      title: p.name,
+      price: formatPrice(p.price),
+      bedrooms: parseInt(p.type.charAt(0)) || 0,
+      bathrooms: p.bathrooms,
+      size: `${Math.round(p.sqFt || 0)} sq ft`,
+      floor: `${p.floor}${p.floor === 1 ? 'st' : p.floor === 2 ? 'nd' : p.floor === 3 ? 'rd' : 'th'} Floor`,
+      view: formatView(p.view),
+      image: p.images[0] || '/aerialview.jpg',
+      status: p.available ? 'Available' : 'Reserved',
+      monthlyRent: formatPrice(Math.round(p.price * 0.008)), // 0.8% monthly rate
+      roi: `${(p.estimatedROI || 9.6).toFixed(1)}%`,
+    }));
+
+  return {
+    title,
+    description,
+    hero,
+    properties: cardProperties,
+    totalCount: filteredProperties.length,
+  };
 };
 
 export default function PropertyCategoryPage() {
   const params = useParams();
-  const category = getCategoryData(params.category as string);
+  const category = useMemo(() =>
+    getCategoryData(params.category as string),
+    [params.category]
+  );
 
   if (!category) {
     return (
@@ -181,7 +183,12 @@ export default function PropertyCategoryPage() {
             <div className="flex items-center">
               <FaFilter className="text-ocean-600 mr-2" />
               <span className="text-gray-700 font-medium">
-                {category.properties.length} Properties Available
+                {category.totalCount} {category.totalCount === 1 ? 'Property' : 'Properties'} Available
+                {category.properties.length < category.totalCount && (
+                  <span className="text-sm text-gray-500 ml-1">
+                    (Showing first {category.properties.length})
+                  </span>
+                )}
               </span>
             </div>
             <div className="flex items-center space-x-4">
