@@ -389,8 +389,8 @@ function PropertiesPageContent() {
   return (
     <div className="min-h-screen bg-white">
       {/* SEO Optimized Hero Section */}
-      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
-        <div className="absolute inset-0 bg-black/30"></div>
+      <section className="relative h-[45vh] bg-gradient-ocean flex items-center justify-center">
+        <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -416,20 +416,20 @@ function PropertiesPageContent() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-2xl mx-auto"
           >
-            <div className="text-center">
-              <div className="text-2xl font-bold">{propertyStats.totalUnits}</div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold tracking-tight">{propertyStats.totalUnits}</div>
               <div className="text-sm text-white/80">{t.properties.card.total || 'Total Units'}</div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold">{propertyStats.availableUnits}</div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold tracking-tight">{propertyStats.availableUnits}</div>
               <div className="text-sm text-white/80">{t.properties.card.available}</div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold">{propertyStats.preSoldPercentage}%</div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold tracking-tight">{propertyStats.preSoldPercentage}%</div>
               <div className="text-sm text-white/80">{t.properties.card.preSold || 'Pre-Sold'}</div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold">${Math.round(propertyStats.startingPrice / 1000)}K</div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+              <div className="text-2xl font-bold tracking-tight">${Math.round(propertyStats.startingPrice / 1000)}K</div>
               <div className="text-sm text-white/80">{t.properties.card.starting}</div>
             </div>
           </motion.div>
@@ -438,7 +438,7 @@ function PropertiesPageContent() {
       </section>
 
       {/* Search and Filter Section */}
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-silver-50">
         <div className="max-w-7xl mx-auto container-fluid">
           <div className="mb-8">
             {/* Enhanced Search Bar and Controls */}
@@ -456,7 +456,7 @@ function PropertiesPageContent() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full lg:w-64 pl-12 pr-10 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent bg-white appearance-none cursor-pointer"
+                  className="w-full lg:w-64 pl-12 pr-10 py-3 border border-warm-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent bg-luxury-white appearance-none cursor-pointer"
                 >
                   <option value="default">{t.properties.search.sort}: {t.properties.sort.default}</option>
                   <optgroup label="Price">
@@ -498,8 +498,7 @@ function PropertiesPageContent() {
               
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="px-6 py-3 bg-ocean-900/25 backdrop-blur-md border border-ocean-700/40 hover:bg-ocean-800/35 hover:border-ocean-600/50 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-ocean-700/50 flex items-center gap-2 justify-center lg:justify-start"
-                style={{ color: 'rgb(255 255 255 / 1.0)' }}
+                className="px-6 py-3 text-ocean-700 bg-ocean-100 border border-ocean-200 hover:bg-ocean-200 font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ocean-500 flex items-center gap-2 justify-center lg:justify-start"
               >
                 <FaFilter />
                 Filters
@@ -512,12 +511,12 @@ function PropertiesPageContent() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="bg-white p-6 rounded-lg shadow-md border mb-6"
+                className="bg-luxury-white p-6 rounded-xl shadow-luxury border border-warm-gray-200 mb-6"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {/* Price Range */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Price Range
                     </label>
                     <div className="space-y-2">
@@ -539,7 +538,7 @@ function PropertiesPageContent() {
                           className="flex-1"
                         />
                       </div>
-                      <div className="flex justify-between text-xs text-gray-500">
+                      <div className="flex justify-between text-xs text-warm-gray-500">
                         <span>${filters.priceRange[0]?.toLocaleString()}</span>
                         <span>${filters.priceRange[1]?.toLocaleString()}</span>
                       </div>
@@ -548,7 +547,7 @@ function PropertiesPageContent() {
 
                   {/* Size Range */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Size (m²)
                     </label>
                     <div className="space-y-2">
@@ -570,7 +569,7 @@ function PropertiesPageContent() {
                           className="flex-1"
                         />
                       </div>
-                      <div className="flex justify-between text-xs text-gray-500">
+                      <div className="flex justify-between text-xs text-warm-gray-500">
                         <span>{filters.sizeRange[0]}m²</span>
                         <span>{filters.sizeRange[1]}m²</span>
                       </div>
@@ -579,7 +578,7 @@ function PropertiesPageContent() {
 
                   {/* Property Type */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Property Type
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -594,8 +593,8 @@ function PropertiesPageContent() {
                           }}
                           className={`px-3 py-1 text-xs rounded-full border transition-colors ${
                             filters.types.includes(type)
-                              ? 'bg-ocean-600 text-white border-ocean-600'
-                              : 'bg-white text-gray-700 border-gray-300 hover:border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
+                              : 'bg-luxury-white text-warm-gray-600 border-warm-gray-300 hover:border-ocean-600'
                           }`}
                         >
                           {type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' ')}
@@ -606,7 +605,7 @@ function PropertiesPageContent() {
 
                   {/* Blocks */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Building Blocks
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -621,8 +620,8 @@ function PropertiesPageContent() {
                           }}
                           className={`px-3 py-1 text-xs rounded-full border transition-colors ${
                             filters.blocks.includes(block)
-                              ? 'bg-ocean-600 text-white border-ocean-600'
-                              : 'bg-white text-gray-700 border-gray-300 hover:border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
+                              : 'bg-luxury-white text-warm-gray-600 border-warm-gray-300 hover:border-ocean-600'
                           }`}
                         >
                           Block {block}
@@ -633,7 +632,7 @@ function PropertiesPageContent() {
 
                   {/* Floors */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Floor Level
                     </label>
                     <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
@@ -648,8 +647,8 @@ function PropertiesPageContent() {
                           }}
                           className={`px-3 py-1 text-xs rounded-full border transition-colors ${
                             filters.floors.includes(floor)
-                              ? 'bg-ocean-600 text-white border-ocean-600'
-                              : 'bg-white text-gray-700 border-gray-300 hover:border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
+                              : 'bg-luxury-white text-warm-gray-600 border-warm-gray-300 hover:border-ocean-600'
                           }`}
                         >
                           Floor {floor}
@@ -660,7 +659,7 @@ function PropertiesPageContent() {
 
                   {/* Views */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       View Type
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -675,8 +674,8 @@ function PropertiesPageContent() {
                           }}
                           className={`px-3 py-1 text-xs rounded-full border transition-colors ${
                             filters.views.includes(view)
-                              ? 'bg-ocean-600 text-white border-ocean-600'
-                              : 'bg-white text-gray-700 border-gray-300 hover:border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
+                              : 'bg-luxury-white text-warm-gray-600 border-warm-gray-300 hover:border-ocean-600'
                           }`}
                         >
                           {view.charAt(0).toUpperCase() + view.slice(1).replace('-', ' ')}
@@ -687,7 +686,7 @@ function PropertiesPageContent() {
 
                   {/* Bathrooms */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Bathrooms
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -702,8 +701,8 @@ function PropertiesPageContent() {
                           }}
                           className={`px-3 py-1 text-xs rounded-full border transition-colors ${
                             filters.bathrooms.includes(bathrooms)
-                              ? 'bg-ocean-600 text-white border-ocean-600'
-                              : 'bg-white text-gray-700 border-gray-300 hover:border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
+                              : 'bg-luxury-white text-warm-gray-600 border-warm-gray-300 hover:border-ocean-600'
                           }`}
                         >
                           {bathrooms}+ Bath
@@ -714,7 +713,7 @@ function PropertiesPageContent() {
 
                   {/* Special Features */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-warm-gray-700 mb-2">
                       Special Features
                     </label>
                     <div className="space-y-2">
@@ -723,7 +722,7 @@ function PropertiesPageContent() {
                           type="checkbox"
                           checked={filters.availableOnly}
                           onChange={(e) => handleFilterChange('availableOnly', e.target.checked)}
-                          className="mr-2 rounded"
+                          className="mr-2 rounded accent-ocean-600"
                         />
                         <span className="text-sm">Available Only</span>
                       </label>
@@ -732,7 +731,7 @@ function PropertiesPageContent() {
                           type="checkbox"
                           checked={filters.featuredOnly}
                           onChange={(e) => handleFilterChange('featuredOnly', e.target.checked)}
-                          className="mr-2 rounded"
+                          className="mr-2 rounded accent-ocean-600"
                         />
                         <span className="text-sm">Featured Only</span>
                       </label>
@@ -741,7 +740,7 @@ function PropertiesPageContent() {
                           type="checkbox"
                           checked={filters.parkingOnly}
                           onChange={(e) => handleFilterChange('parkingOnly', e.target.checked)}
-                          className="mr-2 rounded"
+                          className="mr-2 rounded accent-ocean-600"
                         />
                         <span className="text-sm">Parking Included</span>
                       </label>
@@ -750,7 +749,7 @@ function PropertiesPageContent() {
                           type="checkbox"
                           checked={filters.balconyOnly}
                           onChange={(e) => handleFilterChange('balconyOnly', e.target.checked)}
-                          className="mr-2 rounded"
+                          className="mr-2 rounded accent-ocean-600"
                         />
                         <span className="text-sm">Private Balcony</span>
                       </label>
@@ -759,13 +758,13 @@ function PropertiesPageContent() {
                 </div>
 
                 {/* Filter Actions */}
-                <div className="flex justify-between items-center mt-6 pt-6 border-t border-gray-200">
-                  <div className="text-sm text-gray-600">
+                <div className="flex justify-between items-center mt-6 pt-6 border-t border-warm-gray-200">
+                  <div className="text-sm text-warm-gray-600">
                     <span className="font-medium">{filteredProperties.length}</span> properties found
                   </div>
                   <button
                     onClick={clearFilters}
-                    className="px-4 py-2 text-sm border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                    className="px-4 py-2 text-sm border border-warm-gray-300 text-warm-gray-600 rounded-lg hover:bg-warm-gray-50 transition-colors"
                   >
                     Clear All Filters
                   </button>
@@ -777,7 +776,7 @@ function PropertiesPageContent() {
       </section>
 
       {/* Properties Grid */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-luxury-white">
         <div className="max-w-7xl mx-auto container-fluid">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -811,11 +810,11 @@ function PropertiesPageContent() {
                 )}
               </div>
               <div className="flex items-center gap-4">
-                <div className="text-lg text-gray-600">
+                <div className="text-lg text-warm-gray-600">
                   {filteredProperties.length} properties
                 </div>
                 {totalPages > 1 && (
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-warm-gray-500">
                     Page {currentPage} of {totalPages}
                   </div>
                 )}
@@ -824,8 +823,8 @@ function PropertiesPageContent() {
 
             {filteredProperties.length === 0 ? (
               <div className="text-center py-12">
-                <div className="text-gray-400 text-xl mb-4">No properties found</div>
-                <p className="text-gray-600 mb-6">Try adjusting your search criteria or filters</p>
+                <div className="text-warm-gray-400 text-xl mb-4">No properties found</div>
+                <p className="text-warm-gray-600 mb-6">Try adjusting your search criteria or filters</p>
                 <button
                   onClick={clearFilters}
                   className="btn-primary"
@@ -853,8 +852,8 @@ function PropertiesPageContent() {
                       disabled={currentPage === 1}
                       className={`p-2 rounded-lg border transition-colors ${
                         currentPage === 1
-                          ? 'border-gray-300 text-gray-400 cursor-not-allowed'
-                          : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                          ? 'border-warm-gray-200 text-warm-gray-300 cursor-not-allowed'
+                          : 'border-warm-gray-300 text-warm-gray-600 hover:bg-warm-gray-50'
                       }`}
                     >
                       <FaChevronLeft className="w-4 h-4" />
@@ -868,10 +867,10 @@ function PropertiesPageContent() {
                           disabled={pageNum === '...'}
                           className={`px-4 py-2 rounded-lg border transition-colors ${
                             pageNum === currentPage
-                              ? 'bg-ocean-600 text-white border-ocean-600'
+                              ? 'bg-ocean-700 text-white border-ocean-700'
                               : pageNum === '...'
-                              ? 'border-transparent text-gray-400 cursor-default'
-                              : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                              ? 'border-transparent text-warm-gray-400 cursor-default'
+                              : 'border-warm-gray-300 text-warm-gray-600 hover:bg-warm-gray-50'
                           }`}
                         >
                           {pageNum}
@@ -884,8 +883,8 @@ function PropertiesPageContent() {
                       disabled={currentPage === totalPages}
                       className={`p-2 rounded-lg border transition-colors ${
                         currentPage === totalPages
-                          ? 'border-gray-300 text-gray-400 cursor-not-allowed'
-                          : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                          ? 'border-warm-gray-200 text-warm-gray-300 cursor-not-allowed'
+                          : 'border-warm-gray-300 text-warm-gray-600 hover:bg-warm-gray-50'
                       }`}
                     >
                       <FaChevronRight className="w-4 h-4" />
@@ -894,7 +893,7 @@ function PropertiesPageContent() {
                 )}
 
                 {/* Results Summary */}
-                <div className="text-center mt-8 text-sm text-gray-600">
+                <div className="text-center mt-8 text-sm text-warm-gray-500">
                   Showing {((currentPage - 1) * propertiesPerPage) + 1}-{Math.min(currentPage * propertiesPerPage, filteredProperties.length)} of {filteredProperties.length} properties
                 </div>
               </>

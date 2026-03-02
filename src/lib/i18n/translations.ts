@@ -1000,6 +1000,21 @@ export const translations = {
               title: 'Pool Deck',
               description: 'Luxury pool deck with comfortable loungers and beachside service',
             },
+            poolLounge: {
+              alt: 'Poolside lounge area with cabanas',
+              title: 'Pool Lounge',
+              description: 'Relaxing poolside lounge with shaded cabanas and premium seating',
+            },
+            poolAerial: {
+              alt: 'Aerial view of the pool complex',
+              title: 'Pool Complex',
+              description: 'Expansive pool complex surrounded by tropical landscaping and resort amenities',
+            },
+            poolPanorama: {
+              alt: 'Panoramic pool and ocean view',
+              title: 'Pool Panorama',
+              description: 'Stunning panoramic view connecting the pool area to the Caribbean Sea',
+            },
           },
         },
         sports: {
@@ -1016,6 +1031,16 @@ export const translations = {
               title: 'Padel Court',
               description: 'Modern padel court for the popular racquet sport with professional court design',
             },
+            playground: {
+              alt: 'Outdoor recreation and playground area',
+              title: 'Playground',
+              description: 'Open-air recreation area for outdoor activities and family enjoyment',
+            },
+            outdoorTennis: {
+              alt: 'Outdoor tennis facilities with scenic views',
+              title: 'Outdoor Courts',
+              description: 'Tennis facilities set against the tropical landscape with ocean breeze',
+            },
           },
         },
         reception: {
@@ -1027,6 +1052,26 @@ export const translations = {
               title: 'Grand Lobby',
               description: 'Sophisticated lobby area with elegant design, comfortable seating, and professional reception services',
             },
+            lobbyLounge: {
+              alt: 'Modern lobby lounge interior',
+              title: 'Lobby Lounge',
+              description: 'Contemporary lounge area with refined interiors and comfortable seating',
+            },
+            lobbyView: {
+              alt: 'Reception area with garden views',
+              title: 'Reception View',
+              description: 'Welcoming reception space overlooking the tropical gardens and resort grounds',
+            },
+            buildingExterior: {
+              alt: 'Reception building exterior',
+              title: 'Building Exterior',
+              description: 'Elegant exterior architecture of the main reception and concierge building',
+            },
+            receptionEntrance: {
+              alt: 'Grand entrance to reception area',
+              title: 'Grand Entrance',
+              description: 'Impressive entrance leading to the resort reception and concierge services',
+            },
           },
         },
         kids: {
@@ -1037,6 +1082,11 @@ export const translations = {
               alt: 'Safe kids play zone area',
               title: 'Kids Play Zone',
               description: 'Colorful and safe play area designed for children with age-appropriate activities and supervision',
+            },
+            playArea: {
+              alt: 'Children activity and play area',
+              title: 'Activity Area',
+              description: 'Engaging activity space with creative play equipment designed for young residents',
             },
           },
         },
@@ -2412,6 +2462,21 @@ export const translations = {
               title: 'Deck de Piscina',
               description: 'Deck de piscina de lujo con cómodas tumbonas y servicio junto a la playa',
             },
+            poolLounge: {
+              alt: 'Área de descanso junto a la piscina con cabañas',
+              title: 'Lounge de Piscina',
+              description: 'Relajante zona junto a la piscina con cabañas sombreadas y asientos premium',
+            },
+            poolAerial: {
+              alt: 'Vista aérea del complejo de piscinas',
+              title: 'Complejo de Piscinas',
+              description: 'Amplio complejo de piscinas rodeado de paisajismo tropical y amenidades del resort',
+            },
+            poolPanorama: {
+              alt: 'Vista panorámica de piscina y océano',
+              title: 'Panorama de Piscina',
+              description: 'Impresionante vista panorámica que conecta el área de piscina con el Mar Caribe',
+            },
           },
         },
         sports: {
@@ -2428,6 +2493,16 @@ export const translations = {
               title: 'Cancha de Pádel',
               description: 'Cancha de pádel moderna para el popular deporte de raqueta con diseño de cancha profesional',
             },
+            playground: {
+              alt: 'Área de recreación y juegos al aire libre',
+              title: 'Área de Juegos',
+              description: 'Área de recreación al aire libre para actividades y disfrute familiar',
+            },
+            outdoorTennis: {
+              alt: 'Instalaciones de tenis al aire libre con vistas panorámicas',
+              title: 'Canchas Exteriores',
+              description: 'Instalaciones de tenis en un entorno tropical con brisa oceánica',
+            },
           },
         },
         reception: {
@@ -2439,6 +2514,26 @@ export const translations = {
               title: 'Lobby Principal',
               description: 'Área de lobby sofisticada con diseño elegante, asientos cómodos y servicios profesionales de recepción',
             },
+            lobbyLounge: {
+              alt: 'Interior moderno del lounge del lobby',
+              title: 'Lounge del Lobby',
+              description: 'Área de lounge contemporánea con interiores refinados y asientos cómodos',
+            },
+            lobbyView: {
+              alt: 'Área de recepción con vistas al jardín',
+              title: 'Vista de Recepción',
+              description: 'Espacio de recepción acogedor con vistas a los jardines tropicales y terrenos del resort',
+            },
+            buildingExterior: {
+              alt: 'Exterior del edificio de recepción',
+              title: 'Exterior del Edificio',
+              description: 'Elegante arquitectura exterior del edificio principal de recepción y concierge',
+            },
+            receptionEntrance: {
+              alt: 'Gran entrada al área de recepción',
+              title: 'Gran Entrada',
+              description: 'Impresionante entrada que conduce a la recepción del resort y servicios de concierge',
+            },
           },
         },
         kids: {
@@ -2449,6 +2544,11 @@ export const translations = {
               alt: 'Zona de juegos segura para niños',
               title: 'Zona de Juegos para Niños',
               description: 'Área de juegos colorida y segura diseñada para niños con actividades apropiadas para la edad y supervisión',
+            },
+            playArea: {
+              alt: 'Área de actividades y juegos para niños',
+              title: 'Área de Actividades',
+              description: 'Espacio de actividades con equipos de juego creativos diseñados para los residentes más jóvenes',
             },
           },
         },

@@ -81,6 +81,18 @@ export default function AmenitiesPage() {
           alt: t.amenitiesPage.categories.restaurant.images.alFrescoDining.alt,
           title: t.amenitiesPage.categories.restaurant.images.alFrescoDining.title,
           description: t.amenitiesPage.categories.restaurant.images.alFrescoDining.description
+        },
+        {
+          src: '/images/amenities/restaurant/exterior/corner-restaurtant.jpg',
+          alt: 'Restaurant corner view',
+          title: 'Corner View',
+          description: 'Architectural corner view of the restaurant building'
+        },
+        {
+          src: '/images/amenities/restaurant/exterior/frontview-restaurant.jpg',
+          alt: 'Restaurant front view',
+          title: 'Front View',
+          description: 'Front entrance of the resort dining facilities'
         }
       ]
     },
@@ -91,16 +103,34 @@ export default function AmenitiesPage() {
       icon: <FaSwimmingPool className="text-2xl" />,
       images: [
         {
-          src: '/images/amenities/pool/ocean_23-imagen.png',
+          src: '/images/amenities/pool/ocean_23-imagen.jpg',
           alt: t.amenitiesPage.categories.pool.images.infinityPool.alt,
           title: t.amenitiesPage.categories.pool.images.infinityPool.title,
           description: t.amenitiesPage.categories.pool.images.infinityPool.description
         },
         {
-          src: '/images/amenities/pool/oc_23-imagen.png',
+          src: '/images/amenities/pool/oc_23-imagen.jpg',
           alt: t.amenitiesPage.categories.pool.images.poolDeck.alt,
           title: t.amenitiesPage.categories.pool.images.poolDeck.title,
           description: t.amenitiesPage.categories.pool.images.poolDeck.description
+        },
+        {
+          src: '/images/amenities/pool/oc_24-imagen.jpg',
+          alt: t.amenitiesPage.categories.pool.images.poolLounge.alt,
+          title: t.amenitiesPage.categories.pool.images.poolLounge.title,
+          description: t.amenitiesPage.categories.pool.images.poolLounge.description
+        },
+        {
+          src: '/images/amenities/pool/oc_35-imagen.jpg',
+          alt: t.amenitiesPage.categories.pool.images.poolAerial.alt,
+          title: t.amenitiesPage.categories.pool.images.poolAerial.title,
+          description: t.amenitiesPage.categories.pool.images.poolAerial.description
+        },
+        {
+          src: '/images/amenities/pool/ocean-2.2_35-imagen.jpg',
+          alt: t.amenitiesPage.categories.pool.images.poolPanorama.alt,
+          title: t.amenitiesPage.categories.pool.images.poolPanorama.title,
+          description: t.amenitiesPage.categories.pool.images.poolPanorama.description
         }
       ]
     },
@@ -111,16 +141,28 @@ export default function AmenitiesPage() {
       icon: <FaGamepad className="text-2xl" />,
       images: [
         {
-          src: '/images/amenities/sports/teniscourt.png',
+          src: '/images/amenities/sports/teniscourt.jpg',
           alt: t.amenitiesPage.categories.sports.images.tennisCourt.alt,
           title: t.amenitiesPage.categories.sports.images.tennisCourt.title,
           description: t.amenitiesPage.categories.sports.images.tennisCourt.description
         },
         {
-          src: '/images/amenities/sports/padelcourt.png',
+          src: '/images/amenities/sports/padelcourt.jpg',
           alt: t.amenitiesPage.categories.sports.images.padelCourt.alt,
           title: t.amenitiesPage.categories.sports.images.padelCourt.title,
           description: t.amenitiesPage.categories.sports.images.padelCourt.description
+        },
+        {
+          src: '/images/amenities/sports/playground.jpg',
+          alt: t.amenitiesPage.categories.sports.images.playground.alt,
+          title: t.amenitiesPage.categories.sports.images.playground.title,
+          description: t.amenitiesPage.categories.sports.images.playground.description
+        },
+        {
+          src: '/images/amenities/sports/tenis-outdoor.jpg',
+          alt: t.amenitiesPage.categories.sports.images.outdoorTennis.alt,
+          title: t.amenitiesPage.categories.sports.images.outdoorTennis.title,
+          description: t.amenitiesPage.categories.sports.images.outdoorTennis.description
         }
       ]
     },
@@ -135,6 +177,30 @@ export default function AmenitiesPage() {
           alt: t.amenitiesPage.categories.reception.images.grandLobby.alt,
           title: t.amenitiesPage.categories.reception.images.grandLobby.title,
           description: t.amenitiesPage.categories.reception.images.grandLobby.description
+        },
+        {
+          src: '/images/amenities/reception/interior/int_12-photo.jpg',
+          alt: t.amenitiesPage.categories.reception.images.lobbyLounge.alt,
+          title: t.amenitiesPage.categories.reception.images.lobbyLounge.title,
+          description: t.amenitiesPage.categories.reception.images.lobbyLounge.description
+        },
+        {
+          src: '/images/amenities/reception/interior/int_19-photo.jpg',
+          alt: t.amenitiesPage.categories.reception.images.lobbyView.alt,
+          title: t.amenitiesPage.categories.reception.images.lobbyView.title,
+          description: t.amenitiesPage.categories.reception.images.lobbyView.description
+        },
+        {
+          src: '/images/amenities/reception/exterior/oc_46-imagen.jpg',
+          alt: t.amenitiesPage.categories.reception.images.buildingExterior.alt,
+          title: t.amenitiesPage.categories.reception.images.buildingExterior.title,
+          description: t.amenitiesPage.categories.reception.images.buildingExterior.description
+        },
+        {
+          src: '/images/amenities/reception/exterior/oc_47-imagen.jpg',
+          alt: t.amenitiesPage.categories.reception.images.receptionEntrance.alt,
+          title: t.amenitiesPage.categories.reception.images.receptionEntrance.title,
+          description: t.amenitiesPage.categories.reception.images.receptionEntrance.description
         }
       ]
     },
@@ -149,6 +215,12 @@ export default function AmenitiesPage() {
           alt: t.amenitiesPage.categories.kids.images.playZone.alt,
           title: t.amenitiesPage.categories.kids.images.playZone.title,
           description: t.amenitiesPage.categories.kids.images.playZone.description
+        },
+        {
+          src: '/images/amenities/kids/tres_32-imagen.jpg',
+          alt: t.amenitiesPage.categories.kids.images.playArea.alt,
+          title: t.amenitiesPage.categories.kids.images.playArea.title,
+          description: t.amenitiesPage.categories.kids.images.playArea.description
         }
       ]
     }

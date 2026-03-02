@@ -107,7 +107,7 @@ export default function PropertyDetailPage() {
       <div className="h-16 lg:h-20"></div>
       
       {/* Property Navigation Header */}
-      <div className="bg-white shadow-sm sticky top-16 lg:top-20 z-40 border-b border-gray-200">
+      <div className="bg-luxury-white/95 backdrop-blur-md shadow-sm sticky top-16 lg:top-20 z-40 border-b border-warm-gray-200">
         <div className="max-w-7xl mx-auto container-fluid py-4">
           <div className="flex items-center justify-between">
             <Link 
@@ -119,13 +119,13 @@ export default function PropertyDetailPage() {
             </Link>
             <div className="flex items-center space-x-2">
               <button 
-                className="p-2 text-gray-500 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
+                className="p-2 text-warm-gray-400 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
                 title="Add to favorites"
               >
                 <FaHeart className="text-xl" />
               </button>
               <button 
-                className="p-2 text-gray-500 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
+                className="p-2 text-warm-gray-400 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
                 title="Share property"
                 onClick={() => {
                   if (navigator.share) {
@@ -168,7 +168,7 @@ export default function PropertyDetailPage() {
             
             {/* Zoom Button */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div className="bg-white/90 backdrop-blur-sm text-ocean-700 px-6 py-3 rounded-lg font-semibold flex items-center shadow-lg">
+              <div className="bg-luxury-white/95 backdrop-blur-md text-ocean-700 px-6 py-3 rounded-lg font-semibold flex items-center shadow-luxury">
                 <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                 </svg>
@@ -177,7 +177,7 @@ export default function PropertyDetailPage() {
             </div>
 
             {/* Image Counter - Top Left */}
-            <div className="absolute top-6 left-6 bg-black/70 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+            <div className="absolute top-6 left-6 bg-midnight-900/80 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium">
               {selectedImageIndex + 1} / {propertyImages.length}
             </div>
 
@@ -190,7 +190,7 @@ export default function PropertyDetailPage() {
                     const newIndex = selectedImageIndex === 0 ? propertyImages.length - 1 : selectedImageIndex - 1;
                     setSelectedImageIndex(newIndex);
                   }}
-                  className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
+                  className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
                   title="Previous image"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -203,7 +203,7 @@ export default function PropertyDetailPage() {
                     const newIndex = selectedImageIndex === propertyImages.length - 1 ? 0 : selectedImageIndex + 1;
                     setSelectedImageIndex(newIndex);
                   }}
-                  className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
+                  className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white rounded-full flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100"
                   title="Next image"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -217,14 +217,14 @@ export default function PropertyDetailPage() {
 
         {/* Floating Thumbnail Array - Bottom */}
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10">
-          <div className="flex items-center space-x-2 bg-black/50 backdrop-blur-md rounded-lg p-3 shadow-2xl">
+          <div className="flex items-center space-x-2 bg-midnight-900/60 backdrop-blur-xl rounded-xl p-3 shadow-2xl">
             {propertyImages.map((imageData, index) => (
               <button
                 key={index}
                 onClick={() => setSelectedImageIndex(index)}
                 className={`relative flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-md overflow-hidden transition-all duration-300 ${
                   index === selectedImageIndex
-                    ? 'ring-3 ring-white scale-110 shadow-lg'
+                    ? 'ring-2 ring-white scale-110 shadow-lg'
                     : 'opacity-70 hover:opacity-100 hover:scale-105'
                 }`}
               >
@@ -243,7 +243,7 @@ export default function PropertyDetailPage() {
         </div>
 
         {/* Gradient Overlay for Better Thumbnail Visibility */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-midnight-900/40 to-transparent pointer-events-none" />
       </section>
 
       {/* Property Details */}
@@ -257,16 +257,16 @@ export default function PropertyDetailPage() {
               transition={{ duration: 0.8 }}
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="bg-ocean-100 text-ocean-700 px-3 py-1 rounded-full text-sm font-semibold capitalize">
+                <div className="bg-ocean-100/80 text-ocean-700 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold capitalize">
                   {property.type.replace('-', ' ')}
                 </div>
                 <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                  property.available ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                  property.available ? 'bg-emerald-100 text-emerald-700' : 'bg-coral-100 text-coral-700'
                 }`}>
                   {property.available ? 'Available' : 'Reserved'}
                 </div>
                 {property.featured && (
-                  <div className="bg-gold-100 text-gold-700 px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="bg-mocha-100 text-mocha-700 px-3 py-1 rounded-full text-sm font-semibold">
                     Featured
                   </div>
                 )}
@@ -291,30 +291,30 @@ export default function PropertyDetailPage() {
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-8">
-                <div className="text-center">
+                <div className="text-center p-4 bg-silver-50 rounded-xl">
                   <FaBed className="text-2xl text-ocean-500 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-800">{property.type.includes('studio') ? 'Studio' : property.type.split('-')[0]}</div>
-                  <div className="text-sm text-gray-600">{t.propertyDetail.bedrooms.label}</div>
+                  <div className="font-semibold text-ocean-800">{property.type.includes('studio') ? 'Studio' : property.type.split('-')[0]}</div>
+                  <div className="text-sm text-warm-gray-500">{t.propertyDetail.bedrooms.label}</div>
                 </div>
-                <div className="text-center">
+                <div className="text-center p-4 bg-silver-50 rounded-xl">
                   <FaBath className="text-2xl text-ocean-500 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-800">{property.bathrooms}</div>
-                  <div className="text-sm text-gray-600">{t.propertyDetail.bathrooms}</div>
+                  <div className="font-semibold text-ocean-800">{property.bathrooms}</div>
+                  <div className="text-sm text-warm-gray-500">{t.propertyDetail.bathrooms}</div>
                 </div>
-                <div className="text-center">
+                <div className="text-center p-4 bg-silver-50 rounded-xl">
                   <FaRuler className="text-2xl text-ocean-500 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-800">{property.size}m²</div>
-                  <div className="text-sm text-gray-600">{t.propertyDetail.size}</div>
+                  <div className="font-semibold text-ocean-800">{property.size}m²</div>
+                  <div className="text-sm text-warm-gray-500">{t.propertyDetail.size}</div>
                 </div>
-                <div className="text-center">
+                <div className="text-center p-4 bg-silver-50 rounded-xl">
                   <FaEye className="text-2xl text-ocean-500 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-800">{t.properties.viewTypes[property.view] || property.view}</div>
-                  <div className="text-sm text-gray-600">{t.propertyDetail.view}</div>
+                  <div className="font-semibold text-ocean-800">{t.properties.viewTypes[property.view] || property.view}</div>
+                  <div className="text-sm text-warm-gray-500">{t.propertyDetail.view}</div>
                 </div>
-                <div className="text-center">
+                <div className="text-center p-4 bg-silver-50 rounded-xl">
                   <FaBuilding className="text-2xl text-ocean-500 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-800">Floor {property.floor}</div>
-                  <div className="text-sm text-gray-600">{t.propertyDetail.level}</div>
+                  <div className="font-semibold text-ocean-800">Floor {property.floor}</div>
+                  <div className="text-sm text-warm-gray-500">{t.propertyDetail.level}</div>
                 </div>
               </div>
 
@@ -329,8 +329,8 @@ export default function PropertyDetailPage() {
                 <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">{t.propertyDetail.features}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {property.features.map((feature, index) => (
-                    <div key={index} className="flex items-center p-3 bg-ocean-50 rounded-lg">
-                      <span className="w-2 h-2 bg-ocean-500 rounded-full mr-3"></span>
+                    <div key={index} className="flex items-center p-3 bg-ocean-50/60 rounded-xl border border-ocean-100">
+                      <span className="w-2 h-2 bg-mocha-400 rounded-full mr-3"></span>
                       <span className="text-gray-700">
                         {t.propertyDetail.propertyFeatures[feature as keyof typeof t.propertyDetail.propertyFeatures] || feature}
                       </span>
@@ -343,7 +343,7 @@ export default function PropertyDetailPage() {
                 <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">
                   {floorPlanArray.length > 1 ? t.propertyDetail.floorPlans : t.propertyDetail.floorPlan}
                 </h2>
-                <div className="bg-gray-50 rounded-md p-6 border border-gray-200">
+                <div className="bg-silver-50 rounded-xl p-6 border border-warm-gray-200">
                   {floorPlanArray.length > 0 ? (
                     <div className={`grid ${floorPlanArray.length > 1 ? 'grid-cols-1 md:grid-cols-2 gap-6' : 'grid-cols-1'}`}>
                       {floorPlanArray.map((floorPlan, index) => (
@@ -353,7 +353,7 @@ export default function PropertyDetailPage() {
                               {index === 0 ? t.propertyDetail.lowerFloor : t.propertyDetail.upperFloor}
                             </h3>
                           )}
-                          <div className="aspect-[4/3] relative bg-white rounded-lg overflow-hidden shadow-inner">
+                          <div className="aspect-[4/3] relative bg-luxury-white rounded-xl overflow-hidden">
                             <Image
                               src={floorPlan}
                               alt={`${property.name} floor plan ${floorPlanArray.length > 1 ? (index === 0 ? '- Lower Floor' : '- Upper Floor') : ''}`}
@@ -365,7 +365,7 @@ export default function PropertyDetailPage() {
                       ))}
                     </div>
                   ) : (
-                    <div className="aspect-[4/3] relative bg-white rounded-lg overflow-hidden shadow-inner">
+                    <div className="aspect-[4/3] relative bg-luxury-white rounded-xl overflow-hidden">
                       <div className="flex items-center justify-center h-full">
                         <div className="text-center">
                           <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -378,19 +378,19 @@ export default function PropertyDetailPage() {
                     </div>
                   )}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                    <div className="text-center p-3 bg-white rounded-lg">
+                    <div className="text-center p-3 bg-luxury-white rounded-xl border border-warm-gray-100">
                       <div className="text-2xl font-bold text-ocean-600">{property.size}m²</div>
                       <div className="text-sm text-gray-600">{t.propertyDetail.totalArea}</div>
                     </div>
-                    <div className="text-center p-3 bg-white rounded-lg">
+                    <div className="text-center p-3 bg-luxury-white rounded-xl border border-warm-gray-100">
                       <div className="text-2xl font-bold text-ocean-600">{property.sqFt || Math.round(property.size * 10.764)}</div>
                       <div className="text-sm text-gray-600">{t.propertyDetail.squareFeet}</div>
                     </div>
-                    <div className="text-center p-3 bg-white rounded-lg">
+                    <div className="text-center p-3 bg-luxury-white rounded-xl border border-warm-gray-100">
                       <div className="text-2xl font-bold text-ocean-600">{property.type.includes('studio') ? '1' : property.type.split('-')[0]}</div>
                       <div className="text-sm text-gray-600">{t.propertyDetail.rooms}</div>
                     </div>
-                    <div className="text-center p-3 bg-white rounded-lg">
+                    <div className="text-center p-3 bg-luxury-white rounded-xl border border-warm-gray-100">
                       <div className="text-2xl font-bold text-ocean-600">{property.bathrooms}</div>
                       <div className="text-sm text-gray-600">{t.propertyDetail.bathrooms}</div>
                     </div>
@@ -402,31 +402,31 @@ export default function PropertyDetailPage() {
                 <h2 className="text-2xl font-serif font-bold text-ocean-800 mb-4">{t.propertyDetail.includedAmenities}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {property.balcony && (
-                    <div className="flex items-center p-3 bg-silver-50 rounded-lg">
+                    <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
                       <span className="w-2 h-2 bg-ocean-500 rounded-full mr-3"></span>
                       <span className="text-gray-700">{t.propertyDetail.amenities.privateBalcony}</span>
                     </div>
                   )}
                   {property.parking && (
-                    <div className="flex items-center p-3 bg-silver-50 rounded-lg">
+                    <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
                       <FaParking className="text-ocean-500 mr-3" />
                       <span className="text-gray-700">{t.propertyDetail.amenities.parkingSpace}</span>
                     </div>
                   )}
-                  <div className="flex items-center p-3 bg-silver-50 rounded-lg">
-                    <span className="w-2 h-2 bg-silver-500 rounded-full mr-3"></span>
+                  <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
+                    <span className="w-2 h-2 bg-warm-gray-400 rounded-full mr-3"></span>
                     <span className="text-gray-700">{t.propertyDetail.amenities.centralAC}</span>
                   </div>
-                  <div className="flex items-center p-3 bg-silver-50 rounded-lg">
-                    <span className="w-2 h-2 bg-silver-500 rounded-full mr-3"></span>
+                  <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
+                    <span className="w-2 h-2 bg-warm-gray-400 rounded-full mr-3"></span>
                     <span className="text-gray-700">{t.propertyDetail.amenities.modernKitchen}</span>
                   </div>
-                  <div className="flex items-center p-3 bg-silver-50 rounded-lg">
-                    <span className="w-2 h-2 bg-silver-500 rounded-full mr-3"></span>
+                  <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
+                    <span className="w-2 h-2 bg-warm-gray-400 rounded-full mr-3"></span>
                     <span className="text-gray-700">{t.propertyDetail.amenities.premiumFlooring}</span>
                   </div>
-                  <div className="flex items-center p-3 bg-silver-50 rounded-lg">
-                    <span className="w-2 h-2 bg-silver-500 rounded-full mr-3"></span>
+                  <div className="flex items-center p-3 bg-silver-50 rounded-xl border border-silver-100">
+                    <span className="w-2 h-2 bg-warm-gray-400 rounded-full mr-3"></span>
                     <span className="text-gray-700">{t.propertyDetail.amenities.builtInStorage}</span>
                   </div>
                 </div>
@@ -443,29 +443,29 @@ export default function PropertyDetailPage() {
               className="sticky top-32 lg:top-36"
             >
               {/* Price Card */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6 shadow-lg">
-                <div className="text-3xl font-bold bg-gradient-to-r from-ocean-600 to-ocean-500 bg-clip-text text-transparent mb-2">
+              <div className="bg-luxury-white border border-warm-gray-200 rounded-xl p-6 mb-6 shadow-luxury">
+                <div className="text-3xl font-bold bg-gradient-to-r from-ocean-600 to-ocean-400 bg-clip-text text-transparent mb-2">
                   {formatPrice(property.price)}
                 </div>
-                <div className="text-gray-600 mb-4">
+                <div className="text-warm-gray-500 mb-4">
                   {property.type.replace('-', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} • Block {property.block}
                 </div>
                 
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{t.propertyDetail.monthlyRent}:</span>
+                    <span className="text-warm-gray-600">{t.propertyDetail.monthlyRent}:</span>
                     <span className="font-semibold text-ocean-600">${monthlyRent.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{t.propertyDetail.expectedROI}:</span>
+                    <span className="text-warm-gray-600">{t.propertyDetail.expectedROI}:</span>
                     <span className="font-semibold text-green-600">{expectedROI}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{t.propertyDetail.completion}:</span>
+                    <span className="text-warm-gray-600">{t.propertyDetail.completion}:</span>
                     <span className="font-semibold text-gray-700">{completionDate}</span>
                   </div>
-                  <div className="flex justify-between border-t pt-3">
-                    <span className="text-gray-600">{t.propertyDetail.status.label}:</span>
+                  <div className="flex justify-between border-t border-warm-gray-200 pt-3">
+                    <span className="text-warm-gray-600">{t.propertyDetail.status.label}:</span>
                     <span className={`font-semibold ${property.available ? 'text-green-600' : 'text-red-600'}`}>
                       {property.available ? t.propertyDetail.status.available : t.propertyDetail.status.reserved}
                     </span>
@@ -475,19 +475,19 @@ export default function PropertyDetailPage() {
                 <div className="space-y-3">
                   {property.available ? (
                     <>
-                      <Link href={createContactUrl('schedule-viewing')} className="btn-primary w-full text-center block !text-gray-800">
+                      <Link href={createContactUrl('schedule-viewing')} className="bg-ocean-700 text-white rounded-xl py-3 font-semibold hover:bg-ocean-800 transition-all shadow-sm hover:shadow-md w-full text-center block">
                         {t.propertyDetail.scheduleViewing}
                       </Link>
-                      <Link href={createContactUrl('request-info')} className="btn-secondary w-full text-center block !text-gray-800">
+                      <Link href={createContactUrl('request-info')} className="bg-ocean-50 text-ocean-700 border border-ocean-200 rounded-xl py-3 font-semibold hover:bg-ocean-100 transition-all w-full text-center block">
                         {t.propertyDetail.requestInfo}
                       </Link>
                     </>
                   ) : (
                     <>
-                      <Link href={createContactUrl('join-waitlist')} className="btn-secondary w-full text-center block !text-gray-800">
+                      <Link href={createContactUrl('join-waitlist')} className="bg-ocean-50 text-ocean-700 border border-ocean-200 rounded-xl py-3 font-semibold hover:bg-ocean-100 transition-all w-full text-center block">
                         {t.propertyDetail.joinWaitlist || 'Join Waitlist'}
                       </Link>
-                      <Link href="/properties" className="btn-primary w-full text-center block !text-gray-800">
+                      <Link href="/properties" className="bg-ocean-700 text-white rounded-xl py-3 font-semibold hover:bg-ocean-800 transition-all shadow-sm hover:shadow-md w-full text-center block">
                         {t.propertyDetail.viewSimilar || 'View Similar'}
                       </Link>
                     </>
@@ -496,24 +496,24 @@ export default function PropertyDetailPage() {
               </div>
 
               {/* Contact Card */}
-              <div className="bg-gradient-to-br from-ocean-50 to-silver-50 rounded-lg p-6 shadow-lg">
+              <div className="bg-gradient-to-br from-ocean-50 to-silver-50 rounded-xl p-6 shadow-luxury border border-ocean-100/50">
                 <h3 className="text-xl font-serif font-bold text-ocean-800 mb-4">
                   {t.propertyDetail.contactAgent}
                 </h3>
                 <div className="space-y-3">
-                  <a href="tel:+18098600000" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="tel:+18098600000" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaPhone className="text-ocean-600 mr-3" />
                     <span className="text-gray-700">{t.contact.methods.dr}: +1 (809) 860-0000</span>
                   </a>
-                  <a href="tel:+17867865352" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="tel:+17867865352" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaPhone className="text-ocean-600 mr-3" />
                     <span className="text-gray-700">{t.contact.methods.us}: +1 (786) 786-5352</span>
                   </a>
-                  <a href="https://wa.me/18098600000" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="https://wa.me/18098600000" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaWhatsapp className="text-green-600 mr-3" />
                     <span className="text-gray-700">{t.contact.methods.whatsapp}</span>
                   </a>
-                  <a href="mailto:sales@oceanparadiserd.com" className="flex items-center p-3 bg-white rounded-lg hover:shadow-md transition-shadow">
+                  <a href="mailto:sales@oceanparadiserd.com" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaEnvelope className="text-ocean-600 mr-3" />
                     <span className="text-gray-700">{t.propertyDetail.email}</span>
                   </a>
@@ -549,7 +549,7 @@ export default function PropertyDetailPage() {
               <div className="text-center mt-12">
                 <Link 
                   href="/properties" 
-                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-600 to-ocean-500 text-white font-semibold text-lg rounded-lg hover:from-ocean-700 hover:to-ocean-600 transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-700 to-ocean-500 text-white font-semibold text-lg rounded-xl hover:from-ocean-800 hover:to-ocean-600 transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
                 >
                   {t.propertyDetail.viewAllProperties}
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

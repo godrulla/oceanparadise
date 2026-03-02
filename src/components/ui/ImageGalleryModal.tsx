@@ -135,15 +135,15 @@ export default function ImageGalleryModal({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-black/20 backdrop-blur-md"
+        className="fixed inset-0 z-50 bg-midnight-900/90 backdrop-blur-xl"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
         {/* Header Controls */}
-        <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between p-4 bg-gradient-to-b from-black/70 to-transparent">
+        <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between p-4 bg-gradient-to-b from-midnight-900/80 to-transparent">
           <div className="text-white">
-            <h3 className="text-lg font-semibold">{propertyName}</h3>
+            <h3 className="text-lg font-serif font-semibold">{propertyName}</h3>
             <p className="text-sm text-white/80">
               {currentIndex + 1} of {images.length}
             </p>
@@ -151,21 +151,21 @@ export default function ImageGalleryModal({
           <div className="flex items-center space-x-2">
             <button
               onClick={handleDownload}
-              className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
+              className="p-2.5 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200"
               title="Download image"
             >
               <FaDownload className="text-lg" />
             </button>
             <button
               onClick={() => setIsZoomed(!isZoomed)}
-              className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
+              className="p-2.5 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200"
               title={isZoomed ? "Zoom out" : "Zoom in"}
             >
               <FaExpand className="text-lg" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
+              className="p-2.5 text-white/70 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200"
               title="Close gallery"
             >
               <FaTimes className="text-xl" />
@@ -191,7 +191,7 @@ export default function ImageGalleryModal({
                 opacity: { duration: 0.2 }
               }
             }}
-            className={`relative max-w-[90vw] max-h-[70vh] ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+            className={`relative max-w-[90vw] max-h-[75vh] ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
             onClick={() => setIsZoomed(!isZoomed)}
           >
             <Image
@@ -199,7 +199,7 @@ export default function ImageGalleryModal({
               alt={`${propertyName} - Image ${currentIndex + 1}`}
               width={1200}
               height={800}
-              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
               priority
             />
           </motion.div>
@@ -210,14 +210,14 @@ export default function ImageGalleryModal({
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
               title="Previous image"
             >
               <FaChevronLeft className="text-2xl" />
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
               title="Next image"
             >
               <FaChevronRight className="text-2xl" />
@@ -226,15 +226,15 @@ export default function ImageGalleryModal({
         )}
 
         {/* Thumbnail Strip */}
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent">
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-900/80 to-transparent">
           <div className="flex items-center justify-center p-4 space-x-2 overflow-x-auto max-w-full">
             {images.map((image, index) => (
               <button
                 key={index}
                 onClick={() => goToImage(index)}
-                className={`relative flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden transition-all duration-200 ${
+                className={`relative flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden transition-all duration-200 ${
                   index === currentIndex
-                    ? 'ring-2 ring-white scale-110'
+                    ? 'ring-2 ring-white scale-110 shadow-lg'
                     : 'opacity-60 hover:opacity-100 hover:scale-105'
                 }`}
               >
@@ -250,7 +250,7 @@ export default function ImageGalleryModal({
         </div>
 
         {/* Keyboard Shortcuts Info */}
-        <div className="absolute bottom-4 left-4 text-white/60 text-xs">
+        <div className="absolute bottom-4 left-4 text-white/40 text-xs">
           <div>← → Navigate • Esc Close • +/- Zoom • Swipe on Mobile</div>
         </div>
       </motion.div>
