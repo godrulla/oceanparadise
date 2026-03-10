@@ -32,14 +32,16 @@ export default function GlobalError({
           <h1 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>
             Something went wrong
           </h1>
-          <p style={{ opacity: 0.8, marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+          <p style={{ opacity: 0.8, marginBottom: '1rem', fontSize: '0.9rem' }}>
             {error.message || 'An unexpected error occurred'}
           </p>
-          {error.digest && (
-            <p style={{ opacity: 0.5, fontSize: '0.75rem', marginBottom: '1rem' }}>
-              Error ID: {error.digest}
-            </p>
-          )}
+          <details style={{ textAlign: 'left', marginBottom: '1rem', opacity: 0.6 }}>
+            <summary style={{ cursor: 'pointer', fontSize: '0.75rem' }}>Error details</summary>
+            <pre style={{ fontSize: '0.65rem', whiteSpace: 'pre-wrap', wordBreak: 'break-all', maxHeight: '200px', overflow: 'auto', background: 'rgba(0,0,0,0.2)', padding: '0.5rem', borderRadius: '0.25rem', marginTop: '0.5rem' }}>
+              {error.stack || error.message || 'No stack trace available'}
+              {error.digest ? `\nDigest: ${error.digest}` : ''}
+            </pre>
+          </details>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={() => reset()}

@@ -159,7 +159,7 @@ export default function RootLayout({
   const faqData = generateStructuredData('FAQPage');
   
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} ${cormorant.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${poppins.variable} ${cormorant.variable}`}>
       <head>
         <link rel="alternate" hrefLang="es" href="https://oceanparadise.do/es" />
         <link rel="alternate" hrefLang="en" href="https://oceanparadise.do/en" />
