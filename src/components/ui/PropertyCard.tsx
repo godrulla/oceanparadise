@@ -7,6 +7,8 @@ import { FaHeart } from 'react-icons/fa';
 import { Property, formatPrice } from '@/lib/data/properties';
 import { getPropertyThumbnail } from '@/lib/utils/imageMapping';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useFavorites } from '@/hooks/useFavorites';
 
 interface PropertyCardProps {
   property: Property;
@@ -15,6 +17,8 @@ interface PropertyCardProps {
 
 export default function PropertyCard({ property, index = 0 }: PropertyCardProps) {
   const { t } = useLanguage();
+  const shouldReduceMotion = useReducedMotion();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const getViewLabel = (view: Property['view']) => {
     return t.properties.viewTypes[view] || view;
@@ -29,7 +33,7 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
+      transition={{ duration: shouldReduceMotion ? 0.2 : 0.5, delay: shouldReduceMotion ? 0 : index * 0.08, ease: "easeOut" }}
       className="group"
       data-testid="property-card"
     >
@@ -74,11 +78,14 @@ export default function PropertyCard({ property, index = 0 }: PropertyCardProps)
 
           {/* Favorite button */}
           <button
-            className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm text-warm-gray-400 hover:text-coral-500 hover:bg-white transition-all opacity-0 group-hover:opacity-100"
-            aria-label="Add to favorites"
+            className={`absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-all opacity-0 group-hover:opacity-100 ${
+              isFavorite(property.id) ? 'text-coral-500' : 'text-warm-gray-400 hover:text-coral-500'
+            }`}
+            aria-label={isFavorite(property.id) ? 'Remove from favorites' : 'Add to favorites'}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
+              toggleFavorite(property.id);
             }}
           >
             <FaHeart className="text-sm" />

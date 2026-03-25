@@ -234,13 +234,13 @@ function parseCSVProperty(csvRow) {
       const blockImages = {
         'A': ['/Beachfront.jpg', '/pooloceanview.jpg', '/aerialview.jpg', '/beachview.jpg', '/poolpentbeachview.jpg'],
         'B': ['/pooloceanview.jpg', '/Beachfront.jpg', '/aerialview.jpg', '/poolpentbeachview.jpg', '/beachview.jpg'],
-        'C': ['/aerialview.jpg', '/building.jpg', '/pooloceanview.jpg', '/beavhclub.jpg'],
+        'C': ['/aerialview.jpg', '/building.jpg', '/pooloceanview.jpg', '/beachclub.jpg'],
         'D': ['/building.jpg', '/aerialview.jpg', '/internal-yard.jpg', '/pooloceanview.jpg'],
-        'E': ['/beavhclub.jpg', '/building.jpg', '/aerialview.jpg', '/beachview.jpg'],
-        'F': ['/internal-yard.jpg', '/beavhclub.jpg', '/building.jpg', '/aerialview.jpg'],
-        'G': ['/building.jpg', '/internal-yard.jpg', '/beavhclub.jpg', '/images/pool-aerial.jpg'],
-        'H': ['/beavhclub.jpg', '/building.jpg', '/internal-yard.jpg', '/images/beachfront-view.jpg'],
-        'I': ['/internal-yard.jpg', '/building.jpg', '/images/pool-aerial.jpg', '/beavhclub.jpg'],
+        'E': ['/beachclub.jpg', '/building.jpg', '/aerialview.jpg', '/beachview.jpg'],
+        'F': ['/internal-yard.jpg', '/beachclub.jpg', '/building.jpg', '/aerialview.jpg'],
+        'G': ['/building.jpg', '/internal-yard.jpg', '/beachclub.jpg', '/images/pool-aerial.jpg'],
+        'H': ['/beachclub.jpg', '/building.jpg', '/internal-yard.jpg', '/images/beachfront-view.jpg'],
+        'I': ['/internal-yard.jpg', '/building.jpg', '/images/pool-aerial.jpg', '/beachclub.jpg'],
         'J': ['/building.jpg', '/images/beachfront-view.jpg', '/internal-yard.jpg', '/images/pool-aerial.jpg']
       };
       
@@ -315,7 +315,7 @@ function buildPropertiesFromCSV() {
   
   if (!fs.existsSync(csvPath)) {
     console.error(`❌ CSV file not found: ${csvPath}`);
-    return;
+    process.exit(1);
   }
   
   const csvData = parseCSV(csvPath);

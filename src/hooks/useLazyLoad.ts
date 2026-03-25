@@ -68,17 +68,14 @@ export function useLazyImage(src: string, options: UseLazyLoadOptions = {}) {
   useEffect(() => {
     if (!isIntersecting) return;
 
-    const img = new Image();
-    img.onload = () => {
+    try {
       setImageSrc(src);
       setImageLoaded(true);
       setImageError(false);
-    };
-    img.onerror = () => {
+    } catch {
       setImageError(true);
       setImageLoaded(false);
-    };
-    img.src = src;
+    }
   }, [isIntersecting, src]);
 
   return {

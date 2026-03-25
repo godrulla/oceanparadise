@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 interface CarouselImage {
   src: string;
@@ -81,8 +82,12 @@ export default function ImageCarousel({
     }
   };
 
+  useBodyScrollLock(isFullscreen);
+
   // Keyboard navigation
   useEffect(() => {
+    if (!isFullscreen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') {
         prevImage();
@@ -93,17 +98,8 @@ export default function ImageCarousel({
       }
     };
 
-    if (isFullscreen) {
-      document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
-    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isFullscreen, nextImage, prevImage]);
 
   const handleImageClick = (index: number) => {

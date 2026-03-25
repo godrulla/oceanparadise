@@ -7,6 +7,7 @@ import ErrorBoundary from "../components/ErrorBoundary";
 import Script from "next/script";
 import { generateStructuredData } from "@/lib/seo";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     default: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
     template: "%s | Ocean Paradise Beach Condos"
   },
-  description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
+  description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$169,500",
   metadataBase: new URL('https://oceanparadise.do'),
   keywords: [
     // Critical target keywords
@@ -83,10 +84,16 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: '/images/logonbg.png',
-    shortcut: '/images/logonbg.png',
-    apple: '/images/logonbg.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
+  manifest: '/site.webmanifest',
   alternates: {
     canonical: "https://oceanparadise.do",
     languages: {
@@ -96,7 +103,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
-    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
+    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$169,500",
     url: "https://oceanparadise.do",
     siteName: "Ocean Paradise Beach Condos",
     images: [
@@ -120,7 +127,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana",
-    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$147,000",
+    description: "Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$169,500",
     images: ["/newhero-poster.jpg"],
     creator: "@oceanparadise",
     site: "@oceanparadise",
@@ -137,7 +144,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: '6OI0qvdOfukll-BwxNB7cqdTaoFi3KG4wrN4-FgG5lU',
+    google: 'sPHfBa5bHmafAwJ4z8nvMQPC255ZYshQbvuh-X_w8Ow',
   },
 };
 
@@ -147,6 +154,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: '#0891b2',
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
@@ -186,17 +194,29 @@ export default function RootLayout({
             __html: JSON.stringify(faqData),
           }}
         />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`}
+            </Script>
+          </>
+        )}
       </head>
       <body className="min-h-screen overflow-x-hidden font-sans bg-luxury-white dark:bg-midnight-50 text-gray-900 dark:text-dark-ocean-800 transition-colors duration-300">
-        <LanguageProvider>
-          <Header />
-          <ErrorBoundary>
+        <ErrorBoundary>
+          <LanguageProvider>
+            <Header />
             <main>
               {children}
             </main>
-          </ErrorBoundary>
-          <Footer />
-        </LanguageProvider>
+            <Footer />
+            <WhatsAppFloat />
+          </LanguageProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );

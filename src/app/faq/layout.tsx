@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     images: ['/og-faq.jpg'],
   },
   alternates: {
-    canonical: '/faq',
+    canonical: 'https://oceanparadise.do/faq',
     languages: {
       'en-US': '/en/faq',
       'es-DO': '/es/faq',

@@ -297,7 +297,7 @@ function PropertiesPageContent() {
   
   const filterOptions = useMemo(() => ({
     blocks: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'],
-    types: ['studio', '1-bedroom', '2-bedroom', '3-bedroom', 'penthouse'],
+    types: ['studio', '1-bedroom', '2-bedroom', 'penthouse'],
     floors: [1, 2, 3, 4],
     views: ['ocean', 'pool', 'garden', 'partial-ocean'],
     priceRange: { min: 100000, max: 2000000 },
@@ -389,7 +389,7 @@ function PropertiesPageContent() {
   return (
     <div className="min-h-screen bg-white">
       {/* SEO Optimized Hero Section */}
-      <section className="relative h-[45vh] bg-gradient-ocean flex items-center justify-center">
+      <section className="relative h-[45vh] supports-[height:1dvh]:h-[45dvh] bg-gradient-ocean flex items-center justify-center">
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1

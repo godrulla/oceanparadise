@@ -14,12 +14,12 @@ const contactFormSchema = z.object({
   lastName: z.string().min(2, 'Last name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
   phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-  inquiryType: z.enum(['general', 'sales', 'investment', 'tour', 'other']),
+  inquiryType: z.enum(['general', 'sales', 'investment', 'tour', 'financing', 'construction', 'other']),
   budget: z.string().optional(),
   preferredContact: z.enum(['email', 'phone', 'whatsapp']).optional(),
   timeline: z.string().optional(),
   message: z.string().min(10, 'Message must be at least 10 characters'),
-  consent: z.boolean().refine(val => val === true, 'Consent is required'),
+  agreeToContact: z.boolean().refine(val => val === true, 'Consent is required'),
 });
 
 // Rate limiting function (max 5 requests per hour per IP)
@@ -68,12 +68,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // HTML-escape utility to prevent XSS in email templates
+    const escapeHtml = (str: string): string => {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    };
+
     // Prepare inquiry type label
     const inquiryTypeLabels: Record<string, string> = {
       general: 'General Inquiry',
       sales: 'Sales Inquiry',
       investment: 'Investment Opportunity',
       tour: 'Property Tour Request',
+      financing: 'Financing Information',
+      construction: 'Construction Updates',
       other: 'Other',
     };
 
@@ -111,9 +123,9 @@ export async function POST(request: NextRequest) {
               <div class="field">
                 <div class="field-label">Contact Information</div>
                 <div class="field-value">
-                  <strong>${validatedData.firstName} ${validatedData.lastName}</strong><br>
-                  Email: <a href="mailto:${validatedData.email}">${validatedData.email}</a><br>
-                  Phone: <a href="tel:${validatedData.phone}">${validatedData.phone}</a>
+                  <strong>${escapeHtml(validatedData.firstName)} ${escapeHtml(validatedData.lastName)}</strong><br>
+                  Email: <a href="mailto:${escapeHtml(validatedData.email)}">${escapeHtml(validatedData.email)}</a><br>
+                  Phone: <a href="tel:${escapeHtml(validatedData.phone)}">${escapeHtml(validatedData.phone)}</a>
                 </div>
               </div>
 
@@ -125,7 +137,7 @@ export async function POST(request: NextRequest) {
               ${validatedData.budget ? `
                 <div class="field">
                   <div class="field-label">Budget Range</div>
-                  <div class="field-value">${validatedData.budget}</div>
+                  <div class="field-value">${escapeHtml(validatedData.budget)}</div>
                 </div>
               ` : ''}
 
@@ -139,13 +151,13 @@ export async function POST(request: NextRequest) {
               ${validatedData.timeline ? `
                 <div class="field">
                   <div class="field-label">Timeline</div>
-                  <div class="field-value">${validatedData.timeline}</div>
+                  <div class="field-value">${escapeHtml(validatedData.timeline)}</div>
                 </div>
               ` : ''}
 
               <div class="field">
                 <div class="field-label">Message</div>
-                <div class="field-value">${validatedData.message}</div>
+                <div class="field-value">${escapeHtml(validatedData.message)}</div>
               </div>
 
               <hr style="border: 1px solid #e5e7eb; margin: 20px 0;">
@@ -166,7 +178,7 @@ export async function POST(request: NextRequest) {
     const salesEmail = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
       to: process.env.CONTACT_EMAIL || 'info@oceanparadise.do',
-      subject: `${['sales', 'investment', 'tour'].includes(validatedData.inquiryType) ? '⚡ HIGH PRIORITY - ' : ''}New Contact: ${validatedData.firstName} ${validatedData.lastName} - ${inquiryLabel}`,
+      subject: `${['sales', 'investment', 'tour', 'financing'].includes(validatedData.inquiryType) ? '⚡ HIGH PRIORITY - ' : ''}New Contact: ${escapeHtml(validatedData.firstName)} ${escapeHtml(validatedData.lastName)} - ${inquiryLabel}`,
       html: salesEmailHtml,
       replyTo: validatedData.email,
     });
@@ -192,15 +204,15 @@ export async function POST(request: NextRequest) {
               <p>Ocean Paradise Beach Condos</p>
             </div>
             <div class="content">
-              <p>Dear ${validatedData.firstName},</p>
+              <p>Dear ${escapeHtml(validatedData.firstName)},</p>
 
               <p>Thank you for your interest in Ocean Paradise Beach Condos. We have received your inquiry and our team will get back to you within 24 hours.</p>
 
               <p><strong>Your Inquiry Details:</strong></p>
               <ul>
                 <li>Inquiry Type: ${inquiryLabel}</li>
-                <li>Email: ${validatedData.email}</li>
-                <li>Phone: ${validatedData.phone}</li>
+                <li>Email: ${escapeHtml(validatedData.email)}</li>
+                <li>Phone: ${escapeHtml(validatedData.phone)}</li>
                 ${validatedData.preferredContact ? `<li>Preferred Contact: ${validatedData.preferredContact.toUpperCase()}</li>` : ''}
               </ul>
 
@@ -216,7 +228,7 @@ export async function POST(request: NextRequest) {
                 <p><strong>Ocean Paradise Beach Condos</strong><br>
                 Uvero Alto, Punta Cana, Dominican Republic<br>
                 Email: info@oceanparadise.do<br>
-                Phone: +1 (809) XXX-XXXX</p>
+                Phone: +1 (809) 860-0000</p>
               </div>
             </div>
           </div>

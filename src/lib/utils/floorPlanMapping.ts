@@ -104,13 +104,3 @@ export function formatModelTypeName(modelType: string): string {
   
   return names[modelType] || modelType.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
-
-// Check if a floor plan exists (placeholder for actual file checking)
-export function floorPlanExists(path: string | string[]): boolean {
-  // In a real implementation, this would check if the file exists
-  // For now, return true for mapped floor plans
-  if (Array.isArray(path)) {
-    return path.every(p => Object.values(floorPlanMapping).flat().includes(p));
-  }
-  return Object.values(floorPlanMapping).flat().includes(path);
-}

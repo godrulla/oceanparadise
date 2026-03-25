@@ -78,7 +78,7 @@ export default function LocationClient() {
   return (
     <div className="min-h-screen bg-white">
       {/* SEO Optimized Hero Header */}
-      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 text-white flex items-center justify-center">
+      <section className="relative h-[50vh] supports-[height:1dvh]:h-[50dvh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 text-white flex items-center justify-center">
         {/* Back to Home - Top Left */}
         <div className="absolute top-24 left-4 md:left-8 z-10">
           <Link 

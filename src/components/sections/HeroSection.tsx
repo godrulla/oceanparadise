@@ -18,7 +18,7 @@ export default function HeroSection({
   return (
     <section 
       id="hero-section" 
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-screen supports-[height:100dvh]:h-dvh flex items-center justify-center overflow-hidden"
       role="banner"
       aria-label="Ocean Paradise Hero Section"
     >
@@ -129,30 +129,27 @@ export default function HeroSection({
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div
+      <motion.button
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10"
-        role="button"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center text-white/70 bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full"
         aria-label="Scroll to explore more content"
+        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
       >
-        <div className="flex flex-col items-center text-white/70">
-          <span className="text-xs sm:text-sm mb-2 uppercase tracking-wide">{t.hero.scroll}</span>
+        <span className="text-xs sm:text-sm mb-2 uppercase tracking-wide">{t.hero.scroll}</span>
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center"
+        >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
+            animate={{ y: [2, 18, 2] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center cursor-pointer"
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            <motion.div
-              animate={{ y: [2, 18, 2] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-1 h-3 bg-white/60 rounded-full mt-2"
-            />
-          </motion.div>
-        </div>
-      </motion.div>
+            className="w-1 h-3 bg-white/60 rounded-full mt-2"
+          />
+        </motion.div>
+      </motion.button>
     </section>
   );
 }

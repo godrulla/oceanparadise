@@ -179,7 +179,7 @@ export default function InvestmentPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
+      <section className="relative h-[50vh] supports-[height:1dvh]:h-[50dvh] bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1
@@ -320,7 +320,7 @@ export default function InvestmentPage() {
                       <span className="font-semibold text-gray-700">{plan.ideal}</span>
                     </div>
                   </div>
-                  <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg w-full text-center block transition-colors duration-300">
+                  <Link href="/contact" className="bg-ocean-700 hover:bg-ocean-800 text-white font-bold py-3 px-6 rounded-lg w-full text-center block transition-colors duration-300">
                     {t.investment.plans.learnMore}
                   </Link>
                 </div>
@@ -357,9 +357,9 @@ export default function InvestmentPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
-                className="bg-gradient-to-br from-blue-50 to-ocean-50 p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
+                className="bg-gradient-to-br from-ocean-50 to-silver-50 p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
               >
-                <div className="text-4xl text-blue-600 mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="text-4xl text-ocean-600 mb-4 group-hover:scale-110 transition-transform duration-300">
                   {benefit.icon}
                 </div>
                 <h3 className="text-xl font-serif font-bold text-ocean-800 mb-3">
@@ -371,7 +371,7 @@ export default function InvestmentPage() {
                 <ul className="space-y-2">
                   {benefit.benefits.map((item, idx) => (
                     <li key={idx} className="flex items-center text-sm text-gray-700">
-                      <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                      <span className="w-2 h-2 bg-ocean-500 rounded-full mr-3"></span>
                       {item}
                     </li>
                   ))}
@@ -409,7 +409,7 @@ export default function InvestmentPage() {
                   <div className="border-t pt-3">
                     <div className="flex justify-between items-center">
                       <span className="text-gray-700 font-medium">{t.investment.confotur.taxSavings.labels.estimatedSavings}</span>
-                      <span className="text-2xl font-bold text-blue-600">{tax.estimatedSavings}</span>
+                      <span className="text-2xl font-bold text-ocean-600">{tax.estimatedSavings}</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">{tax.description}</p>
                   </div>
@@ -417,17 +417,17 @@ export default function InvestmentPage() {
               ))}
             </div>
 
-            <div className="bg-blue-100 p-6 rounded-lg text-center">
-              <h4 className="text-xl font-bold text-blue-800 mb-2">{t.investment.confotur.taxSavings.totalSavings.title}</h4>
-              <div className="text-4xl font-bold text-blue-600 mb-2">{t.investment.confotur.taxSavings.totalSavings.amount}</div>
-              <p className="text-blue-700 text-sm">{t.investment.confotur.taxSavings.totalSavings.subtitle}</p>
-              <p className="text-blue-600 text-xs mt-2">
+            <div className="bg-ocean-100 p-6 rounded-lg text-center">
+              <h4 className="text-xl font-bold text-ocean-800 mb-2">{t.investment.confotur.taxSavings.totalSavings.title}</h4>
+              <div className="text-4xl font-bold text-ocean-600 mb-2">{t.investment.confotur.taxSavings.totalSavings.amount}</div>
+              <p className="text-ocean-700 text-sm">{t.investment.confotur.taxSavings.totalSavings.subtitle}</p>
+              <p className="text-ocean-600 text-xs mt-2">
                 {t.investment.confotur.taxSavings.totalSavings.disclaimer}
               </p>
             </div>
 
             <div className="mt-8 text-center">
-              <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center">
+              <Link href="/contact" className="bg-ocean-700 hover:bg-ocean-800 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center">
                 <FaInfoCircle className="mr-2" />
                 {t.investment.confotur.taxSavings.cta}
               </Link>
@@ -501,7 +501,7 @@ export default function InvestmentPage() {
               {t.investment.cta.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 inline-flex items-center">
+              <Link href="/contact" className="bg-ocean-700 hover:bg-ocean-800 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300 inline-flex items-center">
                 <FaHandshake className="mr-2" />
                 {t.investment.cta.scheduleConsultation}
               </Link>

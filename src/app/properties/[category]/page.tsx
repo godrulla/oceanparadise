@@ -142,7 +142,7 @@ export default function PropertyCategoryPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[50vh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
+      <section className="relative h-[50vh] supports-[height:1dvh]:h-[50dvh] bg-gradient-to-r from-ocean-900 to-ocean-700 flex items-center justify-center">
         <div className="absolute inset-0">
           <Image
             src={category.hero}

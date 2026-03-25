@@ -12,6 +12,7 @@ import ImageGalleryModal, { useImageGallery } from '@/components/ui/ImageGallery
 import { getPropertyGalleryImages } from '@/lib/utils/imageMapping';
 import { getFloorPlanPath } from '@/lib/utils/floorPlanMapping';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useFavorites } from '@/hooks/useFavorites';
 
 // View label utility function - now using translations in component
 
@@ -57,6 +58,7 @@ export default function PropertyDetailPage() {
   const params = useParams();
   const property = getPropertyById(params.id as string);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const { isFavorite, toggleFavorite } = useFavorites();
   
   // Get property images using the new comprehensive image mapping
   const propertyImages = property ? getPropertyGalleryImages(property) : [];
@@ -101,8 +103,59 @@ export default function PropertyDetailPage() {
     return `/contact?${params.toString()}`;
   };
 
+  const siteUrl = 'https://oceanparadise.do';
+  const propertyUrl = `${siteUrl}/properties/detail/${property.id}`;
+  const primaryImage = propertyImages[0]?.src
+    ? `${siteUrl}${propertyImages[0].src}`
+    : `${siteUrl}/images/hero-render.jpg`;
+
+  const schemaOrg = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: property.name,
+    description: property.description || getEnhancedDescription(property, t),
+    url: propertyUrl,
+    image: primaryImage,
+    offers: {
+      '@type': 'Offer',
+      price: property.price,
+      priceCurrency: 'USD',
+      availability: property.available
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/SoldOut',
+      url: propertyUrl,
+    },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Type', value: property.type },
+      { '@type': 'PropertyValue', name: 'Size', value: `${property.size} m²` },
+      { '@type': 'PropertyValue', name: 'Floor', value: property.floor },
+      { '@type': 'PropertyValue', name: 'Block', value: property.block },
+      { '@type': 'PropertyValue', name: 'View', value: property.view },
+      { '@type': 'PropertyValue', name: 'Bathrooms', value: property.bathrooms },
+    ],
+    location: {
+      '@type': 'Place',
+      name: 'Ocean Paradise Beach Condos',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Uvero Alto',
+        addressLocality: 'Punta Cana',
+        addressCountry: 'DO',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 18.7896,
+        longitude: -68.4543,
+      },
+    },
+  };
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white pb-20 lg:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+      />
       {/* Spacer for fixed header */}
       <div className="h-16 lg:h-20"></div>
       
@@ -118,25 +171,34 @@ export default function PropertyDetailPage() {
               {t.propertyDetail.backToProperties}
             </Link>
             <div className="flex items-center space-x-2">
-              <button 
-                className="p-2 text-warm-gray-400 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
-                title="Add to favorites"
+              <button
+                className={`p-2 transition-colors rounded-lg hover:bg-ocean-50 ${
+                  isFavorite(property.id) ? 'text-coral-500 hover:text-coral-600' : 'text-warm-gray-400 hover:text-ocean-600'
+                }`}
+                title={isFavorite(property.id) ? 'Remove from favorites' : 'Add to favorites'}
+                onClick={() => toggleFavorite(property.id)}
               >
                 <FaHeart className="text-xl" />
               </button>
               <button 
                 className="p-2 text-warm-gray-400 hover:text-ocean-600 transition-colors rounded-lg hover:bg-ocean-50"
                 title="Share property"
-                onClick={() => {
-                  if (navigator.share) {
-                    navigator.share({
-                      title: property.name,
-                      text: property.description || `Check out this property: ${property.name}`,
-                      url: window.location.href,
-                    });
-                  } else {
+                onClick={async () => {
+                  if (typeof navigator !== 'undefined' && navigator.share) {
+                    try {
+                      await navigator.share({
+                        title: property.name,
+                        text: property.description || `Check out this property: ${property.name}`,
+                        url: window.location.href,
+                      });
+                    } catch (err) {
+                      // User cancelled or share failed — fall through to clipboard
+                      if (err instanceof Error && err.name !== 'AbortError') {
+                        navigator.clipboard?.writeText(window.location.href);
+                      }
+                    }
+                  } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
                     navigator.clipboard.writeText(window.location.href);
-                    // You could add a toast notification here
                   }
                 }}
               >
@@ -150,13 +212,13 @@ export default function PropertyDetailPage() {
       {/* Full-Width Image Gallery */}
       <section className="relative">
         {/* Main Image - Full Width */}
-        <div className="relative w-full h-[60vh] md:h-[70vh] overflow-hidden">
+        <div className="relative w-full h-[60vh] supports-[height:1dvh]:h-[60dvh] md:h-[70vh] md:supports-[height:1dvh]:h-[70dvh] overflow-hidden">
           <div 
             className="absolute inset-0 cursor-pointer group"
             onClick={() => imageGallery.openGallery(selectedImageIndex)}
           >
             <Image
-              src={propertyImages[selectedImageIndex]?.src || '/images/hero/hero-render-01.jpg'}
+              src={propertyImages[selectedImageIndex]?.src || '/images/hero-render.jpg'}
               alt={propertyImages[selectedImageIndex]?.alt || property.name}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -505,9 +567,9 @@ export default function PropertyDetailPage() {
                     <FaPhone className="text-ocean-600 mr-3" />
                     <span className="text-gray-700">{t.contact.methods.dr}: +1 (809) 860-0000</span>
                   </a>
-                  <a href="tel:+17867865352" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
+                  <a href="tel:+18552662326" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaPhone className="text-ocean-600 mr-3" />
-                    <span className="text-gray-700">{t.contact.methods.us}: +1 (786) 786-5352</span>
+                    <span className="text-gray-700">{t.contact.methods.us}: 855-266-2326</span>
                   </a>
                   <a href="https://wa.me/18098600000" className="flex items-center p-3 bg-luxury-white rounded-xl hover:shadow-md border border-warm-gray-100 transition-shadow">
                     <FaWhatsapp className="text-green-600 mr-3" />
@@ -560,6 +622,19 @@ export default function PropertyDetailPage() {
             </motion.div>
           </div>
         </section>
+      )}
+
+      {/* Sticky Mobile CTA Bar */}
+      {property.available && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-luxury-white/95 backdrop-blur-md border-t border-warm-gray-200 px-4 py-3 flex items-center justify-between shadow-luxury">
+          <div>
+            <div className="text-lg font-bold text-ocean-700">{formatPrice(property.price)}</div>
+            <div className="text-xs text-warm-gray-500">{property.type.replace('-', ' ')}</div>
+          </div>
+          <Link href={createContactUrl('schedule-viewing')} className="bg-ocean-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-ocean-800 transition-colors">
+            {t.propertyDetail.scheduleViewing}
+          </Link>
+        </div>
       )}
 
       {/* Image Gallery Modal */}

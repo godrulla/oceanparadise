@@ -5,36 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import propertiesData from '@/lib/data/properties.json';
-
-// --- Logic moved from properties.ts to fix import errors ---
-
-interface Property {
-  id: string;
-  name: string;
-  type: 'studio' | '1-bedroom' | '2-bedroom' | '3-bedroom' | 'penthouse';
-  modelType?: 'compact-studio' | 'extended-studio' | 'standard-1br' | 'premium-1br' | 'corner-1br' | 'luxury-1br' | 'standard-2br' | 'corner-2br' | 'standard-penthouse' | 'premium-penthouse';
-  price: number;
-  size: number;
-  floor: number;
-  block: string;
-  features: string[];
-  images: string[];
-  available: boolean;
-  featured: boolean;
-  description?: string;
-  floorPlan?: string | string[];
-  view: 'ocean' | 'garden' | 'pool' | 'partial-ocean';
-  bathrooms: number;
-  balcony: boolean;
-  parking: boolean;
-  pricePerSqm?: number;
-  sqFt?: number;
-  interestedParties?: number;
-  estimatedROI?: number;
-  cornerUnit?: boolean;
-  floorPremium?: number;
-  availableViews?: ('ocean' | 'garden' | 'pool' | 'partial-ocean')[];
-}
+import { type Property } from '@/lib/data/properties';
 
 interface BuildingData {
   total: number;

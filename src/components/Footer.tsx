@@ -48,7 +48,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-ocean-950 dark:bg-midnight-50 text-white dark:text-dark-ocean-800 py-12 transition-colors duration-300">
+    <footer className="bg-ocean-950 dark:bg-midnight-50 text-white dark:text-dark-ocean-800 py-12 pb-[calc(3rem+env(safe-area-inset-bottom))] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-ocean-800 dark:border-midnight-300 pb-8 mb-8">
           {/* Company Info */}
@@ -83,7 +83,7 @@ export default function Footer() {
             <h3 className="text-xl font-semibold mb-4 text-white dark:text-dark-ocean-700">{t.footer.contactUs}</h3>
             <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">Email: sales@oceanparadiserd.com</p>
             <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">DR: +1 (809) 860-0000</p>
-            <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">US: +1 (786) 786-5352</p>
+            <p className="text-ocean-200 dark:text-dark-ocean-500 mb-2">US & Canada: 855-266-2326</p>
             <p className="text-ocean-200 dark:text-dark-ocean-500">Uvero Alto, Punta Cana, DR</p>
             <div className="flex space-x-4 mt-6">
               <a 

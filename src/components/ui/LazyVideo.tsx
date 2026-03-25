@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useState, useCallback } from 'react';
+import { useIsMobile } from '@/hooks/useIsMobile';
 
 interface LazyVideoProps {
   src: string;
@@ -34,22 +35,9 @@ export default function LazyVideo({
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isIntersecting, setIsIntersecting] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile();
   const [isLoaded, setIsLoaded] = useState(false);
   const [videoError, setVideoError] = useState(false);
-
-  // Detect mobile device
-  useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      setIsMobile(mobile);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   // Intersection Observer for lazy loading
   useEffect(() => {
@@ -93,11 +81,11 @@ export default function LazyVideo({
       const playVideo = async () => {
         try {
           await videoRef.current?.play();
-        } catch {
+        } catch (err) {
           // Autoplay blocked - try again after a short delay for mobile
           setTimeout(() => {
-            videoRef.current?.play().catch(() => {
-              // Still blocked, user interaction required
+            videoRef.current?.play().catch((retryErr) => {
+              if (retryErr.name !== 'AbortError') console.warn('Video autoplay blocked:', retryErr.message);
             });
           }, 100);
         }
@@ -123,8 +111,8 @@ export default function LazyVideo({
     // When video source is set and we want autoplay
     const handleLoadedData = () => {
       if (autoPlay) {
-        video.play().catch(() => {
-          // Autoplay blocked, that's fine
+        video.play().catch((err) => {
+          if (err.name !== 'AbortError') console.warn('Video autoplay blocked:', err.message);
         });
       }
     };
@@ -132,8 +120,8 @@ export default function LazyVideo({
     // Mobile fallback: try to play on first user interaction
     const handleTouchStart = () => {
       if (autoPlay && video.paused) {
-        video.play().catch(() => {
-          // Still blocked
+        video.play().catch((err) => {
+          if (err.name !== 'AbortError') console.warn('Video autoplay blocked:', err.message);
         });
       }
     };

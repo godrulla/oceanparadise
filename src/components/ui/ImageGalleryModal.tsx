@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { FaTimes, FaChevronLeft, FaChevronRight, FaExpand, FaDownload } from 'react-icons/fa';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 interface ImageGalleryModalProps {
   images: string[];
@@ -24,6 +25,8 @@ export default function ImageGalleryModal({
   const [isZoomed, setIsZoomed] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  useBodyScrollLock(isOpen);
 
   // Update current index when initialIndex changes
   useEffect(() => {
@@ -69,13 +72,10 @@ export default function ImageGalleryModal({
 
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
-      // Prevent body scroll when modal is open
-      document.body.style.overflow = 'hidden';
     }
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
     };
   }, [isOpen, onClose, goToNext, goToPrevious]);
 
@@ -136,6 +136,9 @@ export default function ImageGalleryModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-50 bg-midnight-900/90 backdrop-blur-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${propertyName} image gallery`}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -210,15 +213,17 @@ export default function ImageGalleryModal({
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white opacity-70 hover:opacity-100 hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
               title="Previous image"
+              aria-label="Previous image"
             >
               <FaChevronLeft className="text-2xl" />
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white opacity-70 hover:opacity-100 hover:bg-white/10 rounded-full transition-all duration-200 hover:scale-110"
               title="Next image"
+              aria-label="Next image"
             >
               <FaChevronRight className="text-2xl" />
             </button>

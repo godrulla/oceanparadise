@@ -1,16 +1,16 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import Image from 'next/image';
 import HeroSection from "../components/sections/HeroSection";
 import PropertyPreview from "../components/sections/PropertyPreview";
 import Link from "next/link";
-import { FaUmbrellaBeach, FaWater, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone } from 'react-icons/fa';
+import { FaUmbrellaBeach, FaWater, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
-import { useContactForm } from '../hooks/useContactForm';
 import { useLazySection } from '../hooks/useLazyLoad';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 // Dynamic imports for heavy components
 const MapComponent = dynamic(() => import('../components/ui/MapComponent').catch(() => {
@@ -37,18 +37,40 @@ const MapComponent = dynamic(() => import('../components/ui/MapComponent').catch
 });
 
 export default function HomePage() {
-  const contactForm = useContactForm();
   const amenitiesSection = useLazySection({ rootMargin: '300px' });
   const locationSection = useLazySection({ rootMargin: '200px' });
   const { t, language } = useLanguage();
+  const shouldReduceMotion = useReducedMotion();
+
+  const [homeFormData, setHomeFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    inquiryType: 'general' as string,
+    message: '',
+    preferredContact: 'email' as string,
+    agreeToContact: true,
+  });
+  const [homeFormStatus, setHomeFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = await contactForm.submitForm();
-    if (success) {
-      alert('Thank you for your message! We will contact you soon.');
-    } else {
-      alert('There was an error sending your message. Please try again.');
+    setHomeFormStatus('submitting');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(homeFormData),
+      });
+      if (response.ok) {
+        setHomeFormStatus('success');
+        setHomeFormData({ firstName: '', lastName: '', email: '', phone: '', inquiryType: 'general', message: '', preferredContact: 'email', agreeToContact: true });
+      } else {
+        setHomeFormStatus('error');
+      }
+    } catch {
+      setHomeFormStatus('error');
     }
   };
 
@@ -108,7 +130,7 @@ export default function HomePage() {
               className="relative"
             >
               <Image
-                src="/pooloceanview.jpg"
+                src="/images/new-updates/06-pool-palm-trees.jpg"
                 alt={language === 'en' 
                   ? "Ocean Paradise Uvero Alto Condominios frente al mar - Pool and ocean view" 
                   : "Ocean Paradise Uvero Alto Condominios frente al mar - Vista piscina y océano"}
@@ -235,7 +257,7 @@ export default function HomePage() {
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  transition={{ duration: shouldReduceMotion ? 0.2 : 0.5, delay: shouldReduceMotion ? 0 : 0.3 + index * 0.1 }}
                   className="bg-ocean-50 dark:bg-midnight-200 p-6 rounded-lg text-center hover:shadow-lg dark:hover:shadow-midnight-400/20 transition-all duration-300"
                 >
                   <amenity.icon className="text-4xl text-ocean-600 mx-auto mb-4" />
@@ -286,49 +308,80 @@ export default function HomePage() {
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
               <h3 className="text-2xl font-serif font-bold mb-6 dark:text-dark-ocean-700">{t.contact.form.title}</h3>
+
+              {homeFormStatus === 'success' && (
+                <div className="mb-6 p-4 bg-emerald-500/20 border border-emerald-400/30 rounded-lg flex items-center gap-3">
+                  <FaCheckCircle className="text-emerald-300 flex-shrink-0" />
+                  <p className="text-emerald-100 text-sm">{t.forms?.messageSent || 'Thank you! We will contact you soon.'}</p>
+                </div>
+              )}
+              {homeFormStatus === 'error' && (
+                <div className="mb-6 p-4 bg-red-500/20 border border-red-400/30 rounded-lg flex items-center gap-3">
+                  <FaExclamationTriangle className="text-red-300 flex-shrink-0" />
+                  <p className="text-red-100 text-sm">{t.forms?.messageError || 'Error sending message. Please try again.'}</p>
+                </div>
+              )}
+
               <form onSubmit={handleFormSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <input
                     type="text"
-                    name="name"
-                    placeholder={t.contact.form.name}
-                    value={contactForm.data.name}
-                    onChange={(e) => contactForm.updateField('name', e.target.value)}
+                    name="firstName"
+                    placeholder={t.contact.form.firstName || 'First Name'}
+                    value={homeFormData.firstName}
+                    onChange={(e) => setHomeFormData(prev => ({ ...prev, firstName: e.target.value }))}
                     className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
                     required
+                    minLength={2}
                   />
+                  <input
+                    type="text"
+                    name="lastName"
+                    placeholder={t.contact.form.lastName || 'Last Name'}
+                    value={homeFormData.lastName}
+                    onChange={(e) => setHomeFormData(prev => ({ ...prev, lastName: e.target.value }))}
+                    className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
+                    required
+                    minLength={2}
+                  />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <input
                     type="email"
                     name="email"
                     placeholder={t.contact.form.email}
-                    value={contactForm.data.email}
-                    onChange={(e) => contactForm.updateField('email', e.target.value)}
+                    value={homeFormData.email}
+                    onChange={(e) => setHomeFormData(prev => ({ ...prev, email: e.target.value }))}
                     className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
                     required
                   />
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder={t.contact.form.phone}
+                    value={homeFormData.phone}
+                    onChange={(e) => setHomeFormData(prev => ({ ...prev, phone: e.target.value }))}
+                    className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg placeholder-ocean-200 dark:placeholder-dark-ocean-500 text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300"
+                    required
+                    minLength={10}
+                  />
                 </div>
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder={t.contact.form.phone}
-                  value={contactForm.data.phone}
-                  onChange={(e) => contactForm.updateField('phone', e.target.value)}
-                  className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
-                />
                 <textarea
                   name="message"
                   placeholder={t.contact.form.message}
-                  value={contactForm.data.message}
-                  onChange={(e) => contactForm.updateField('message', e.target.value)}
+                  value={homeFormData.message}
+                  onChange={(e) => setHomeFormData(prev => ({ ...prev, message: e.target.value }))}
                   rows={4}
                   className="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg placeholder-ocean-200 text-white focus:outline-none focus:border-ocean-400"
+                  required
+                  minLength={10}
                 />
                 <button
                   type="submit"
-                  disabled={contactForm.isSubmitting}
+                  disabled={homeFormStatus === 'submitting'}
                   className="w-full btn-hero-primary disabled:opacity-50 dark:bg-ocean-600 dark:hover:bg-ocean-700 transition-colors duration-300"
                 >
-                  {contactForm.isSubmitting ? t.contact.form.sending : t.contact.form.send}
+                  {homeFormStatus === 'submitting' ? t.contact.form.sending : t.contact.form.send}
                 </button>
               </form>
             </motion.div>
@@ -356,9 +409,9 @@ export default function HomePage() {
                   <FaPhone className="text-xl" />
                   <span>{t.contact.methods.dr}: +1 (809) 860-0000</span>
                 </a>
-                <a href="tel:+17867865352" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
+                <a href="tel:+18552662326" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaPhone className="text-xl" />
-                  <span>{t.contact.methods.us}: +1 (786) 786-5352</span>
+                  <span>{t.contact.methods.us}: 855-266-2326</span>
                 </a>
                 <a href="https://wa.me/18098600000" className="flex items-center space-x-3 text-ocean-100 dark:text-dark-ocean-600 hover:text-white dark:hover:text-dark-ocean-700 transition-colors">
                   <FaWhatsapp className="text-xl" />

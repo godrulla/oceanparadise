@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+
 html,
 body {
   margin: 0;
@@ -178,11 +185,13 @@ body {
 
   /* Floating Action Button - Crystal Glass */
   .btn-glass-floating {
-    @apply fixed bottom-8 right-8 w-14 h-14 flex items-center justify-center;
+    @apply fixed w-14 h-14 flex items-center justify-center;
     @apply backdrop-blur-xl border text-white rounded-full;
     @apply hover:scale-110 hover:shadow-2xl;
     @apply transition-all duration-300 ease-out;
     @apply focus:outline-none focus:ring-4;
+    bottom: calc(2rem + var(--sab));
+    right: 2rem;
     background-color: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.2);
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -217,27 +226,35 @@ body {
     --tw-ring-color: rgba(255, 255, 255, 0.2);
   }
 
-  /* Legacy Button Support - Maintained for Compatibility */
+  /* Solid Buttons for Light Backgrounds */
   .btn-primary {
-    @apply btn-glass-primary;
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply bg-ocean-700 text-white rounded-md;
+    @apply hover:bg-ocean-800 hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4 focus:ring-ocean-500/30;
   }
-  
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium;
+    @apply bg-transparent text-ocean-700 border border-ocean-300 rounded-md;
+    @apply hover:bg-ocean-50 hover:border-ocean-400 hover:shadow-md hover:-translate-y-0.5;
+    @apply transition-all duration-300 ease-out;
+    @apply focus:outline-none focus:ring-4 focus:ring-ocean-500/20;
+  }
+
   .btn-crystal-grey {
     @apply btn-glass-secondary;
   }
-  
+
   .btn-primary-luxury {
     @apply btn-glass-luxury;
   }
-  
+
   .btn-primary-luxury-dark {
     @apply btn-glass-luxury-dark;
   }
 
-  .btn-secondary {
-    @apply btn-glass-tertiary;
-  }
-  
   .btn-secondary-dark {
     @apply btn-glass-tertiary-dark;
   }

@@ -219,8 +219,8 @@ export const getFeaturedProperties = (): Property[] => {
   }
   
   // Priority 2: Very affordable 1-bedroom with garden views
-  const affordableOneBed = available.find(p => 
-    p.id === 'd-102' // 1-bedroom with garden, ground floor, $147,100
+  const affordableOneBed = available.find(p =>
+    p.id === 'e-102' || p.id === 'd-103' // 1-bedroom with garden, ground floor, $169,500
   );
   if (affordableOneBed) {
     featured.push(affordableOneBed);
@@ -291,13 +291,8 @@ export const getPropertyById = (id: string): Property | undefined => {
 
 export const getRelatedProperties = (currentId: string, type: Property['type'], limit: number = 3): Property[] => {
   return allProperties
-    .filter(property => property.id !== currentId && property.type === type)
+    .filter(property => property.id !== currentId && property.type === type && property.available)
     .slice(0, limit);
-};
-
-// Additional utility functions for properties page
-export const getAllRealProperties = (): Property[] => {
-  return allProperties;
 };
 
 export const searchAllProperties = (query: string): Property[] => {

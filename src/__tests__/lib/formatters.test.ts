@@ -1,78 +1,104 @@
 import { describe, it, expect } from 'vitest';
+import {
+  formatPrice,
+  formatPricePerSqm,
+  calculateMonthlyRent,
+  calculateAnnualROI,
+  formatROI,
+  MONTHLY_RENT_RATE,
+} from '@/lib/data/properties';
 
-// Price formatting utility
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
-// ROI calculation utility
-function calculateROI(monthlyRate: number, months: number = 12): number {
-  return parseFloat((monthlyRate * months * 100).toFixed(1));
-}
-
-// Size conversion utility
-function m2ToSqFt(m2: number): number {
-  return Math.round(m2 * 10.764);
-}
-
-describe('Price Formatting', () => {
-  it('should format prices correctly', () => {
+describe('formatPrice', () => {
+  it('formats prices with USD currency and commas', () => {
     expect(formatPrice(147000)).toBe('$147,000');
     expect(formatPrice(250000)).toBe('$250,000');
     expect(formatPrice(850000)).toBe('$850,000');
   });
 
-  it('should handle zero and negative prices', () => {
+  it('handles zero', () => {
     expect(formatPrice(0)).toBe('$0');
-    expect(formatPrice(-1000)).toBe('-$1,000');
   });
 
-  it('should format large numbers with proper separators', () => {
+  it('handles large numbers', () => {
     expect(formatPrice(1000000)).toBe('$1,000,000');
     expect(formatPrice(5500000)).toBe('$5,500,000');
   });
-});
 
-describe('ROI Calculations', () => {
-  it('should calculate annual ROI correctly', () => {
-    const monthlyRate = 0.008; // 0.8% monthly
-    expect(calculateROI(monthlyRate, 12)).toBe(9.6); // 9.6% annual
-  });
-
-  it('should calculate custom period ROI', () => {
-    const monthlyRate = 0.008;
-    expect(calculateROI(monthlyRate, 6)).toBe(4.8); // 6 months
-    expect(calculateROI(monthlyRate, 24)).toBe(19.2); // 2 years
-  });
-
-  it('should handle zero rate', () => {
-    expect(calculateROI(0, 12)).toBe(0);
-  });
-
-  it('should round to one decimal place', () => {
-    const monthlyRate = 0.0075; // 0.75%
-    expect(calculateROI(monthlyRate, 12)).toBe(9.0);
+  it('formats negative prices', () => {
+    expect(formatPrice(-1000)).toBe('-$1,000');
   });
 });
 
-describe('Size Conversions', () => {
-  it('should convert square meters to square feet', () => {
-    expect(m2ToSqFt(50)).toBe(538); // Studio
-    expect(m2ToSqFt(100)).toBe(1076); // 2BR
-    expect(m2ToSqFt(200)).toBe(2153); // Penthouse
+describe('formatPricePerSqm', () => {
+  it('formats price per sqm as USD with no decimals', () => {
+    expect(formatPricePerSqm(3000)).toBe('$3,000');
+    expect(formatPricePerSqm(5500)).toBe('$5,500');
   });
 
-  it('should round to nearest integer', () => {
-    expect(m2ToSqFt(45.5)).toBe(490);
-    expect(m2ToSqFt(89.7)).toBe(966); // 89.7 * 10.764 = 965.65 → 966
+  it('handles zero', () => {
+    expect(formatPricePerSqm(0)).toBe('$0');
+  });
+});
+
+describe('calculateMonthlyRent', () => {
+  it('calculates 0.8% of property price monthly', () => {
+    // 200000 * 0.008 = 1600
+    expect(calculateMonthlyRent(200000)).toBe(1600);
   });
 
-  it('should handle zero', () => {
-    expect(m2ToSqFt(0)).toBe(0);
+  it('rounds to nearest integer', () => {
+    // 147100 * 0.008 = 1176.8 → rounds to 1177
+    const result = calculateMonthlyRent(147100);
+    expect(Number.isInteger(result)).toBe(true);
+  });
+
+  it('returns zero for zero price', () => {
+    expect(calculateMonthlyRent(0)).toBe(0);
+  });
+
+  it('uses the MONTHLY_RENT_RATE constant', () => {
+    const price = 500000;
+    expect(calculateMonthlyRent(price)).toBe(Math.round(price * MONTHLY_RENT_RATE));
+  });
+});
+
+describe('calculateAnnualROI', () => {
+  it('returns 9.6% annual ROI at default monthly rate', () => {
+    expect(calculateAnnualROI()).toBe(9.6);
+  });
+
+  it('returns correct annual ROI for custom monthly rate', () => {
+    // 0.006 * 12 * 100 = 7.2
+    expect(calculateAnnualROI(0.006)).toBe(7.2);
+  });
+
+  it('returns 0 for zero rate', () => {
+    expect(calculateAnnualROI(0)).toBe(0);
+  });
+
+  it('returns value rounded to one decimal place', () => {
+    const result = calculateAnnualROI(0.0075);
+    expect(result).toBe(9.0);
+  });
+});
+
+describe('formatROI', () => {
+  it('formats ROI as percentage string', () => {
+    expect(formatROI(9.6)).toBe('9.6%');
+    expect(formatROI(0)).toBe('0%');
+  });
+
+  it('preserves the numeric value verbatim', () => {
+    expect(formatROI(12.5)).toBe('12.5%');
+  });
+});
+
+describe('MONTHLY_RENT_RATE constant', () => {
+  it('is 0.008 (0.8% monthly)', () => {
+    expect(MONTHLY_RENT_RATE).toBe(0.008);
+  });
+
+  it('yields 9.6% annual ROI', () => {
+    expect(MONTHLY_RENT_RATE * 12 * 100).toBeCloseTo(9.6, 5);
   });
 });

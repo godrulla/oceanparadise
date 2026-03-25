@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     images: ['/properties-og.jpg'],
   },
   alternates: {
-    canonical: '/properties',
+    canonical: 'https://oceanparadise.do/properties',
     languages: {
       'en-US': '/en/properties',
       'es-DO': '/es/propiedades',

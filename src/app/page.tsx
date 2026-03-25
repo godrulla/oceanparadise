@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     images: ['/og-image.jpg'],
   },
   alternates: {
-    canonical: '/',
+    canonical: 'https://oceanparadise.do/',
     languages: {
       'en-US': '/en',
       'es-DO': '/es',

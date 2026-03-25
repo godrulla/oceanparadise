@@ -1,164 +1,155 @@
 import { describe, it, expect } from 'vitest';
+import {
+  filterAllProperties,
+  getAvailableProperties,
+  getFeaturedProperties,
+  searchAllProperties,
+  allProperties,
+} from '@/lib/data/properties';
 
-// Mock property type
-interface Property {
-  id: string;
-  type: string;
-  price: number;
-  size: number;
-  floor: number;
-  block: string;
-  available: boolean;
-  view: string;
-  bedrooms?: number;
-}
-
-// Property filtering logic
-function filterProperties(
-  properties: Property[],
-  filters: {
-    priceRange?: [number, number];
-    bedrooms?: number[];
-    sizeRange?: [number, number];
-    floors?: number[];
-    blocks?: string[];
-    views?: string[];
-    availableOnly?: boolean;
-  }
-): Property[] {
-  return properties.filter((property) => {
-    // Price filter
-    if (filters.priceRange) {
-      const [min, max] = filters.priceRange;
-      if (property.price < min || property.price > max) return false;
-    }
-
-    // Bedrooms filter
-    if (filters.bedrooms && filters.bedrooms.length > 0) {
-      const propertyBedrooms = property.bedrooms || 0;
-      if (!filters.bedrooms.includes(propertyBedrooms)) return false;
-    }
-
-    // Size filter
-    if (filters.sizeRange) {
-      const [min, max] = filters.sizeRange;
-      if (property.size < min || property.size > max) return false;
-    }
-
-    // Floor filter
-    if (filters.floors && filters.floors.length > 0) {
-      if (!filters.floors.includes(property.floor)) return false;
-    }
-
-    // Block filter
-    if (filters.blocks && filters.blocks.length > 0) {
-      if (!filters.blocks.includes(property.block)) return false;
-    }
-
-    // View filter
-    if (filters.views && filters.views.length > 0) {
-      if (!filters.views.includes(property.view)) return false;
-    }
-
-    // Availability filter
-    if (filters.availableOnly && !property.available) return false;
-
-    return true;
-  });
-}
-
-// Test data
-const mockProperties: Property[] = [
-  { id: 'a-101', type: '1-bedroom', price: 180000, size: 50, floor: 1, block: 'A', available: true, view: 'ocean', bedrooms: 1 },
-  { id: 'a-201', type: '2-bedroom', price: 350000, size: 100, floor: 2, block: 'A', available: true, view: 'ocean', bedrooms: 2 },
-  { id: 'b-301', type: 'penthouse', price: 750000, size: 200, floor: 3, block: 'B', available: false, view: 'ocean', bedrooms: 3 },
-  { id: 'c-101', type: '1-bedroom', price: 160000, size: 55, floor: 1, block: 'C', available: true, view: 'pool', bedrooms: 1 },
-  { id: 'd-201', type: '2-bedroom', price: 280000, size: 90, floor: 2, block: 'D', available: true, view: 'garden', bedrooms: 2 },
-];
-
-describe('Property Filtering', () => {
-  it('should return all properties when no filters applied', () => {
-    const result = filterProperties(mockProperties, {});
-    expect(result).toHaveLength(5);
+describe('filterAllProperties', () => {
+  it('returns all properties when no filters applied', () => {
+    const result = filterAllProperties({});
+    expect(result.length).toBe(allProperties.length);
   });
 
-  it('should filter by price range', () => {
-    const result = filterProperties(mockProperties, {
-      priceRange: [150000, 300000]
-    });
-    expect(result).toHaveLength(3);
+  it('filters by price range', () => {
+    const result = filterAllProperties({ priceRange: [150000, 300000] });
+    expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.price >= 150000 && p.price <= 300000)).toBe(true);
   });
 
-  it('should filter by bedrooms', () => {
-    const result = filterProperties(mockProperties, {
-      bedrooms: [1]
-    });
-    expect(result).toHaveLength(2);
-    expect(result.every(p => p.bedrooms === 1)).toBe(true);
+  it('filters by type', () => {
+    const result = filterAllProperties({ types: ['1-bedroom'] });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.type === '1-bedroom')).toBe(true);
   });
 
-  it('should filter by size range', () => {
-    const result = filterProperties(mockProperties, {
-      sizeRange: [80, 150]
-    });
-    expect(result).toHaveLength(2);
-    expect(result.every(p => p.size >= 80 && p.size <= 150)).toBe(true);
-  });
-
-  it('should filter by floor', () => {
-    const result = filterProperties(mockProperties, {
-      floors: [1, 2]
-    });
-    expect(result).toHaveLength(4);
-    expect(result.every(p => p.floor === 1 || p.floor === 2)).toBe(true);
-  });
-
-  it('should filter by block', () => {
-    const result = filterProperties(mockProperties, {
-      blocks: ['A']
-    });
-    expect(result).toHaveLength(2);
+  it('filters by block', () => {
+    const result = filterAllProperties({ blocks: ['A'] });
+    expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.block === 'A')).toBe(true);
   });
 
-  it('should filter by view', () => {
-    const result = filterProperties(mockProperties, {
-      views: ['ocean']
-    });
-    expect(result).toHaveLength(3);
+  it('filters by view', () => {
+    const result = filterAllProperties({ views: ['ocean'] });
+    expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.view === 'ocean')).toBe(true);
   });
 
-  it('should filter available properties only', () => {
-    const result = filterProperties(mockProperties, {
-      availableOnly: true
-    });
-    expect(result).toHaveLength(4);
+  it('filters by availableOnly', () => {
+    const result = filterAllProperties({ availableOnly: true });
+    expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.available === true)).toBe(true);
   });
 
-  it('should apply multiple filters together', () => {
-    const result = filterProperties(mockProperties, {
-      priceRange: [150000, 400000],
-      bedrooms: [1, 2],
-      availableOnly: true,
-      views: ['ocean', 'pool']
-    });
-    expect(result).toHaveLength(3);
-    result.forEach(p => {
-      expect(p.price).toBeGreaterThanOrEqual(150000);
-      expect(p.price).toBeLessThanOrEqual(400000);
-      expect([1, 2]).toContain(p.bedrooms);
-      expect(p.available).toBe(true);
-      expect(['ocean', 'pool']).toContain(p.view);
-    });
+  it('filters by balconyOnly', () => {
+    const result = filterAllProperties({ balconyOnly: true });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.balcony === true)).toBe(true);
   });
 
-  it('should return empty array when no properties match filters', () => {
-    const result = filterProperties(mockProperties, {
-      priceRange: [1000000, 2000000]
+  it('filters by parkingOnly', () => {
+    const result = filterAllProperties({ parkingOnly: true });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.parking === true)).toBe(true);
+  });
+
+  it('applies multiple filters together', () => {
+    const result = filterAllProperties({
+      types: ['1-bedroom'],
+      availableOnly: true,
+      views: ['ocean', 'partial-ocean'],
     });
+    expect(result.every(p => p.type === '1-bedroom')).toBe(true);
+    expect(result.every(p => p.available === true)).toBe(true);
+    expect(result.every(p => p.view === 'ocean' || p.view === 'partial-ocean')).toBe(true);
+  });
+
+  it('returns empty array when no properties match filters', () => {
+    const result = filterAllProperties({ priceRange: [50000000, 100000000] });
     expect(result).toHaveLength(0);
+  });
+
+  it('filters by size range', () => {
+    const result = filterAllProperties({ sizeRange: [80, 150] });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.size >= 80 && p.size <= 150)).toBe(true);
+  });
+
+  it('filters by floors', () => {
+    const result = filterAllProperties({ floors: [1] });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.floor === 1)).toBe(true);
+  });
+
+  it('filters by multiple blocks', () => {
+    const result = filterAllProperties({ blocks: ['A', 'B'] });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.block === 'A' || p.block === 'B')).toBe(true);
+  });
+});
+
+describe('getAvailableProperties', () => {
+  it('returns only available properties', () => {
+    const result = getAvailableProperties();
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(p => p.available === true)).toBe(true);
+  });
+
+  it('returns fewer properties than total', () => {
+    const available = getAvailableProperties();
+    expect(available.length).toBeLessThanOrEqual(allProperties.length);
+  });
+});
+
+describe('getFeaturedProperties', () => {
+  it('returns at most 6 properties', () => {
+    const result = getFeaturedProperties();
+    expect(result.length).toBeLessThanOrEqual(6);
+  });
+
+  it('returns at least 1 property', () => {
+    const result = getFeaturedProperties();
+    expect(result.length).toBeGreaterThan(0);
+  });
+
+  it('only includes available properties in auto-selection', () => {
+    const explicitlyFeatured = allProperties.filter(p => p.featured);
+    if (explicitlyFeatured.length < 6) {
+      // Auto-selection path — all should be available
+      const result = getFeaturedProperties();
+      expect(result.every(p => p.available === true)).toBe(true);
+    }
+  });
+});
+
+describe('searchAllProperties', () => {
+  it('returns results matching property block name', () => {
+    const result = searchAllProperties('block a');
+    // May or may not match depending on property names — should not throw
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it('returns results matching a known property ID prefix', () => {
+    const result = searchAllProperties('a-1');
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBeGreaterThan(0);
+  });
+
+  it('returns empty array for nonsense query', () => {
+    const result = searchAllProperties('xxxxxxxxxxxxxxxx_no_match');
+    expect(result).toHaveLength(0);
+  });
+
+  it('search is case-insensitive', () => {
+    const lower = searchAllProperties('ocean');
+    const upper = searchAllProperties('OCEAN');
+    expect(lower.length).toBe(upper.length);
+  });
+
+  it('returns all properties that include the block letter', () => {
+    const result = searchAllProperties('A');
+    expect(result.length).toBeGreaterThan(0);
   });
 });

@@ -210,10 +210,10 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
     <div className="min-h-screen bg-luxury-white">
       
       {/* Immersive Hero */}
-      <section className="relative h-[60vh] lg:h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[60vh] supports-[height:1dvh]:h-[60dvh] lg:h-[70vh] lg:supports-[height:1dvh]:h-[70dvh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/beachview.jpg"
+            src="/images/new-updates/01-bungalow-beach-front.jpg"
             alt="Ocean Paradise Contact"
             fill
             className="object-cover"
@@ -264,7 +264,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="bg-white rounded-lg shadow-luxury p-8 lg:p-10 mb-16"
+            className="bg-luxury-white rounded-2xl shadow-luxury border border-warm-gray-100 p-8 lg:p-10 mb-16"
             id="contact-form"
           >
             {/* Success/Error Messages */}
@@ -272,7 +272,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-8 p-6 bg-gradient-to-r from-emerald-50 to-ocean-50 border border-emerald-200 rounded-lg"
+                className="mb-8 p-6 bg-gradient-to-r from-emerald-50 to-ocean-50 border border-emerald-200 rounded-xl"
               >
                 <div className="flex items-start space-x-4">
                   <div className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center flex-shrink-0">
@@ -290,7 +290,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-8 p-6 bg-red-50 border border-red-200 rounded-lg"
+                className="mb-8 p-6 bg-red-50 border border-red-200 rounded-xl"
               >
                 <div className="flex items-start space-x-4">
                   <div className="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center flex-shrink-0">
@@ -495,7 +495,7 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white rounded-lg shadow-lg p-6 space-y-6"
+              className="bg-luxury-white rounded-2xl shadow-luxury border border-warm-gray-100 p-6 space-y-6"
             >
               <div>
                 <h3 className="text-lg font-medium text-sophisticated-dark mb-4">
@@ -503,28 +503,28 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-ocean-500 text-white rounded-lg flex items-center justify-center">
-                      <FaPhone className="text-xs" />
+                    <div className="w-9 h-9 bg-ocean-100 text-ocean-600 rounded-xl flex items-center justify-center">
+                      <FaPhone className="text-sm" />
                     </div>
                     <div>
                       <p className="font-medium text-sophisticated-dark">DR: +1 (809) 860-0000</p>
                       <p className="text-xs text-warm-gray-600">{t.contact.info.directLine}</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-green-500 text-white rounded-lg flex items-center justify-center">
-                      <FaWhatsapp className="text-xs" />
+                    <div className="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                      <FaWhatsapp className="text-sm" />
                     </div>
                     <div>
                       <p className="font-medium text-sophisticated-dark">{t.contact.methods.whatsapp}</p>
                       <p className="text-xs text-warm-gray-600">{t.contact.info.instantMessaging}</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-ocean-600 text-white rounded-lg flex items-center justify-center">
-                      <FaEnvelope className="text-xs" />
+                    <div className="w-9 h-9 bg-ocean-100 text-ocean-600 rounded-xl flex items-center justify-center">
+                      <FaEnvelope className="text-sm" />
                     </div>
                     <div>
                       <p className="font-medium text-sophisticated-dark">sales@oceanparadiserd.com</p>
@@ -536,8 +536,8 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
 
               <div className="border-t border-warm-gray-200 pt-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-8 h-8 bg-ocean-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
-                    <FaClock className="text-xs" />
+                  <div className="w-9 h-9 bg-mocha-100 text-mocha-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <FaClock className="text-sm" />
                   </div>
                   <div>
                     <p className="font-medium text-sophisticated-dark text-sm">{t.contact.info.hours.title}</p>
@@ -549,8 +549,8 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
 
               <div className="border-t border-warm-gray-200 pt-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-8 h-8 bg-ocean-600 text-white rounded-lg flex items-center justify-center flex-shrink-0">
-                    <FaMapMarkerAlt className="text-xs" />
+                  <div className="w-9 h-9 bg-ocean-100 text-ocean-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <FaMapMarkerAlt className="text-sm" />
                   </div>
                   <div>
                     <p className="font-medium text-sophisticated-dark text-sm">{t.contact.info.location.title}</p>
@@ -567,9 +567,9 @@ Please contact me at your earliest convenience to discuss this opportunity.`;
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white rounded-lg shadow-lg overflow-hidden"
+              className="bg-luxury-white rounded-2xl shadow-luxury border border-warm-gray-100 overflow-hidden"
             >
-              <div className="p-4 border-b border-warm-gray-200">
+              <div className="p-5 border-b border-warm-gray-100">
                 <h3 className="text-lg font-medium text-sophisticated-dark">{t.contact.info.location.mapTitle}</h3>
                 <p className="text-xs text-warm-gray-600 mt-1">{t.contact.info.location.address}</p>
               </div>

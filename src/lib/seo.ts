@@ -70,7 +70,7 @@ export function generateMetadata(
     },
     metadataBase: new URL(siteConfig.url),
     alternates: {
-      canonical: '/',
+      canonical: 'https://oceanparadise.do/',
       languages: {
         'en-US': '/en',
         'es-DO': '/es',
@@ -125,7 +125,7 @@ export const pageMetadata = {
   home: {
     title: 'Ocean Paradise Beach Condos – Luxury beachfront condos in Punta Cana',
     titleSpanish: 'Ocean Paradise Beach Condos – Condominios de lujo frente al mar en Punta Cana',
-    description: 'Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$162,000',
+    description: 'Pre-construction condos in Uvero Alto with private beach access & spa. Invest in Dominican Republic real estate starting at US$169,500',
     descriptionSpanish: 'Condominios en preventa en Uvero Alto con acceso privado a la playa y spa. Invierte en bienes raíces de República Dominicana desde US$162,000',
     keywords: [
       // Primary target keywords

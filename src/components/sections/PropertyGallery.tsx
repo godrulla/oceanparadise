@@ -13,39 +13,61 @@ interface PropertyImage {
 
 // All integrated property images organized by category
 const propertyImages: PropertyImage[] = [
-  // Hero/Exterior Views
-  { src: '/images/hero/hero-render-01.jpg', alt: 'Ocean Paradise Sunny Day View', category: 'exterior', title: 'Sunny Day View' },
-  { src: '/images/hero/hero-render-02.jpg', alt: 'Ocean Paradise Cloudy Day View', category: 'exterior', title: 'Cloudy Day View' },
-  { src: '/images/hero/hero-render-03.jpg', alt: 'Ocean Paradise Morning Vacation View', category: 'exterior', title: 'Morning View' },
-  { src: '/images/hero/hero-render-04.jpg', alt: 'Ocean Paradise Building View', category: 'exterior', title: 'Building View' },
-  { src: '/images/hero/hero-render-05.jpg', alt: 'Ocean Paradise Aerial View', category: 'exterior', title: 'Aerial View' },
-  
+  // Exterior Views
+  { src: '/images/buildings/building-a/1_1-sunny-day-copy-2.jpg', alt: 'Ocean Paradise Sunny Day View', category: 'exterior', title: 'Sunny Day View' },
+  { src: '/images/buildings/building-b/1_2-cloudy-day.jpg', alt: 'Ocean Paradise Cloudy Day View', category: 'exterior', title: 'Cloudy Day View' },
+  { src: '/images/buildings/building-a/1_3-morning-on-vacation.jpg', alt: 'Ocean Paradise Morning Vacation View', category: 'exterior', title: 'Morning View' },
+  { src: '/images/aerial-views/a-1_1-sunny-day-copy-copy-copy-copy.jpg', alt: 'Ocean Paradise Aerial View', category: 'exterior', title: 'Aerial View' },
+
   // Building Views
-  { src: '/property-models/building-views/building-a/exterior-01.jpg', alt: 'Building A Exterior', category: 'building', title: 'Building A' },
-  { src: '/property-models/building-views/building-b/exterior-01.jpg', alt: 'Building B Exterior', category: 'building', title: 'Building B' },
-  { src: '/property-models/building-views/building-c/exterior-01.jpg', alt: 'Building C Exterior', category: 'building', title: 'Building C' },
-  { src: '/property-models/building-views/building-d/exterior-01.jpg', alt: 'Building D Exterior', category: 'building', title: 'Building D' },
-  { src: '/property-models/building-views/building-e/exterior-01.jpg', alt: 'Building E Exterior', category: 'building', title: 'Building E' },
-  
-  // Studio Apartments
-  { src: '/property-models/studios/compact-studio/gallery/image-01.jpg', alt: 'Compact Studio Render', category: 'studio', title: 'Compact Studio' },
-  { src: '/property-models/studios/extended-studio/gallery/image-01.jpg', alt: 'Extended Studio Render', category: 'studio', title: 'Extended Studio' },
-  
+  { src: '/images/buildings/building-a/building-a.png', alt: 'Building A Exterior', category: 'building', title: 'Building A' },
+  { src: '/images/buildings/building-b/building-b.png', alt: 'Building B Exterior', category: 'building', title: 'Building B' },
+  { src: '/images/buildings/building-c/building-c.png', alt: 'Building C Exterior', category: 'building', title: 'Building C' },
+  { src: '/images/buildings/building-e/building-e.png', alt: 'Building E Exterior', category: 'building', title: 'Building E' },
+
+  // Studio & 1BR Interiors
+  { src: '/images/properties/1-bedroom/condo/living/interior_14-photo.jpg', alt: 'Studio Living Area', category: 'studio', title: 'Studio Living Area' },
+  { src: '/images/properties/1-bedroom/condo/kitchen/interior_16-photo.jpg', alt: 'Studio Kitchen', category: 'studio', title: 'Studio Kitchen' },
+
   // One Bedroom Apartments
-  { src: '/property-models/one-bedroom/standard-1br/gallery/image-01.jpg', alt: 'Standard 1BR Apartment', category: 'one-bedroom', title: 'Standard 1BR' },
-  { src: '/property-models/one-bedroom/premium-1br/gallery/image-01.jpg', alt: 'Premium 1BR Apartment', category: 'one-bedroom', title: 'Premium 1BR' },
-  
-  // Two Bedroom Apartments  
-  { src: '/property-models/two-bedroom/corner-2br/gallery/image-01.jpg', alt: 'Corner 2BR Apartment', category: 'two-bedroom', title: 'Corner 2BR' },
-  
+  { src: '/images/properties/1-bedroom/condo/living/interior_17-photo.jpg', alt: 'Standard 1BR Living', category: 'one-bedroom', title: 'Standard 1BR Living' },
+  { src: '/images/properties/1-bedroom/condo/room/interior_44-imagen.jpg', alt: 'Premium 1BR Bedroom', category: 'one-bedroom', title: 'Premium 1BR Bedroom' },
+
+  // Two Bedroom Apartments
+  { src: '/images/properties/2-bedroom/condo/living/interior_14-photo.jpg', alt: 'Corner 2BR Living', category: 'two-bedroom', title: '2BR Living Area' },
+  { src: '/images/properties/2-bedroom/condo/room/interior_44-imagen.jpg', alt: '2BR Bedroom', category: 'two-bedroom', title: '2BR Bedroom' },
+
   // Interiors
-  { src: '/images/interiors/interior-01.jpg', alt: 'Luxury Interior View', category: 'interior', title: 'Luxury Interior' },
-  { src: '/images/interiors/interior-02.jpg', alt: 'Modern Interior Design', category: 'interior', title: 'Modern Design' },
-  { src: '/images/interiors/interior-03.jpg', alt: 'Spacious Interior Layout', category: 'interior', title: 'Spacious Layout' },
-  
+  { src: '/images/properties/1-bedroom/condo/living/interior_18-photo.jpg', alt: 'Luxury Interior View', category: 'interior', title: 'Luxury Interior' },
+  { src: '/images/properties/1-bedroom/condo/kitchen/interior_51-imagen.jpg', alt: 'Modern Kitchen Design', category: 'interior', title: 'Modern Kitchen' },
+  { src: '/images/properties/2-bedroom/condo/room/interior_45-imagen.jpg', alt: 'Spacious Bedroom Layout', category: 'interior', title: 'Spacious Bedroom' },
+
   // Amenities
-  { src: '/images/amenities/restaurant-01.jpg', alt: 'Ocean Paradise Restaurant', category: 'amenity', title: 'Restaurant' },
-  { src: '/images/amenities/gym-01.jpg', alt: 'Ocean Paradise Gym', category: 'amenity', title: 'Fitness Center' },
+  { src: '/images/amenities/restaurant/exterior/restaurant-outdoor.jpg', alt: 'Ocean Paradise Restaurant', category: 'amenity', title: 'Restaurant' },
+  { src: '/images/amenities/gym/10_56-imagen.jpg', alt: 'Ocean Paradise Gym', category: 'amenity', title: 'Fitness Center' },
+
+  // NEW 2026 Updates from Erika
+  { src: '/images/new-updates/01-bungalow-beach-front.jpg', alt: 'Bungalows Beach Front', category: 'exterior', title: 'Bungalows Beach Front' },
+  { src: '/images/new-updates/02-restaurant-interior.jpg', alt: 'Restaurant Interior', category: 'amenity', title: 'Restaurant Interior' },
+  { src: '/images/new-updates/03-bungalow-exterior.jpg', alt: 'Bungalow Exterior', category: 'exterior', title: 'Bungalow Exterior' },
+  { src: '/images/new-updates/04-room-kitchen.jpg', alt: 'Room with Kitchen', category: 'interior', title: 'Room with Kitchen' },
+  { src: '/images/new-updates/05-room-balcony.jpg', alt: 'Room Balcony View', category: 'interior', title: 'Room Balcony' },
+  { src: '/images/new-updates/06-pool-palm-trees.jpg', alt: 'Pool with Palm Trees', category: 'amenity', title: 'Pool Area' },
+  { src: '/images/new-updates/07-beach-bar.jpg', alt: 'Beach Bar', category: 'amenity', title: 'Beach Bar' },
+  { src: '/images/new-updates/08-bungalow-deck.jpg', alt: 'Bungalow Deck', category: 'exterior', title: 'Bungalow Deck' },
+  { src: '/images/new-updates/09-gym.jpg', alt: 'Gym', category: 'amenity', title: 'Gym' },
+  { src: '/images/new-updates/10-mini-golf.jpg', alt: 'Mini Golf', category: 'amenity', title: 'Mini Golf' },
+  { src: '/images/new-updates/11-pool-loungers.jpg', alt: 'Pool with Loungers', category: 'amenity', title: 'Pool Loungers' },
+  { src: '/images/new-updates/12-beach-aerial.jpg', alt: 'Beach Aerial View', category: 'exterior', title: 'Beach Aerial' },
+  { src: '/images/new-updates/13-aerial-overview.jpg', alt: 'Aerial Overview', category: 'exterior', title: 'Aerial Overview' },
+  { src: '/images/new-updates/14-kids-playground.jpg', alt: 'Kids Playground', category: 'amenity', title: 'Kids Playground' },
+  { src: '/images/new-updates/15-restaurant-terrace.jpg', alt: 'Restaurant Terrace', category: 'amenity', title: 'Restaurant Terrace' },
+  { src: '/images/new-updates/beach-palms.jpg', alt: 'Beach with Palm Trees', category: 'exterior', title: 'Beach Palm Trees' },
+  { src: '/images/new-updates/beach-view-1.jpg', alt: 'Beach View', category: 'exterior', title: 'Beach View' },
+  { src: '/images/new-updates/beach-view-2.jpg', alt: 'Beach Panoramic View', category: 'exterior', title: 'Beach Panoramic' },
+  { src: '/images/new-updates/penthouse-terrace.jpg', alt: 'Penthouse Terrace View', category: 'interior', title: 'Penthouse Terrace' },
+  { src: '/images/new-updates/pool-aerial.jpg', alt: 'Pool Aerial View', category: 'amenity', title: 'Pool Aerial View' },
+  { src: '/images/new-updates/04-room-kitchen-2.jpg', alt: 'Room Kitchen Alternative View', category: 'interior', title: 'Kitchen View' },
 ];
 
 const categories = [

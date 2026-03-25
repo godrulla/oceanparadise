@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { 
+import { useIsMobile } from '@/hooks/useIsMobile';
+import {
   FaEye,
   FaArrowRight,
   FaPhone,
@@ -15,22 +16,11 @@ import {
 
 export default function AboutClient() {
   const { t } = useLanguage();
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile();
   const video1Ref = useRef<HTMLVideoElement>(null);
   const video2Ref = useRef<HTMLVideoElement>(null);
   const video3Ref = useRef<HTMLVideoElement>(null);
   const video4Ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   // Auto-play videos when they load (like hero)
   useEffect(() => {

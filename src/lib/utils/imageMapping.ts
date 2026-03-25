@@ -160,15 +160,20 @@ export const getInteriorImagesByType = (modelType: string): string[] => {
   // Add bedroom images
   images.push(...bedroomImages);
   
+  // Add new update interior images for all units
+  images.push(
+    '/images/new-updates/04-room-kitchen.jpg',
+    '/images/new-updates/05-room-balcony.jpg'
+  );
+
   // Add extra images for 2-bedroom and penthouse units
   if (mapping.type === '2-bedroom' || mapping.subtype === 'penthouse') {
     images.push(
-      `${basePath}/living/interior_52-imagen.jpg`,
-      `${basePath}/living/interior_53-imagen.jpg`,
-      `${basePath}/kitchen/interior_54-imagen.jpg`
+      '/images/new-updates/penthouse-terrace.jpg',
+      '/images/new-updates/04-room-kitchen-2.jpg'
     );
   }
-  
+
   return images;
 };
 
@@ -192,18 +197,21 @@ export const getBuildingExteriorImages = (block: string): string[] => {
  */
 export const getViewSpecificImages = (view: Property['view']): string[] => {
   const images: string[] = [];
-  
+
   switch (view) {
     case 'ocean':
       images.push(
+        '/images/new-updates/beach-view-1.jpg',
+        '/images/new-updates/beach-view-2.jpg',
+        '/images/new-updates/beach-palms.jpg',
         '/images/beach-views/10_1-sunny-day-copy-copy-copy-copy.jpg',
         '/images/beach-views/10_38-imagen.jpg',
-        '/images/beach-views/41.jpg',
-        '/images/beach-views/a-1_1-sunny-day-copy.jpg'
+        '/images/beach-views/41.jpg'
       );
       break;
     case 'partial-ocean':
       images.push(
+        '/images/new-updates/beach-view-1.jpg',
         '/images/beach-views/9.jpg',
         '/images/beach-views/9-copia.jpg',
         '/images/beach-views/ocean_1-sunny-day-copy.jpg'
@@ -211,21 +219,23 @@ export const getViewSpecificImages = (view: Property['view']): string[] => {
       break;
     case 'pool':
       images.push(
+        '/images/new-updates/06-pool-palm-trees.jpg',
+        '/images/new-updates/11-pool-loungers.jpg',
+        '/images/new-updates/pool-aerial.jpg',
         '/images/amenities/pool/ocean_23-imagen.jpg',
-        '/images/amenities/pool/oc_23-imagen.jpg',
-        '/images/amenities/pool/oc_24-imagen.jpg',
-        '/images/amenities/pool/oc_35-imagen.jpg'
+        '/images/amenities/pool/oc_23-imagen.jpg'
       );
       break;
     case 'garden':
       images.push(
+        '/images/new-updates/01-bungalow-beach-front.jpg',
+        '/images/new-updates/03-bungalow-exterior.jpg',
         '/images/aerial-views/building.jpg',
-        '/images/aerial-views/building2.jpg',
-        '/images/aerial-views/interior_27-imagen.jpg'
+        '/images/aerial-views/building2.jpg'
       );
       break;
   }
-  
+
   return images;
 };
 
@@ -234,19 +244,22 @@ export const getViewSpecificImages = (view: Property['view']): string[] => {
  */
 export const getContextualImages = (property: Property): string[] => {
   const images: string[] = [];
-  
-  // Add aerial views for context
+
+  // Add new aerial/contextual views
   images.push(
-    '/images/aerial-views/a-1_1-sunny-day-copy-copy-copy-copy.jpg',
-    '/images/aerial-views/v_1-sunny-day-copy-copy.jpg',
-    '/images/aerial-views/ocean_10-photo.jpg'
+    '/images/new-updates/12-beach-aerial.jpg',
+    '/images/new-updates/13-aerial-overview.jpg',
+    '/images/aerial-views/a-1_1-sunny-day-copy-copy-copy-copy.jpg'
   );
-  
-  // Add beachfront context images
+
+  // Add beachfront context images for ocean-facing buildings
   if (property.block === 'A' || property.block === 'B') {
-    images.push('/images/beachfront-view.jpg');
+    images.push(
+      '/images/new-updates/beach-view-2.jpg',
+      '/images/new-updates/01-bungalow-beach-front.jpg'
+    );
   }
-  
+
   return images;
 };
 
@@ -255,10 +268,10 @@ export const getContextualImages = (property: Property): string[] => {
  */
 export const getAmenityPreviewImages = (): string[] => {
   return [
-    '/images/amenities/restaurant/exterior/restaurant-outdoor.jpg',
-    '/images/amenities/gym/10_56-imagen.jpg',
-    '/images/amenities/pool/ocean_23-imagen.jpg',
-    '/images/amenities/sports/teniscourt.jpg'
+    '/images/new-updates/02-restaurant-interior.jpg',
+    '/images/new-updates/15-restaurant-terrace.jpg',
+    '/images/new-updates/09-gym.jpg',
+    '/images/new-updates/07-beach-bar.jpg'
   ];
 };
 
@@ -267,14 +280,14 @@ export const getAmenityPreviewImages = (): string[] => {
  */
 export const getAdditionalGalleryImages = (property: Property, count: number): string[] => {
   const additionalImages = [
-    '/images/hero-render.jpg',
-    '/images/pool-aerial.jpg',
-    '/images/aerial-views/buildnobg.png',
-    '/images/aerial-views/ocean_24-imagen.jpg',
-    '/images/beach-views/17.jpg',
-    '/images/beach-views/4_35-imagen.jpg'
+    '/images/new-updates/08-bungalow-deck.jpg',
+    '/images/new-updates/10-mini-golf.jpg',
+    '/images/new-updates/14-kids-playground.jpg',
+    '/images/new-updates/penthouse-terrace.jpg',
+    '/images/new-updates/04-room-kitchen-2.jpg',
+    '/images/new-updates/beach-palms.jpg'
   ];
-  
+
   return additionalImages.slice(0, count);
 };
 
@@ -407,28 +420,3 @@ export const getPropertyGalleryImages = (property: Property): Array<{
   });
 };
 
-/**
- * Legacy compatibility functions
- */
-export const getModelTypeImages = (modelType: string): string[] => {
-  return getInteriorImagesByType(modelType);
-};
-
-export const getBuildingImages = (block: string): string[] => {
-  return [getBuildingReferenceImage(block), ...getBuildingExteriorImages(block)];
-};
-
-export const getModelFloorPlan = (modelType: string): string | null => {
-  const result = getPropertyFloorPlan({ modelType } as Property);
-  return Array.isArray(result) ? result[0] : result;
-};
-
-/**
- * Helper function to check image existence (for future implementation)
- */
-export const getImageWithFallback = (
-  primaryPath: string, 
-  fallbackPath: string = '/images/hero-render.jpg'
-): string => {
-  return primaryPath || fallbackPath;
-};

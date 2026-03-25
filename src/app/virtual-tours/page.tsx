@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { FaChevronLeft, FaChevronRight, FaArrowLeft } from 'react-icons/fa';
@@ -54,7 +54,7 @@ export default function VirtualToursPage() {
   const { language } = useLanguage();
   const [activeTourIndex, setActiveTourIndex] = useState(0);
   const [showUI, setShowUI] = useState(true);
-  const [uiTimeout, setUiTimeout] = useState<NodeJS.Timeout | null>(null);
+  const uiTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const activeTour = virtualTours[activeTourIndex];
 
@@ -70,23 +70,26 @@ export default function VirtualToursPage() {
   // Auto-hide UI after 3 seconds of no mouse movement
   const resetUITimer = useCallback(() => {
     setShowUI(true);
-    if (uiTimeout) clearTimeout(uiTimeout);
-    const timeout = setTimeout(() => setShowUI(false), 3000);
-    setUiTimeout(timeout);
-  }, [uiTimeout]);
-
-  useEffect(() => {
-    // Start the auto-hide timer on mount
-    const timeout = setTimeout(() => setShowUI(false), 3000);
-    setUiTimeout(timeout);
-    return () => { if (timeout) clearTimeout(timeout); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (uiTimeoutRef.current) clearTimeout(uiTimeoutRef.current);
+    uiTimeoutRef.current = setTimeout(() => setShowUI(false), 3000);
   }, []);
 
   useEffect(() => {
-    const handleMouseMove = () => resetUITimer();
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    // Start the auto-hide timer on mount
+    uiTimeoutRef.current = setTimeout(() => setShowUI(false), 3000);
+    return () => {
+      if (uiTimeoutRef.current) clearTimeout(uiTimeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleInteraction = () => resetUITimer();
+    window.addEventListener('mousemove', handleInteraction);
+    window.addEventListener('touchstart', handleInteraction);
+    return () => {
+      window.removeEventListener('mousemove', handleInteraction);
+      window.removeEventListener('touchstart', handleInteraction);
+    };
   }, [resetUITimer]);
 
   const goNext = () => {

@@ -177,7 +177,7 @@ export default function MasterplanPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section - Full top half of viewport */}
-      <section className="relative h-[50vh] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 dark:bg-gradient-to-br dark:from-blue-800 dark:via-blue-900 dark:to-slate-950 flex items-center justify-center">
+      <section className="relative h-[50vh] supports-[height:1dvh]:h-[50dvh] bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 flex items-center justify-center">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <motion.h1

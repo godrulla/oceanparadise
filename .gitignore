@@ -62,3 +62,4 @@ image-backup/
 
 # Test coverage
 .nyc_output/
+.env*.local
