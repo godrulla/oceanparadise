@@ -6,11 +6,12 @@ import Image from 'next/image';
 import HeroSection from "../components/sections/HeroSection";
 import PropertyPreview from "../components/sections/PropertyPreview";
 import Link from "next/link";
-import { FaUmbrellaBeach, FaWater, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
+import { FaUmbrellaBeach, FaWater, FaSpa, FaDumbbell, FaUtensils, FaChild, FaConciergeBell, FaShoppingBag, FaEnvelope, FaWhatsapp, FaPhone, FaCheckCircle, FaExclamationTriangle, FaVideo, FaClock } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useLazySection } from '../hooks/useLazyLoad';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { trackEvent } from '@/lib/analytics/track';
 
 // Dynamic imports for heavy components
 const MapComponent = dynamic(() => import('../components/ui/MapComponent').catch(() => {
@@ -48,6 +49,7 @@ export default function HomePage() {
     email: '',
     phone: '',
     inquiryType: 'general' as string,
+    propertyInterest: '',
     message: '',
     preferredContact: 'email' as string,
     agreeToContact: true,
@@ -65,7 +67,8 @@ export default function HomePage() {
       });
       if (response.ok) {
         setHomeFormStatus('success');
-        setHomeFormData({ firstName: '', lastName: '', email: '', phone: '', inquiryType: 'general', message: '', preferredContact: 'email', agreeToContact: true });
+        trackEvent({ event: 'form_submit', label: 'home_hero_contact' });
+        setHomeFormData({ firstName: '', lastName: '', email: '', phone: '', inquiryType: 'general', propertyInterest: '', message: '', preferredContact: 'email', agreeToContact: true });
       } else {
         setHomeFormStatus('error');
       }
@@ -282,6 +285,59 @@ export default function HomePage() {
       </section>
 
 
+      {/* Zoom Call CTA Banner */}
+      <section
+        id="zoom-call-cta"
+        className="relative section-padding overflow-hidden bg-gradient-to-br from-ocean-700 via-ocean-600 to-ocean-800 text-white"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-20 mix-blend-overlay"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 30%, rgba(255,255,255,0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.25) 0%, transparent 50%)',
+          }}
+        />
+        <div className="relative max-w-5xl mx-auto container-fluid">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="text-center"
+          >
+            <div className="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-md rounded-full px-5 py-2 border border-white/25 mb-6">
+              <FaVideo className="text-ocean-100 text-sm" />
+              <span className="text-xs uppercase tracking-widest font-medium text-white/95">
+                {t.zoomCall.landing.hero.eyebrow}
+              </span>
+            </div>
+
+            <h2 className="text-3xl md:text-5xl font-serif font-light leading-tight mb-5">
+              {t.zoomCall.popup.title}
+            </h2>
+
+            <p className="text-lg md:text-xl text-ocean-50/90 font-light max-w-2xl mx-auto mb-8 leading-relaxed">
+              {t.zoomCall.landing.hero.description}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/zoom-call"
+                className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-ocean-700 font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-200"
+                data-track="home_zoom_cta"
+              >
+                {t.zoomCall.landing.hero.cta}
+              </Link>
+              <div className="inline-flex items-center space-x-2 text-sm text-white/85">
+                <FaClock className="text-ocean-200" />
+                <span>{t.zoomCall.landing.hero.freeBadge}</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Contact Section - Local SEO Optimized */}
       <section id="contact" className="section-padding bg-ocean-800 dark:bg-midnight-50 text-white dark:text-dark-ocean-800 transition-colors duration-300">
         <div className="max-w-6xl mx-auto container-fluid">
@@ -366,6 +422,17 @@ export default function HomePage() {
                     minLength={10}
                   />
                 </div>
+                <select
+                  name="propertyInterest"
+                  value={homeFormData.propertyInterest}
+                  onChange={(e) => setHomeFormData(prev => ({ ...prev, propertyInterest: e.target.value }))}
+                  className="w-full px-4 py-3 bg-white/10 dark:bg-midnight-300/20 border border-white/30 dark:border-midnight-400 rounded-lg text-white dark:text-dark-ocean-800 focus:outline-none focus:border-ocean-400 dark:focus:border-ocean-500 transition-colors duration-300 [&>option]:text-gray-900"
+                >
+                  <option value="">{t.contact.form.propertyInterestPlaceholder}</option>
+                  {Object.entries(t.contact.form.propertyInterestOptions).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
                 <textarea
                   name="message"
                   placeholder={t.contact.form.message}

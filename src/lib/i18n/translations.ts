@@ -395,6 +395,14 @@ export const translations = {
         selectInquiry: 'Select your inquiry type',
         preferredContact: 'Preferred Contact Method',
         message: 'Your Message',
+        propertyInterest: 'Property Type of Interest',
+        propertyInterestPlaceholder: 'Select property type (optional)',
+        propertyInterestOptions: {
+          studio: 'Studio',
+          '1-bedroom': '1 Bedroom',
+          '2-bedroom': '2 Bedroom',
+          penthouse: 'Penthouse',
+        },
         messagePlaceholder: 'Tell us about your interest in Ocean Paradise...',
         agreeText: 'I agree to be contacted by Ocean Paradise regarding my inquiry. I understand that I may receive communications via email, phone, or WhatsApp. *',
         agreeRequired: 'You must agree to be contacted',
@@ -1339,6 +1347,95 @@ export const translations = {
       thankYou: 'Thank you for your interest!',
       contactSoon: 'We will contact you soon.',
     },
+
+    // Zoom Call CTA (popup + landing page)
+    zoomCall: {
+      popup: {
+        eyebrow: 'Book a Call Now',
+        title: 'You Are a Zoom Call Away From Your Dream Beach Condo',
+        subtitle: 'Schedule a Zoom call with one of our representatives — completely free.',
+        dismiss: 'Maybe later',
+        cta: 'Book Your Free Zoom Call',
+        sending: 'Scheduling...',
+        success: 'Your Zoom call request was sent. An expert will reach out within 24 hours to confirm a time.',
+        error: 'Something went wrong. Please try again or call us at +1 (809) 860-0000.',
+        viewFullPage: 'See full details',
+      },
+      landing: {
+        meta: {
+          title: 'Schedule a Zoom Call With an Ocean Paradise Expert',
+          description: 'Book a free, no-obligation video consultation with one of our senior real estate advisors. Get pricing, financing options, and ROI projections tailored to you.',
+        },
+        hero: {
+          eyebrow: 'Private 1-on-1 Video Consultation',
+          title: 'Talk Face-to-Face With an',
+          titleAccent: 'Ocean Paradise Expert',
+          description: 'Book a free 30-minute Zoom call with a senior advisor. We\'ll walk you through availability, pricing, financing, CONFOTUR tax benefits, and the projected 9.6% annual ROI — tailored to your goals.',
+          cta: 'Book Your Free Zoom Call',
+          freeBadge: 'Free • No obligation • 30 minutes',
+        },
+        benefits: {
+          title: 'What You\'ll Get on the Call',
+          items: [
+            {
+              title: 'Live Property Walkthrough',
+              desc: 'Screen-share tour of our 468 units, building masterplan, and current availability.',
+            },
+            {
+              title: 'Personalized Pricing',
+              desc: 'Real prices for the units that match your budget and goals — not generic brochure numbers.',
+            },
+            {
+              title: 'Financing & Payment Plans',
+              desc: 'Walk through pre-construction payment plans and developer financing options.',
+            },
+            {
+              title: 'ROI & Rental Projections',
+              desc: 'Conservative rental income projections with our 0.8% monthly / 9.6% annual model.',
+            },
+            {
+              title: 'Legal & CONFOTUR Guidance',
+              desc: 'Foreign ownership, closing costs, and how CONFOTUR\'s 15-year tax exemption works for you.',
+            },
+            {
+              title: 'No-Pressure Conversation',
+              desc: 'Just an honest, expert conversation. No sales pressure, ever.',
+            },
+          ],
+        },
+        form: {
+          title: 'Tell Us About You',
+          subtitle: 'We\'ll email you a Zoom link with two suggested time slots within 24 hours.',
+          firstName: 'First Name',
+          lastName: 'Last Name',
+          email: 'Email Address',
+          phone: 'Phone (with country code)',
+          preferredDate: 'Preferred Date',
+          preferredTime: 'Preferred Time Window',
+          timeOptions: {
+            morning: 'Morning (9 AM – 12 PM AST)',
+            afternoon: 'Afternoon (12 PM – 4 PM AST)',
+            evening: 'Evening (4 PM – 7 PM AST)',
+            flexible: 'I\'m flexible',
+          },
+          timezone: 'Your Timezone (optional)',
+          timezonePlaceholder: 'e.g., EST, PST, GMT+1',
+          interest: 'What are you most interested in?',
+          interestOptions: {
+            studio: 'Studio',
+            '1-bedroom': '1 Bedroom',
+            '2-bedroom': '2 Bedroom',
+            penthouse: 'Penthouse',
+            investment: 'Investment / ROI strategy',
+            undecided: 'Still exploring',
+          },
+          message: 'Anything specific you\'d like to cover? (optional)',
+          messagePlaceholder: 'e.g., I\'m specifically looking for ocean-view units under $300K with strong rental potential.',
+          consent: 'I agree to be contacted by Ocean Paradise to schedule this Zoom call.',
+          submit: 'Request My Zoom Call',
+        },
+      },
+    },
     
     // Common UI Elements
     common: {
@@ -1857,6 +1954,14 @@ export const translations = {
         selectInquiry: 'Seleccione el tipo de consulta',
         preferredContact: 'Método de Contacto Preferido',
         message: 'Su Mensaje',
+        propertyInterest: 'Tipo de Propiedad de Interés',
+        propertyInterestPlaceholder: 'Seleccione tipo de propiedad (opcional)',
+        propertyInterestOptions: {
+          studio: 'Estudio',
+          '1-bedroom': '1 Habitación',
+          '2-bedroom': '2 Habitaciones',
+          penthouse: 'Penthouse',
+        },
         messagePlaceholder: 'Cuéntenos sobre su interés en Ocean Paradise...',
         agreeText: 'Acepto ser contactado por Ocean Paradise sobre mi consulta. Entiendo que puedo recibir comunicaciones por email, teléfono o WhatsApp. *',
         agreeRequired: 'Debe aceptar ser contactado',
@@ -2800,6 +2905,95 @@ export const translations = {
       processing: 'Procesando...',
       thankYou: '¡Gracias por su interés!',
       contactSoon: 'Nos pondremos en contacto pronto.',
+    },
+
+    // CTA de Llamada Zoom (popup + landing)
+    zoomCall: {
+      popup: {
+        eyebrow: 'Reserva tu Llamada Ahora',
+        title: 'Estás a una Llamada de Zoom de tu Condominio Frente al Mar',
+        subtitle: 'Agenda una llamada por Zoom con uno de nuestros representantes — completamente gratis.',
+        dismiss: 'Tal vez después',
+        cta: 'Reserva tu Llamada Zoom Gratis',
+        sending: 'Agendando...',
+        success: 'Tu solicitud de llamada Zoom fue enviada. Un experto te contactará en menos de 24 horas para confirmar la hora.',
+        error: 'Algo salió mal. Por favor intenta de nuevo o llámanos al +1 (809) 860-0000.',
+        viewFullPage: 'Ver detalles completos',
+      },
+      landing: {
+        meta: {
+          title: 'Agenda una Llamada Zoom con un Experto de Ocean Paradise',
+          description: 'Reserva una videoconsulta gratuita y sin compromiso con uno de nuestros asesores senior. Recibe precios, opciones de financiamiento y proyecciones de ROI personalizadas.',
+        },
+        hero: {
+          eyebrow: 'Consulta Privada 1-a-1 por Video',
+          title: 'Habla Cara a Cara Con un',
+          titleAccent: 'Experto de Ocean Paradise',
+          description: 'Reserva una llamada Zoom gratuita de 30 minutos con un asesor senior. Te guiaremos por disponibilidad, precios, financiamiento, beneficios fiscales CONFOTUR y el ROI proyectado de 9.6% anual — adaptado a tus objetivos.',
+          cta: 'Reserva tu Llamada Zoom Gratis',
+          freeBadge: 'Gratis • Sin compromiso • 30 minutos',
+        },
+        benefits: {
+          title: 'Lo Que Recibirás en la Llamada',
+          items: [
+            {
+              title: 'Recorrido en Vivo',
+              desc: 'Tour por pantalla compartida de nuestras 468 unidades, masterplan y disponibilidad actual.',
+            },
+            {
+              title: 'Precios Personalizados',
+              desc: 'Precios reales para las unidades que coinciden con tu presupuesto y objetivos — no números genéricos de folleto.',
+            },
+            {
+              title: 'Financiamiento y Planes de Pago',
+              desc: 'Te explicamos los planes de pago en preventa y las opciones de financiamiento del desarrollador.',
+            },
+            {
+              title: 'Proyecciones de ROI y Renta',
+              desc: 'Proyecciones conservadoras de ingresos por alquiler con nuestro modelo 0.8% mensual / 9.6% anual.',
+            },
+            {
+              title: 'Guía Legal y CONFOTUR',
+              desc: 'Propiedad para extranjeros, costos de cierre, y cómo funciona la exención fiscal de 15 años de CONFOTUR.',
+            },
+            {
+              title: 'Conversación Sin Presión',
+              desc: 'Solo una conversación honesta y experta. Sin presión de ventas, nunca.',
+            },
+          ],
+        },
+        form: {
+          title: 'Cuéntanos Sobre Ti',
+          subtitle: 'Te enviaremos un enlace Zoom con dos opciones de horario en menos de 24 horas.',
+          firstName: 'Nombre',
+          lastName: 'Apellido',
+          email: 'Correo Electrónico',
+          phone: 'Teléfono (con código de país)',
+          preferredDate: 'Fecha Preferida',
+          preferredTime: 'Ventana Horaria Preferida',
+          timeOptions: {
+            morning: 'Mañana (9 AM – 12 PM AST)',
+            afternoon: 'Tarde (12 PM – 4 PM AST)',
+            evening: 'Noche (4 PM – 7 PM AST)',
+            flexible: 'Soy flexible',
+          },
+          timezone: 'Tu Zona Horaria (opcional)',
+          timezonePlaceholder: 'ej., EST, PST, GMT+1',
+          interest: '¿Qué te interesa más?',
+          interestOptions: {
+            studio: 'Estudio',
+            '1-bedroom': '1 Habitación',
+            '2-bedroom': '2 Habitaciones',
+            penthouse: 'Penthouse',
+            investment: 'Inversión / Estrategia ROI',
+            undecided: 'Aún explorando',
+          },
+          message: '¿Algo específico que quieras cubrir? (opcional)',
+          messagePlaceholder: 'ej., busco unidades con vista al mar bajo $300K con buen potencial de alquiler.',
+          consent: 'Acepto ser contactado por Ocean Paradise para agendar esta llamada Zoom.',
+          submit: 'Solicitar Mi Llamada Zoom',
+        },
+      },
     },
     
     // Elementos Comunes de UI

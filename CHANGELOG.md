@@ -2,6 +2,79 @@
 
 All notable changes to the Ocean Paradise website are documented in this file.
 
+## [2026-05-08] - Image-led Zoom Call popup
+
+### Changed
+- **`src/components/ui/ZoomCallPopup.tsx`**: Rebuilt as image-only popup. Uses the new branded "Book a Call Now" graphic (`/public/images/zoom-call-popup.png`, 2100×1500 transparent PNG) as the entire popup body, with a single ocean-blue CTA button below that links to `/zoom-call`. Removed the inline form, gradient header, success/error states, and date/time inputs — the dedicated `/zoom-call` landing page handles capture. Trigger delay lowered from 20s → 12s. Dismissal logic, path suppression (`/zoom-call`, `/contact`), and 7-day localStorage memory preserved.
+- **`src/lib/i18n/translations.ts`** (en + es): Updated `zoomCall.popup.eyebrow`, `title`, `subtitle`, `cta` and `zoomCall.landing.hero.cta` to match the new image copy ("You Are a Zoom Call Away From Your Dream Beach Condo" / "Book Your Free Zoom Call"). Homepage CTA banner picks up the new title automatically.
+- **`src/app/zoom-call/page.tsx`**: Replaced the hero background with a new aerial daytime render of the Ocean Paradise development (`/images/zoom-call-hero.jpg`, 1600×900). Switched the overlay gradient from diagonal-dark to a softer top→bottom veil so the ocean horizon and building geometry remain visible behind the headline. Added explicit `sizes="100vw"` for proper responsive optimization.
+
+### Added
+- **`public/images/zoom-call-popup.png`** (new): Branded "Book a Call Now" popup graphic (transparent RGBA, 2100×1500), served by `<Image>` with priority preload.
+- **`public/images/zoom-call-hero.jpg`** (new): Aerial daytime hero image of Ocean Paradise (1600×900 JPEG, 354 KB) used by the `/zoom-call` landing-page hero.
+
+## [2026-05-08] - Vercel Analytics + Speed Insights
+
+### Added
+- **`@vercel/analytics`** + **`@vercel/speed-insights`** packages installed (legacy-peer-deps).
+- **`src/app/layout.tsx`**: `<Analytics />` and `<SpeedInsights />` mounted at the root (after `</ErrorBoundary>`, inside `<body>`). Auto-enabled in production once Analytics + Speed Insights are turned on for the project on Vercel — zero env vars required, zero PII.
+
+## [2026-05-07] - Click-to-lead tracking + owner notifications
+
+### Added
+- **`src/app/api/track/route.ts`** (new): Universal click-tracking POST endpoint. Zod validation, 60 req/min/IP rate limit. Persists every event to a Google Sheet via Apps Script webhook (non-blocking). For high-intent events (`whatsapp`/`tel`/`mailto`), pushes a Telegram alert. Returns `204 No Content` so beacons never feel laggy.
+- **`src/lib/analytics/track.ts`** (new): `trackEvent()` helper. Generates a per-browser `sessionId` in localStorage, reads UTM block from sessionStorage, sends beacon via `navigator.sendBeacon` (fallback `fetch keepalive`), and forwards to GA4 (`gtag`), Meta Pixel (`fbq Lead`/`Contact`/`WhatsAppClick`), and Google Ads (`conversion`) — all gated by env vars.
+- **`src/components/analytics/UTMCapture.tsx`** (new): Mounted in layout. Captures `?utm_*` params on first landing into sessionStorage and seeds the session ID.
+- **`src/components/analytics/ClickTracker.tsx`** (new): Mounted in layout. Single global `document.addEventListener('click', …, capture)` that auto-classifies `tel:` / `mailto:` / `wa.me` / outbound links and reads `data-track` attributes for explicit CTA labels. Zero per-link wiring needed for tel/mailto/wa.me/social/maps/virtual-tour links.
+- **`src/lib/notify/sheet.ts`** (new): `appendToSheet()` server helper. POSTs to `GOOGLE_SHEET_WEBHOOK_URL` with a 2.5s timeout; no-ops silently if env unset.
+- **`src/lib/notify/telegram.ts`** (new): `sendTelegram()` / `pushNewLead()` / `pushHighIntentClick()`. HTML-escaped messages with emoji icons and UTM context; no-ops silently if `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` missing.
+- **`apps-script/sheet-webhook.gs`** (new): Google Apps Script webhook with click-by-click setup notes inside. Maintains two tabs — `Events` (full firehose, 30 columns) and `Leads` (deduped by email, with first/last seen, event counts, last-200-events JSON history).
+
+### Changed
+- **`src/app/api/contact/route.ts`**: Sales notification email now CCs `LEAD_CC_EMAIL` (Armando). Form submission now also appends to Google Sheet and pushes a Telegram alert. Both are fire-and-forget and won't block the user response.
+- **`src/app/api/zoom-call/route.ts`**: Same treatment as contact route — CC, Sheet append, Telegram push.
+- **`src/app/layout.tsx`**: Mounted `<UTMCapture />` and `<ClickTracker />`. Added Meta Pixel base script (gated by `NEXT_PUBLIC_META_PIXEL_ID`) and Google Ads gtag config (gated by `NEXT_PUBLIC_GADS_CONVERSION_ID`). Existing GA4 block now also serves as the gtag loader for Google Ads when GA isn't configured.
+- **`src/components/ui/WhatsAppFloat.tsx`**: Added `data-track="whatsapp_float"` + `data-track-event="whatsapp"`. The global ClickTracker now sees every WhatsApp tap.
+- **`src/components/ui/ZoomCallPopup.tsx`**: Fires `popup_open` on auto-show, `popup_dismiss` on close, and `form_submit` (label `zoom_popup_submit`) on success — so Meta/GAds get the conversion event client-side at the same time as the API call.
+- **`src/app/HomePage.tsx`**: `data-track="home_zoom_cta"` on the Zoom CTA pill button. Hero contact form fires `form_submit` (label `home_hero_contact`) on success.
+- **`src/app/zoom-call/page.tsx`**: Submit fires `form_submit` (label `zoom_landing_submit`).
+- **`src/app/contact/page.tsx`**: Submit fires `form_submit` (label `contact_page_submit`) including inquiry type meta.
+- **`src/app/properties/detail/[id]/PropertyDetailClient.tsx`**: Added `data-track="pdp_schedule_viewing"` / `pdp_request_info` / `pdp_join_waitlist` to the three action buttons, plus `data-track-meta-property-id` / `-name` / `-block` for attribution.
+- **`src/components/layout/Header.tsx`**: `data-track="header_book_visit"` (desktop) and `header_book_visit_mobile` on the Book Visit CTAs.
+- **`src/components/Footer.tsx`**: `data-track="footer_social_<network>"` on all four social icons.
+- **`.env.example`**: Documented `LEAD_CC_EMAIL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GOOGLE_SHEET_WEBHOOK_URL`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_GADS_CONVERSION_ID`, `NEXT_PUBLIC_GADS_CONVERSION_LABEL`.
+
+### Notes
+- No new npm dependencies. All wrappers use native `fetch` + existing `nodemailer`/`zod`.
+- All new services are env-gated and silently no-op if not configured, so the site stays healthy even before Armando finishes the manual setup (Apps Script deploy, BotFather, Meta, Google Ads).
+
+## [2026-05-07] - Homepage Zoom call CTA banner
+
+### Added
+- **`src/app/HomePage.tsx`**: New full-width Zoom call CTA section between the Amenities and Contact sections. Ocean-gradient background with the popup headline ("Request a Zoom Call With One of Our Experts Now"), eyebrow, hero description, free/no-obligation badge, and a white pill button linking to `/zoom-call`. Reuses `zoomCall` translation keys (no new copy). Imports `FaVideo` and `FaClock`.
+
+## [2026-05-05] - Zoom call CTA: site-wide popup + dedicated landing page
+
+### Added
+- **`src/components/ui/ZoomCallPopup.tsx`**: New site-wide modal CTA. Auto-appears 20 seconds after first arrival, captures name/email/phone/preferred date+time, and posts to `/api/zoom-call`. Dismissals persist via `localStorage` for 7 days. Suppressed on `/zoom-call` and `/contact` so we don't pester prospects already in a form. Bilingual (EN/ES) via `useLanguage()`. Headline: "Request a Zoom Call With One of Our Experts Now."
+- **`src/app/zoom-call/page.tsx`**: Dedicated landing page with hero ("Talk Face-to-Face With an Ocean Paradise Expert"), 6-card benefits grid (live walkthrough, personalized pricing, financing, ROI projections, CONFOTUR guidance, no-pressure conversation), and a full consultation form with date, time window, timezone, primary interest, and free-form message.
+- **`src/app/api/zoom-call/route.ts`**: New POST endpoint with Zod validation, in-memory rate limiting (5 req/hr/IP), and dual nodemailer dispatch — high-priority lead notification to the sales team plus a localized confirmation email to the prospect (links to `/properties`).
+- **`src/lib/i18n/translations.ts`**: Added `zoomCall.popup` and `zoomCall.landing` blocks to both `en` and `es` (popup copy, landing hero, benefits, full form labels, time window options, success/error states).
+- **`src/app/layout.tsx`**: Mounted `<ZoomCallPopup />` inside `LanguageProvider` so the modal is available across every route.
+
+## [2026-04-29] - Inventory update from PDF price list
+
+### Changed
+- **`public/property_inventory.csv`**: Updated from `Lista de precios y disponibilidad.pdf` via `npm run update:inventory`.
+  - 2 units newly Sold: H-304, E-202
+  - 3 units returned to Available: J-304, D-302, D-303
+  - 194 previously-blank `Total_Price` cells backfilled from PDF (sold-unit prices restored)
+  - Final totals: 272 available, 196 sold/reserved out of 468 total units (42% sold)
+- **`src/lib/data/properties.json`**: Regenerated from updated CSV via `npm run build:properties`.
+
+### Fixed
+- **`scripts/updateInventoryFromPDF.py`**: Corrected hardcoded paths that were missing the `📁 Business/` Desktop folder, which prevented the script from locating the CSV and project root.
+
 ## [2026-03-16] - Inventory update from PDF price list (hasta 30 de marzo 2026)
 
 ### Changed

@@ -8,6 +8,11 @@ import Script from "next/script";
 import { generateStructuredData } from "@/lib/seo";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import ZoomCallPopup from "@/components/ui/ZoomCallPopup";
+import ClickTracker from "@/components/analytics/ClickTracker";
+import UTMCapture from "@/components/analytics/UTMCapture";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -194,29 +199,63 @@ export default function RootLayout({
             __html: JSON.stringify(faqData),
           }}
         />
-        {process.env.NEXT_PUBLIC_GA_ID && (
+        {(process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GADS_CONVERSION_ID) && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GADS_CONVERSION_ID}`}
+              strategy="afterInteractive"
+            />
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`}
+                ${process.env.NEXT_PUBLIC_GA_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');` : ''}
+                ${process.env.NEXT_PUBLIC_GADS_CONVERSION_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GADS_CONVERSION_ID}');` : ''}`}
             </Script>
           </>
+        )}
+        {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s)
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t,s)}(window, document,'script',
+              'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '${process.env.NEXT_PUBLIC_META_PIXEL_ID}');
+              fbq('track', 'PageView');`}
+          </Script>
         )}
       </head>
       <body className="min-h-screen overflow-x-hidden font-sans bg-luxury-white dark:bg-midnight-50 text-gray-900 dark:text-dark-ocean-800 transition-colors duration-300">
         <ErrorBoundary>
           <LanguageProvider>
+            <UTMCapture />
+            <ClickTracker />
             <Header />
             <main>
               {children}
             </main>
             <Footer />
             <WhatsAppFloat />
+            <ZoomCallPopup />
           </LanguageProvider>
         </ErrorBoundary>
+        <Analytics />
+        <SpeedInsights />
+        {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style={{ display: 'none' }}
+              alt=""
+              src={`https://www.facebook.com/tr?id=${process.env.NEXT_PUBLIC_META_PIXEL_ID}&ev=PageView&noscript=1`}
+            />
+          </noscript>
+        )}
       </body>
     </html>
   );
